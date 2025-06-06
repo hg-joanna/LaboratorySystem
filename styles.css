@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+body{
+    background-image: url('/images/homepage_bg.png');
+    background-size: cover;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container_homepage{
+    display: grid;
+    grid-template-areas:'header_homepage header_homepage' 
+                        'design_homepage buttons_homepage';
+    grid-gap: 20px;
+    padding: 15px;
+
+}
+
+.header_homepage{
+    grid-area: header_homepage;
+    display: flex;
+    justify-content: space-between;
+    background-color: #F1FFE1;
+    height: 110px;
+    color: #869F80;
+    padding-left: 25px;
+    padding-right: 25px;
+
+}
+
+.header_homepage img{
+    height: 140px;
+}
+
+.design_homepage{
+    grid-area: design_homepage;
+    display: flex;
+    justify-content: center;
+}
+
+.design_homepage img{
+    height: 300px;
+}
+
+.buttons_homepage{
+    grid-area: buttons_homepage;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 30px;
+}
+
+
+.buttons_homepage button{
+    grid-area: buttons_homepage;
+    background-color: white;
+    border-radius: 10px;
+    border-color: #AACFA1;
+    border-style: solid;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    height: 50px;
+    width: 300px;
+    margin: 7px;
+    text-align: left;
+    text-indent: 80px;;
+}
+
+.buttons_homepage button:hover{
+    background-color: #AACFA1;
+    border-color: #7DB384;
+
+
+}
