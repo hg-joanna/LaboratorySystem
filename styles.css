@@ -7,33 +7,74 @@ body{
 }
 
 .container_homepage{
-    display: grid;
-    grid-template-areas:'header_homepage header_homepage' 
-                        'design_homepage buttons_homepage';
-    grid-gap: 20px;
-    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 40px;
+}
+
+.main_content_homepage {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+
+    /* keep it center*/
+    width: 1500px;
+    margin: 0 auto;
 }
 
 .header_homepage{
-    grid-area: header_homepage;
     display: flex;
+    align-items: center;
     justify-content: space-between;
+    
     background-color: #F1FFE1;
+
+    /*spacing & size*/
     height: 250px;
+    padding-left: 50px;
+    padding-right: 50px;
+
+    /*text*/
     color: #869F80;
-    padding-left: 25px;
-    padding-right: 25px;
     font-size: 25px;
+
+    /*border*/
+    border-radius: 20px;
+    border-color: #AACFA1;
+    border-width: 5px;
+    border-style: solid;
 }
 
-.header_homepage img{
-    height: 300px;
+.header_homepage_right{
+    display: flex;
+    align-items: center;
+}
+
+#logout_link{
+    color:#869F80;
+    padding-right: 40px;
+}
+
+#logo_pic{
+    height: 400px;
+    margin-top: 40px;
+    margin-left: 135px;
+}
+
+#account_pic{
+    height: 165px;
+    border-radius: 50%;
+    border: solid;
+    border-color: #47764D;
 }
 
 .design_homepage{
-    grid-area: design_homepage;
+    flex: 1;
     display: flex;
     justify-content: center;
+    margin-right: 40px;
 }
 
 .design_homepage img{
@@ -41,33 +82,52 @@ body{
 }
 
 .buttons_homepage{
-    grid-area: buttons_homepage;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    margin-left: 30px;
+    align-items: flex-end;
+    margin-right: 60px;
+    margin-top: 25px;
 }
 
 
 .buttons_homepage button{
-    grid-area: buttons_homepage;
     background-color: white;
-    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    gap: 35px;
+
+    /*border*/
+    border-radius: 25px;
     border-color: #AACFA1;
     border-style: solid;
+    border-width: 5px;
+    box-shadow: 0px 5px 5px rgb(188, 188, 188);
+
+    /*font*/
     font-family: 'Poppins', sans-serif;
     font-weight: 500;
     font-size: 28px;
-    height: 100px;
-    width: 550px;
-    margin: 9px;
     text-align: left;
-    text-indent: 120px;;
+
+    /*spacing & size*/
+    height: 120px;
+    width: 550px;
+    margin: 12px; /*spacing of the buttons*/
+    
 }
 
 .buttons_homepage button:hover{
     background-color: #AACFA1;
     border-color: #7DB384;
+}
 
+.buttons_homepage img {
+    width: 68px;
+    padding: 10px;
+    margin-left: 25px;
+}
 
+.buttons_homepage a {
+    text-decoration: none;
 }
