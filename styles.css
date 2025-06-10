@@ -1,5 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
+/*TO DO:
+    - Add dropdown content
+    - Clean HTML tags
+    - Clean CSS Codes
+    - JS: Toggle Selection of seats
+    - Change Navigation Bar
+    - Flex Layout Numbering
+    - ETC.
+*/
 
 body{
     font-family: 'Poppins', sans-serif;
@@ -10,7 +19,8 @@ body.homepage{
     background-size: cover;
 }
 
-body.container_reserve2{
+/*background color*/
+body.container_reserve2, body.container_viewslots{
     background-color: #E4E8E0;
 }
 
@@ -147,7 +157,7 @@ body.container_reserve2{
 
 /* reserve_2.html contents*/
 
-.container_reserve2{
+.container_reserve2, .container_viewslots{
     display: flex;
     flex-direction: column;
     margin-left: 40px;
@@ -216,19 +226,19 @@ body.container_reserve2{
     flex-direction: row;
     justify-content: space-between;
     gap:40px;
-    
+
     max-width: 1500px; 
     margin-left: auto;   
     margin-right: auto;
 }
 
-.text_reserve2{
+.text_header{
     color: #47764D;
     margin-left: 10px;
     height: 80px;
 }
 
-.seats_reserve2, .reservation_details{
+.seats_view, .reservation_details{
     background-color: white;
     height: 750px;
 
@@ -238,7 +248,7 @@ body.container_reserve2{
     border-color: #AACFA1;
 }
 
-.seats_reserve2{
+.seats_view{
     width: 800px;
 }
 
@@ -337,10 +347,6 @@ body.container_reserve2{
     height: 22px;
 }
 
-body, button{
-    /*override bootstrap's default font*/
-    font-family: 'Poppins', sans-serif !important;
-}
 
 /* Reservation Details*/
 .details_title{
@@ -447,3 +453,116 @@ body, button{
     font-size: 18px;
 }
 
+.container_view{
+    display: flex;
+    gap: 40px;
+}
+
+
+
+
+
+
+/*Reservation 1- Left*/
+.r1-slct {
+    flex: 1;
+    background-color: #DBE8CB;
+    border-radius: 10px;
+    border: solid #AACFA1;
+}
+
+.slct-date, .slct-time{
+    display: flex;
+    flex-direction: column;
+    margin: 45px 20px;
+
+}
+
+.slct-date label, .slct-time label{
+    background-color: #47764D;
+    font-size: 20px;
+    color: white;
+    font-weight: 400;
+    height: 55px;
+    border-radius: 10px;
+    line-height: 55px;
+    
+}
+
+.slct-wrapper {
+  position: relative;
+  border: 2px solid #AACFA1;
+  border-radius: 5px;
+  margin: 18px 0;
+  height: 55px;
+}
+
+.slct-wrapper input {
+  border: none;
+  padding-right: 30px;
+  background-color: white;
+  height: 50px;
+}
+
+.arrow-down {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #777;
+  pointer-events: none;
+}
+
+.dropdown-menu {
+  max-height: 200px;
+  overflow-y: auto;
+  display: none;
+  position: absolute;
+  top: 100%;
+  z-index: 10;
+}
+
+.slct-wrapper:focus-within .dropdown-menu {
+  display: block;
+  background-color: white;
+  border: 1px solid #AACFA1;
+  border-radius: 5px;
+}
+
+
+.qty-input input {
+    border: 2px solid #AACFA1;
+}
+
+body, button, label{
+    /*override bootstrap's default font*/
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/*self*/
+
+.enter{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.enter_button{
+    padding: 20px 70px;
+    /*text*/
+    font-size: 20px;
+    color: #47764D;
+
+    border-style: none;
+    border-radius: 50px;
+
+    background-color: #AACFA1;
+}
+
+.enter_button:hover{
+    background-color: #77a66a;
+}

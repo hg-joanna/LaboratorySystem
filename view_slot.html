@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>De Lab Salle | Reserve a Lab - Step 2</title>
+        <link rel="icon" href="images/title_logo.png" type="image/png">
+        <link rel = "stylesheet" href ="styles.css">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    </head>
+
+    <body class="container_viewslots">
+
+        <!--HEADER-->
+        <div class="header_reserve2">
+            <div class = "left_nav_buttons">
+                <div class="nav_button">
+                    <button id ="return_button">
+                        <img src="images/return.png">
+                        Return
+                    </button>
+                </div>
+
+                <div class="nav_button">
+                    <a href="homepage.html">
+                    <button id = "home_button">
+                        <img src="images/home.png">
+                        Home
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+            <!--LOGO-->
+            <div>
+                <img src="images/logo.png" id ="nav_logo">
+            </div>
+
+            <!--WHAT'S THIS BUTTON-->
+            <div class="nav_button">
+                <button id = "info_button">
+                    <img src="images/qMark.png">
+                    What's this
+                </button>
+            </div>
+        </div>
+
+        <!--View Available Seats text-->
+        <div class="text_header">
+            <h1>View Available Seats</h1>
+        </div>
+
+        <!--Main Content Container-->
+        <main class="container_view">
+            <!-- Left Section -->
+            <section class="col-lg-6 r1-slct p-4">
+
+            <!-- Select Date -->
+            <div class="slct-date mb-3">
+                <label for="date" class="form-label text-white rounded px-2 py-1 small text-center">SELECT DATE</label>
+
+                <div class="slct-wrapper mb-3">
+                <input type="date" id="date" class="form-control border-0 shadow-none">
+                <div class="arrow-down"></div>
+                </div>
+            </div>
+
+            <!-- Select Time SLot -->
+            <div class="slct-time mb-3">
+                <label for="time" class="form-label text-white rounded px-2 py-1 small text-center">SELECT TIME SLOT</label>
+                <div class="slct-wrapper mb-3">
+                <input type="text" id="time" class="form-control border-0 shadow-none" placeholder="Select Time Slot">
+                <div class="arrow-down"></div>
+                </div>
+            </div>
+
+            <!--Select A Lab-->
+            <div class="slct-time mb-3">
+                <label for="lab" class="form-label text-white rounded px-2 py-1 small text-center">SELECT A LAB</label>
+                <div class="slct-wrapper mb-3">
+                <input type="text" id="lab" class="form-control border-0 shadow-none" placeholder="Select A Lab">
+                <div class="arrow-down"></div>
+                </div>
+            </div>
+
+            <div class="enter">
+                <button class ="enter_button">Enter</button>
+            </div>
+            </section>
+
+            <section>
+
+             <!--Right Section: SEATS-->
+            <div class ="seats_view">
+                <div class="front">FRONT</div>
+                    <div id = "seats" class = "seats_container">
+                    </div>
+
+                    <div class="availability_legend">
+
+                        <div class ="available_legend">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-circle-fill" viewBox="0 0 16 16">
+                                <circle cx="8" cy="8" r="8"/>
+                            </svg>
+                            Available
+                        </div>
+
+                        <div class="booked_legend">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-circle-fill" viewBox="0 0 16 16">
+                                <circle cx="8" cy="8" r="8"/>
+                            </svg>
+                            Booked
+                        </div>
+                    </div>
+            </div>
+            </section>
+        </main>
+
+       
+
+        <script src ="script.js"></script>
+    </body>
+</html>
