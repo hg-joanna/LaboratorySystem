@@ -1,9 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
+
 body{
+    font-family: 'Poppins', sans-serif;
+}
+
+body.homepage{
     background-image: url('images/homepage_bg.png');
     background-size: cover;
-    font-family: 'Poppins', sans-serif;
+}
+
+body.container_reserve2{
+    background-color: #E4E8E0;
 }
 
 .container_homepage{
@@ -131,3 +139,311 @@ body{
 .buttons_homepage a {
     text-decoration: none;
 }
+
+
+
+
+
+
+/* reserve_2.html contents*/
+
+.container_reserve2{
+    display: flex;
+    flex-direction: column;
+    margin-left: 40px;
+    margin-right: 40px;
+}
+
+.header_reserve2{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 10px;
+    height: 140px;
+    
+}
+
+.header_reserve2 button{
+    background-color:#47764D;
+    height: 45px;
+    width: 180px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding-right: 10px;
+
+    /*border*/
+    border-radius: 25px;
+    border: none;
+
+    /*text*/
+    color: white;
+    font-size: 18px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.header_reserve2 button:hover{
+    background-color:#203623;
+}
+
+.left_nav_buttons {
+    display: flex;
+    gap: 10px; 
+    align-items: center;
+}
+
+#nav_logo{
+    height: 220px;
+}
+
+#return_button img{
+    height: 35px;
+}
+
+#home_button img, #info_button img{
+    height: 30px;
+}
+
+.nav_button img {
+    height: 35px;
+}
+
+.main_reserve2{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap:40px;
+    
+    max-width: 1500px; 
+    margin-left: auto;   
+    margin-right: auto;
+}
+
+.text_reserve2{
+    color: #47764D;
+    margin-left: 10px;
+    height: 80px;
+}
+
+.seats_reserve2, .reservation_details{
+    background-color: white;
+    height: 750px;
+
+    /*border*/
+    border-radius: 10px;
+    border-style: solid;
+    border-color: #AACFA1;
+}
+
+.seats_reserve2{
+    width: 800px;
+}
+
+.reservation_details{
+    width: 580px;
+}
+
+
+/*Seats*/
+.front{
+    background-color: #A6A6A6;
+    color:white; /*text*/
+    font-size: 20px;
+
+    /*keep it center*/
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+
+    width: 200px;
+    height: 50px;
+    margin: 30px auto 40px auto; 
+}
+
+.seats_container{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    justify-content: center;
+}
+
+.seat_row{
+    display: grid;
+    /* 5 seats - gap - 5 seats */
+    grid-template-columns: repeat(5, 45px) 80px repeat(5, 45px);
+    gap: 12px;
+    justify-content: center;
+    margin: 10px 0;
+
+}
+
+
+.seat {
+    width: 45px;
+    height: 45px;
+    background-color: #D9D9D9;
+    border-radius: 5px;
+
+    /*numbering of seats*/
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+}
+
+.table_rows{
+    display: flex;
+    margin: 0 25px;
+}
+
+.tables{
+    height: 40px;
+    width: 260px;
+    margin: 0 auto; 
+    border: #505050;
+    border-style: solid;
+}
+
+.spacer_table{
+    height: 50px;
+}
+
+.availability_legend{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 60px 150px;
+    font-size: 20px;
+}
+
+.selected_legend svg{
+    color: #B4D28B;
+}
+
+.available_legend svg{
+    color: #D9D9D9;
+}
+
+.booked_legend svg{
+    color: #6D6D6D;
+}
+
+.availability_legend svg{
+    width: 40px;
+    height: 22px;
+}
+
+body, button{
+    /*override bootstrap's default font*/
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Reservation Details*/
+.details_title{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+
+    background-color: #7DB384;
+    border-radius: 10px;
+
+    width: 525px;
+    height: 85px;
+
+    /*text*/
+    color: white;
+    font-size: 36px;
+}
+
+.details_content{
+    display: flex;
+    margin: 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 10px;
+
+    background-color: #DBE8CB;
+    height: 590px;
+    width: 525px;
+
+    /*text*/
+    font-size: 22px;
+    color: #505050;
+    font-weight: 500; /*medium poppins*/
+    text-align: left;
+}
+
+.details_content_row{
+    display: flex;
+    align-items: start;
+    margin: 30px auto 10px auto;
+    gap: 42px;
+}
+
+.white_box{
+    background-color: white;
+    height: 45px;
+    width: 210px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.student_id_row{
+    margin: 30px;
+    text-decoration: underline;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.student_id_row .white_box{
+    width: 320px;
+}
+
+.anonymous_checkbox{
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.form-check{
+    margin-left: 30px;
+}
+
+.form-check-input {
+    width: 25px;
+    height: 25px;
+    accent-color: #7DB384;
+}
+
+.confirm_reservation{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 35px auto;
+}
+
+.confirm_reservation button{
+    background-color: #47764D;
+
+    width: 350px;
+    height: 70px;
+
+    border-radius: 10px;
+    border: none;
+
+    /*text*/
+    color: white;
+    font-size: 25px;
+}
+
+#id_number_form{
+    padding: 25px 45px;
+    font-size: 18px;
+}
+

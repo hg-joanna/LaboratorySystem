@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>De Lab Salle | Reserve a Lab - Step 2</title>
+        <link rel="icon" href="images/title_logo.png" type="image/png">
+        <link rel = "stylesheet" href ="styles.css">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    </head>
+
+    <body class="container_reserve2">
+        
+        <div class="header_reserve2">
+
+            <div class = "left_nav_buttons">
+                <div class="nav_button">
+                    <button id ="return_button">
+                        <img src="images/return.png">
+                        Return
+                    </button>
+                </div>
+
+                <div class="nav_button">
+                    <a href="homepage.html">
+                    <button id = "home_button">
+                        <img src="images/home.png">
+                        Home
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+            <!--LOGO-->
+            <div>
+                <img src="images/logo.png" id ="nav_logo">
+            </div>
+
+            <!--WHAT'S THIS BUTTON-->
+            <div class="nav_button">
+                <button id = "info_button">
+                    <img src="images/qMark.png">
+                    What's this
+                </button>
+            </div>
+
+        </div>
+
+        <!--Reserve a Seat text-->
+        <div class="text_reserve2">
+            <h1>Reserve a Seat</h1>
+        </div>
+
+
+        <!--Seating & Details-->
+        <div class="main_reserve2">
+
+            <!--Seating-->
+            <div class="seats_reserve2">
+                <div class="front">FRONT</div>
+
+                <div id = "seats" class = "seats_container">
+                </div>
+
+                <div class="availability_legend">
+                    <div class="selected_legend">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-circle-fill" viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="8"/>
+                        </svg>
+                        Selected
+                    </div>
+
+                    <div class ="available_legend">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-circle-fill" viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="8"/>
+                        </svg>
+                        Available
+                    </div>
+
+                    <div class="booked_legend">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-circle-fill" viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="8"/>
+                        </svg>
+                        Booked
+                    </div>
+                </div>
+            </div>
+
+            <!--Reservation Details-->
+            <div class="reservation_details">
+                <div class="details_title">
+                    Reservation Details
+                </div>
+
+                <div class="details_content">
+                    <div class="details_content_row">
+                        <div class ="details_selected">
+                            SELECTED SEAT/S
+                            <div class = "white_box"></div>
+                        </div>
+
+                        <div>
+                            DATE
+                            <div class = "white_box"></div>
+                        </div>
+                    </div>
+
+                    <div class="details_content_row"> 
+                        <div class= "details_selected">
+                            TIME SLOT
+                            <div class = "white_box"></div>
+                        </div>
+
+                        <div>
+                            NO. OF SEATS
+                            <div class = "white_box"></div>
+                        </div>  
+                    </div>
+                    
+
+                    <div class="student_id_row">
+                        <div>
+                            STUDENT ID:
+                        </div>
+                        <div class = "student_id_form">
+                            <input type="email" class="form-control" id="id_number_form" aria-describedby="id-number" placeholder="Enter ID Number (12xxxxxx)">
+                        </div>
+                    </div>
+
+                    <div class = "anonymous_checkbox">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" checked>
+                        </div>
+                        Reserve anonymously
+                    </div>
+
+                    <div class ="confirm_reservation">
+                        <button>CONFIRM</button>
+                    </div>
+
+                </div>
+
+                    
+            </div> <!--Reservation Details-->
+        </div>
+    
+
+        <script src ="script.js"></script>
+    </body>
+</html>
