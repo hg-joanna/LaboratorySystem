@@ -1,13 +1,24 @@
+/* Custom font (Poppins) from Google Drive and the Bootstrap icon fonts import */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
 
-html {
+/* Page custom styles (including headers 1 through 6) + some overrides to Bootstrap's default styling */
+html, nav, .navbar-nav, .container, .transparent-container-bg-color {
     background-color: #A8D693;
     font-family: 'Poppins', sans-serif;
 }
 
-nav, .navbar-nav {
-    font-family: 'Poppins', sans-serif;
-    background-color: #A8D693;
+.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6  {
+    color: #47764D !important;
+    text-transform: uppercase;
+}
+
+
+/* Navbar custom styles */
+.btn.btn-link {
+    --bs-btn-color: #47764D;
+    --bs-btn-hover-color: #63a16c;
+    --bs-btn-active-color: #263e29;
 }
 
 .btn.btn-primary {
@@ -20,8 +31,44 @@ nav, .navbar-nav {
     border-radius: 25px;
 }
 
+/* Button icon (image that appears before the button's text) styles */
 .button-icon {
   width: 15px;
+}
+
+
+/* Account owner - basic details panel custom styles */
+.logo {
+    width: 150px;
+}
+
+.pfp-img {
+    width: 150px; 
+    height: 150px; 
+    object-fit: cover;
+}
+
+/* Account owner - lab reservation panel custom styles + some overrides to Bootstrap's default styling */
+.edit-lab-reserv-details {
+    background-color: white !important;
+}
+
+.table, table, th, td {
+    border: 4pt solid white !important;
+}
+
+th {
+    background-color: #e7e7e7 !important;
+    text-align: center !important;
+}
+
+td {
+    background-color: #DBE8CB !important;
+    vertical-align: middle !important;
+}
+
+tr:nth-child(even) {
+    background-color: white !important;
 }
 
 
