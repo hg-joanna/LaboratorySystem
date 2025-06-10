@@ -14,13 +14,13 @@
     <div class="login-container mx-auto px-4 py-3 shadow-lg rounded-4">
       <img src="images/smiski_login.png" alt="Smiski" class="smiski-img">
 
-      <form>
+      <form id="signup-form">
         <!-- Email Input -->
         <div class="d-flex align-items-center justify-content-start w-75 mx-auto mb-3">
           <span class="input-group-text icon-addon">
             <i class="bi bi-person"></i>
           </span>
-          <input type="email" class="form-control border-0 border-bottom rounded-0 bg-transparent custom-input" placeholder="Enter Email" required>
+          <input type="email" id="email" class="form-control border-0 border-bottom rounded-0 bg-transparent custom-input" placeholder="Enter Email" required>
         </div>
 
         <!-- Password Input -->
@@ -28,7 +28,7 @@
           <span class="input-group-text icon-addon">
             <i class="bi bi-lock"></i>
           </span>
-          <input type="password" class="form-control border-0 border-bottom rounded-0 bg-transparent custom-input" id="password" placeholder="Enter Password" required>
+          <input type="password" id="password" class="form-control border-0 border-bottom rounded-0 bg-transparent custom-input" id="password" placeholder="Enter Password" required>
         </div>
 
         <!-- Confirm Password Input -->
@@ -36,7 +36,7 @@
           <span class="input-group-text icon-addon">
             <i class="bi bi-lock-fill"></i>
           </span>
-          <input type="password" class="form-control border-0 border-bottom rounded-0 bg-transparent custom-input" id="confirmpassword" placeholder="Confirm Password" required>
+          <input type="password" id="confirmpassword" class="form-control border-0 border-bottom rounded-0 bg-transparent custom-input" id="confirmpassword" placeholder="Confirm Password" required>
         </div>
   
           <!-- Account Role Classification -->
