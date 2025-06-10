@@ -14,29 +14,39 @@
       <img src="images/smiski_login.png" alt="Smiski" class="smiski-img">
 
       <form>
+        <!-- Email Input -->
         <div class="d-flex align-items-center justify-content-center mb-3 custom-input-group">
-          <img src="images/user.png" alt="User Icon" class="login-input-icon">
+          <span class="input-group-text icon-addon">
+            <i class="bi bi-person"></i>
+          </span>
           <input type="email" class="form-control border-0 border-bottom rounded-0 bg-transparent custom-input" placeholder="Enter Email" required>
         </div>
 
+        <!-- Password Input -->
          <div class="d-flex align-items-center justify-content-center mb-3 custom-input-group">
-          <img src="images/key1.png" alt="Key Icon" class="login-input-icon">
+          <span class="input-group-text icon-addon">
+            <i class="bi bi-lock"></i>
+          </span>
           <input type="password" class="form-control border-0 border-bottom rounded-0 bg-transparent custom-input" id="password" placeholder="Enter Password" required>
         </div>
 
+        <!-- Confirm Password Input -->
          <div class="d-flex align-items-center justify-content-center mb-3 custom-input-group">
-          <img src="images/key2.png" alt="Key Icon" class="login-input-icon">
+          <span class="input-group-text icon-addon">
+            <i class="bi bi-lock-fill"></i>
+          </span>
           <input type="password" class="form-control border-0 border-bottom rounded-0 bg-transparent custom-input" id="confirmpassword" placeholder="Confirm Password" required>
         </div>
   
-      <div class="d-flex align-items-center sign-classif">
-        <p>I am a</p>
-        <input type="radio" id="isstudent" name="role" value="student">
-        <label for="isstudent">Student</label>
+          <!-- Account Role Classification -->
+        <div class="d-flex align-items-center sign-classif">
+          <p>I am a</p>
+          <input type="radio" id="isstudent" name="role" value="student">
+          <label for="isstudent">Student</label>
 
-        <input type="radio" id="islabtech" name="role" value="labtech">
-        <label for="islabtech">Lab Technician</label>
-      </div>
+          <input type="radio" id="islabtech" name="role" value="labtech">
+          <label for="islabtech">Lab Technician</label>
+        </div>
 
         <button type="submit" class="btn-login">Sign Up</button>
 
