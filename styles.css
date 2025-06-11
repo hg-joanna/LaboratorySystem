@@ -31,11 +31,6 @@ html, nav, .navbar-nav, .container, .transparent-container-bg-color {
     border-radius: 25px;
 }
 
-/* Button icon (image that appears before the button's text) styles */
-.button-icon {
-  width: 15px;
-}
-
 
 /* Account owner - basic details panel custom styles */
 .logo {
