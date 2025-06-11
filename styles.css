@@ -13,6 +13,14 @@ html, nav, .navbar-nav, .container, .transparent-container-bg-color {
     text-transform: uppercase;
 }
 
+.modal-title {
+    text-transform: capitalize;
+}
+
+.modal {
+    font-family: 'Poppins', sans-serif;
+}
+
 
 /* Navbar custom styles */
 .btn.btn-link {
@@ -28,6 +36,10 @@ html, nav, .navbar-nav, .container, .transparent-container-bg-color {
     --bs-btn-hover-border-color: #63a16c;
     --bs-btn-active-bg: #263e29;
     --bs-btn-active-border-color: #263e29;
+    border-radius: 25px;
+}
+
+.btn.btn-secondary {
     border-radius: 25px;
 }
 
