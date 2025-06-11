@@ -10,7 +10,6 @@ html, nav, .navbar-nav, .container, .transparent-container-bg-color {
 
 .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6  {
     color: #47764D !important;
-    text-transform: uppercase;
 }
 
 .modal-title {
@@ -22,7 +21,11 @@ html, nav, .navbar-nav, .container, .transparent-container-bg-color {
 }
 
 
-/* Navbar custom styles */
+/* Button custom styles */
+.btn {
+    border-radius: 25px !important;
+}
+
 .btn.btn-link {
     --bs-btn-color: #47764D;
     --bs-btn-hover-color: #63a16c;
@@ -36,13 +39,7 @@ html, nav, .navbar-nav, .container, .transparent-container-bg-color {
     --bs-btn-hover-border-color: #63a16c;
     --bs-btn-active-bg: #263e29;
     --bs-btn-active-border-color: #263e29;
-    border-radius: 25px;
 }
-
-.btn.btn-secondary {
-    border-radius: 25px;
-}
-
 
 /* Account owner - basic details panel custom styles */
 .logo {

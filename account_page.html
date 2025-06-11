@@ -60,8 +60,8 @@
                             <p id="account-role" class="text-muted mb-0">Lab Technician</p>
                             <p id="account-bio" class="text-muted small">(Bio)</p>
                             <div class="d-grid gap-2 mt-3"> 
-                                <button id="edit-profile-details-btn" class="btn btn-success">Edit Profile Details</button>
-                                <button id="delete-account-btn" class="btn btn-danger">Delete Account</button>
+                                <button id="edit-profile-details-btn" class="btn btn-primary">Edit Profile Details</button>
+                                <button id="delete-account-btn" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">Delete Account</button>
                             </div>
                         </div>
                     </div>
@@ -70,7 +70,7 @@
                 <!-- Account owner's details -->
                 <div class="col-lg-8 col-md-8 col-sm-12">
                     <div class="card p-3 mb-4"> 
-                        <h5 class="card-title mb-3">Account Details</h5>
+                        <h5 class="card-title mb-3 text-uppercase">Account Details</h5>
                         <div class="row">
                             <div class="col-md-6 mb-3"> 
                                 <label for="email" class="form-label mb-1">Email</label>
@@ -93,7 +93,7 @@
 
                     <!-- Account owner's lab reservations -->
                     <div class="card p-3"> 
-                        <h5 class="card-title mb-3">Your Lab Reservations</h5>
+                        <h5 class="card-title mb-3 text-uppercase">Your Lab Reservations</h5>
                         <div class="table table-responsive">
                             <table id="lab-reservations-tabular-list" class="table table-bordered">
                                 <thead>
@@ -144,5 +144,24 @@
             </div>
         </div>
 
+        <!-- Account Deletion Confirmation -->
+        <div class="modal fade" id="deleteAccountModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+                <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5 text-danger" id="modalLabel">Delete Account</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6><strong>Are you sure you want to delete your account?</strong></h6>
+                    Once you've deleted your account, it will be permanently deleted. <strong class="text-danger">THIS CANNOT BE UNDONE.</strong>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" onclick="">Yes</button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">No</button>
+                </div>
+                </div>
+            </div>
+        </div>
     </body>
 </html>
