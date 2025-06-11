@@ -54,25 +54,26 @@ html, nav, .navbar-nav, .container, .transparent-container-bg-color {
 
 /* Account owner - lab reservation panel custom styles + some overrides to Bootstrap's default styling */
 .edit-lab-reserv-details {
-    background-color: white !important;
+    --bs-table-bg: white;
 }
 
 .table, table, th, td {
-    border: 4pt solid white !important;
+    --bs-border-width: 4pt;
+    --bs-border-color: white;
 }
 
 th {
-    background-color: #e7e7e7 !important;
+    --bs-table-bg: #e7e7e7;
     text-align: center !important;
 }
 
-td {
-    background-color: #DBE8CB !important;
+tr {
+    --bs-table-bg: #DBE8CB;
     vertical-align: middle !important;
 }
 
 tr:nth-child(even) {
-    background-color: white !important;
+    --bs-table-bg: white;
 }
 
 
