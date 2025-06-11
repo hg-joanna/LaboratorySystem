@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
 @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
 
-
 /*FOR FINAL CLEANING*/
 /* Log In and Set up Page*/
 .login-page {
@@ -151,7 +150,7 @@ body h1 {
   pointer-events: none;
 }
 
-.dropdown-menu {
+#time-options.dropdown-menu {
   max-height: 200px;
   overflow-y: auto;
   display: none;
@@ -160,12 +159,18 @@ body h1 {
   z-index: 10;
 }
 
-.slct-wrapper:focus-within .dropdown-menu {
+
+.slct-wrapper:focus-within #time-options.dropdown-menu {
   display: block;
   background-color: white;
   border: 1px solid #AACFA1;
   border-radius: 5px;
 }
+
+.dropdown-menu.show {
+  display: block !important;
+}
+
 
 
 .qty-input input {
@@ -222,4 +227,11 @@ body h1 {
     background-color: #47764D !important; 
 }
 
+.modal-title {
+    text-transform: capitalize;
+}
+
+.modal {
+    font-family: 'Poppins', sans-serif;
+}
 
