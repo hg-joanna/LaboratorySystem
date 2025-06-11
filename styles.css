@@ -69,7 +69,7 @@ th {
 
 tr {
     --bs-table-bg: #DBE8CB;
-    vertical-align: middle !important;
+    vertical-align: middle;
 }
 
 tr:nth-child(even) {
