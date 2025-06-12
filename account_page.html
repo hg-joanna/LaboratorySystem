@@ -10,21 +10,8 @@
         <script src="script.js"></script>
     </head>
 
-    <body>
+    <body hidden>
         <!-- Navbar -->
-        <!-- The images used here are the one's provided by my groupmates that came from third-party sources.
-             Unfortunately these PNG images are not vector based nor characters from a custom font and therefore would
-             possibly have some quality degradation when the page is displayed on devices with high-DPI displays.
-             
-             In the future, it is best to transition away from this and use Bootstrap's custom icon fonts (or similar technologies)
-             wherein if the page is displayed on devices with high-DPI displays, they will no longer degrade in quality.
-
-             Furthermore, this will speed up front-end development as you will no longer have to source some icons and
-             store them on your devices as they could consume some storage (organization logos, and account owner profile
-             pictures are exempted to this, those things needed to be stored in our end).
-
-             More about Bootstrap's custom icon font: https://icons.getbootstrap.com/
-         -->
         <nav class="navbar px-5 py-5">
         <ul class="navbar-nav w-100 d-flex flex-row gap-2">
             <li class="nav-item">
@@ -55,11 +42,15 @@
                         <div class="text-center">
                             <img id="org-logo" src="./images/logo.png" alt="De Lab Salle Logo" class="img-fluid mb-3 logo">
                             <div class="profile-pic-placeholder mb-3">
-                                <img id="profile-pic" src="./images/pfp.jpg" alt="Profile Avatar" class="rounded-circle img-fluid pfp-img">
+                                <img id="profile-pic" src="./images/pfp.jpg" alt="Profile Picture" class="rounded-circle img-fluid pfp-img">
                             </div>
                             <h4 id="account-name" class="mb-1">Name</h4>
+                            <input type="text" class="h4 text-center fs-4 fw-medium form-control" id="edit-acc-name"/>
+                            <label id="acc_name_err_msg" for="edit-acc-name" class="text-danger"></label>
                             <p id="account-role" class="text-muted mb-0">Lab Technician</p>
+                            <!-- <input type="text" class="form-control" id="edit-role"/> -->
                             <p id="account-bio" class="text-muted small">(Bio)</p>
+                            <textarea type="text" class="form-control text-center" id="edit-bio" placeholder="Enter your new Bio..."></textarea>
                             <div id="NormalMode" class="d-grid gap-2 mt-3"> 
                                 <button id="edit-profile-details-btn" class="btn btn-primary">Edit Profile Details</button>
                                 <button id="delete-account-btn" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">Delete Account</button>
@@ -107,7 +98,7 @@
                     </div>
 
                     <!-- Account owner's lab reservations -->
-                    <div class="card p-3"> 
+                    <div id="LabReservations" class="card p-3"> 
                         <h5 class="card-title mb-3 text-uppercase">Your Lab Reservations</h5>
                         <div class="table table-responsive">
                             <table id="lab-reservations-tabular-list" class="table table-bordered">
