@@ -61,12 +61,12 @@
                             <p id="account-role" class="text-muted mb-0">Lab Technician</p>
                             <p id="account-bio" class="text-muted small">(Bio)</p>
                             <div id="NormalMode" class="d-grid gap-2 mt-3"> 
-                                <button id="edit-profile-details-btn" class="btn btn-primary" onclick="editProfileDetails();">Edit Profile Details</button>
+                                <button id="edit-profile-details-btn" class="btn btn-primary">Edit Profile Details</button>
                                 <button id="delete-account-btn" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">Delete Account</button>
                             </div>
-                            <div id="EditAccountMode" class="d-grid gap-2 mt-3 d-none"> 
-                                <button id="edit-profile-details-btn" class="btn btn-primary" onclick="editProfileDetails();">Save Changes</button>
-                                <button id="delete-account-btn" class="btn btn-outline-primary" onclick="cancelEditProfile();">Cancel</button>
+                            <div id="EditAccountMode" class="d-grid gap-2 mt-3"> 
+                                <button id="save-changes-btn" class="btn btn-primary">Save Changes</button>
+                                <button id="cancel-button" class="btn btn-outline-secondary">Cancel</button>
                             </div>
                         </div>
                     </div>
@@ -79,26 +79,28 @@
                         <div class="row">
                             <div class="col-md-6 mb-3"> 
                                 <label for="email" class="form-label mb-1">Email</label>
-                                <input type="text" class="form-control" id="email" value="123@dlsu.edu.ph" readonly>
+                                <input type="text" class="form-control" id="email" value="123@dlsu.edu.ph"/>
+                                <label id="email_err_msg" for="email" class="text-danger"></label>
                             </div>
                             <div class="col-md-6 mb-3"> 
                                 <label for="idNumber" class="form-label mb-1">ID Number</label>
-                                <input type="number" class="form-control" id="idNumber" value="12345678" readonly>
+                                <input type="number" class="form-control" id="idNumber" value="12345678" maxlength="8"/>
+                                <label id="id_num_err_msg" for="number" class="text-danger"></label>
                             </div>
                             <div class="col-md-6 mb-3"> 
                                 <label for="birthday" class="form-label mb-1">Birthday</label>
-                                <input id="setBirthdate" class="form-control" type="date" value="2001-01-01" readonly/>
+                                <input id="birthday" class="form-control" type="date" value="2001-01-01"/>
                             </div>
                             <div class="dropdown col-md-6 mb-3">
-                                <label for="pronouns_lbl " class="form-label mb-1">Pronouns</label>
+                                <label for="pronouns" class="form-label mb-1">Pronouns</label>
                                 <input id="pronouns" type="text" class="form-control" value="He/Him" readonly>
-                                <select id="edit-pronouns" class="form-select" aria-label="Default select example" hidden>
-                                    <option value="1">None</option>
-                                    <option value="2">She/Her</option>
-                                    <option value="3">He/Him</option>
-                                    <option value="4">They/Them</option>
-                                    <option value="5">She/They</option>
-                                    <option value="6">He/They</option>
+                                <select id="edit-pronouns" class="form-select" aria-label="Default select example">
+                                    <option value="No preference">No preference</option>
+                                    <option value="She/Her">She/Her</option>
+                                    <option value="He/Him">He/Him</option>
+                                    <option value="They/Them">They/Them</option>
+                                    <option value="She/They">She/They</option>
+                                    <option value="He/They">He/They</option>
                                 </select>
                             </div>
                         </div>
