@@ -1,4 +1,5 @@
 $(document).ready(function() {
+    // In the upcoming days, these should be stored in a separate JSON file. JSON will be our data source for phase 1 of this MCO.
     const $pfpLocation = 'https://scontent.fmnl4-4.fna.fbcdn.net/v/t39.30808-1/241213937_3202479459979895_2265256663392577399_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=102&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeFzBvtcRYWKG0x_bnU9MPnSEps7GD9kCt4SmzsYP2QK3nc8aaL0t10k9g7C23Um7MUnymqo-65MD0PssQc8snZx&_nc_ohc=tkZMhGgxR-kQ7kNvwHiE77F&_nc_oc=AdmaaAn98y7ktHTi7wz7cx6_d6ccI3XFtZZwQ1-pSO-zb7ZO71abensywW2c1Ktu97Wu_9wdctRWN4ln9EZNHyWg&_nc_zt=24&_nc_ht=scontent.fmnl4-4.fna&_nc_gid=5BB9E_6xLCWpbPS8XEK2Cg&oh=00_AfPYZWNIhv0luakFYoVSgh8U63y-bb6P-YLV_b9ClTZRvQ&oe=68508FD9';
     const $fullname = 'Marr Raimund Salcedo';
     const $userRole = 'Lab Technician';
@@ -31,7 +32,7 @@ $(document).ready(function() {
     var acc_name_err_msg = $('#acc_name_err_msg');
     var lab_reservations_pane = $('#LabReservations');
 
-    let originalValues = {};
+    let originalValues = {}; // This should be an empty array in the upcoming days.
 
      function setFormEditable(isEditable) {
         id_num_err_msg.addClass('d-none');
@@ -85,7 +86,7 @@ $(document).ready(function() {
             idNumber: $idNumberInput,
             birthdate: $birthdateInput,
             pronouns: $pronouns
-        };
+        }; // This should be an array of JSON-formatted data from the JSON file in the upcoming days.
         loadData();
         setFormEditable(false);
      }
