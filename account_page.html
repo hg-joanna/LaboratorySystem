@@ -84,9 +84,21 @@
                                 <label for="birthday" class="form-label mb-1">Birthday</label>
                                 <input type="text" class="form-control" id="birthday" value="01/01/2001" readonly>
                             </div>
-                            <div class="col-md-6 mb-3">
+                            <div class="dropdown col-md-6 mb-3">
                                 <label for="pronouns" class="form-label mb-1">Pronouns</label>
-                                <input type="text" class="form-control" id="pronouns" value="He/Him" readonly>
+                                <br>
+                                <button class="btn btn-primary dropdown-toggle" type="button" id="proNounsdropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Dropdown button
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="proNounsdropdownMenuButton">
+                                    <li><a class="dropdown-item" href="#">None</a></li>
+                                    <li><a class="dropdown-item" href="#">She/Her</a></li>
+                                    <li><a class="dropdown-item" href="#">He/Him</a></li>
+                                    <li><a class="dropdown-item" href="#">They/Them</a></li>
+                                    <li><a class="dropdown-item" href="#">She/They</a></li>
+                                    <li><a class="dropdown-item" href="#">He/They</a></li>
+                                </ul>
+                                <!-- <input type="" class="form-control" id="pronouns" value="He/Him" readonly> -->
                             </div>
                         </div>
                     </div>
