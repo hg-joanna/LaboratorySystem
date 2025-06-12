@@ -16,7 +16,7 @@ html, nav, .navbar-nav, .container, .transparent-container-bg-color {
     text-transform: capitalize;
 }
 
-.modal {
+.modal, .offcanvas, .offcanvas-tile, .offcanvas-body {
     font-family: 'Poppins', sans-serif;
 }
 

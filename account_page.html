@@ -25,7 +25,7 @@
                     </button>
                 </li>
                 <li class="nav-item ms-auto">
-                    <button id="help-btn" class="btn btn-primary btn-sm"  data-bs-toggle="modal" data-bs-target="#helpModal">
+                    <button id="help-btn" class="btn btn-primary btn-sm"  data-bs-toggle="offcanvas" data-bs-target="#helpPane">
                         <i class="bi bi-question-circle-fill me-1"></i>What's this?
                     </button>
                 </li>
@@ -143,21 +143,15 @@
             </div>
         </div>
 
-        <!-- Help dialog -->
-        <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-scrollable">
-                <div class="modal-content">
-                <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="helpModalLabel">Account Page Help</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    This page allows you to view and modify your account details, modifying your account profile, as well as deleting your account, and viewing your lab reservations.
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
-                </div>
-                </div>
+        <!-- Help pane -->
+        <div class="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="helpPane" aria-labelledby="helpPaneLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="helpPaneTitle">Account Page Help</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body" id="helpPaneBody">
+                <p>This page allows you to view and modify your account details, modify your account profile, as well as deleting your account, and viewing your lab reservations.</p>
+                <p>The availablity and accessibility of any of these features of the account page will depend on what type of user are you &lpar;your user role which can be found just below your full name&rpar;.</p>
             </div>
         </div>
 
