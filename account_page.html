@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title id="page-title"> De Lab Salle | Account Page - {Account_Name}</title>
-        <link rel="icon" href="images/title_logo.png" type="image/png">
+        <title id="page-title"> De Lab Salle | Account Page</title>
+        <link rel="icon" href="./images/title_logo.png" type="image/png">
         <link href="styles.css" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
@@ -13,23 +13,23 @@
     <body hidden>
         <!-- Navbar -->
         <nav class="navbar px-5 py-5">
-        <ul class="navbar-nav w-100 d-flex flex-row gap-2">
-            <li class="nav-item">
-                <button id="return-btn" class="btn btn-primary btn-sm" onclick="window.history.back();">
-                    <i class="bi bi-arrow-left-circle me-1"></i>Return
-                </button>
-            </li>
-            <li class="nav-item">
-                <button id="home-btn" class="btn btn-primary btn-sm" onclick="window.location.href='homepage.html';">
-                    <i class="bi bi-house-door-fill me-1"></i>Home
-                </button>
-            </li>
-            <li class="nav-item ms-auto">
-                <button id="help-btn" class="btn btn-primary btn-sm"  data-bs-toggle="modal" data-bs-target="#helpModal">
-                    <i class="bi bi-question-circle-fill me-1"></i>What's this?
-                </button>
-            </li>
-        </ul>
+            <ul class="navbar-nav w-100 d-flex flex-row gap-2">
+                <li class="nav-item">
+                    <button id="return-btn" class="btn btn-primary btn-sm" onclick="window.history.back();">
+                        <i class="bi bi-arrow-left-circle me-1"></i>Return
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button id="home-btn" class="btn btn-primary btn-sm" onclick="window.location.href='homepage.html';">
+                        <i class="bi bi-house-door-fill me-1"></i>Home
+                    </button>
+                </li>
+                <li class="nav-item ms-auto">
+                    <button id="help-btn" class="btn btn-primary btn-sm"  data-bs-toggle="modal" data-bs-target="#helpModal">
+                        <i class="bi bi-question-circle-fill me-1"></i>What's this?
+                    </button>
+                </li>
+            </ul>
         </nav>
 
         <!-- Main contents of the page -->
@@ -57,7 +57,7 @@
                             </div>
                             <div id="EditAccountMode" class="d-grid gap-2 mt-3"> 
                                 <button id="save-changes-btn" class="btn btn-primary">Save Changes</button>
-                                <button id="cancel-button" class="btn btn-outline-secondary">Cancel</button>
+                                <button id="cancel-button-modal-trigger" data-bs-toggle="modal" data-bs-target="#cancelChangeProfileModal" class="btn btn-outline-secondary">Cancel</button>
                             </div>
                         </div>
                     </div>
@@ -162,7 +162,7 @@
         </div>
 
         <!-- Account Deletion Confirmation -->
-        <div class="modal fade" id="deleteAccountModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal fade" id="deleteAccountModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="accountDeletionModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
                 <div class="modal-content">
                 <div class="modal-header">
@@ -176,6 +176,25 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-danger" onclick="">Yes</button>
                     <button type="button" class="btn btn-primary" data-bs-dismiss="modal">No</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cancel account profile change confirmation -->
+        <div class="modal fade" id="cancelChangeProfileModal" tabindex="-1" aria-labelledby="cancelChangeProfileModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+                <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="modalLabel">Cancel Edit Profile Details</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Once you cancel, the changes/edits you've just made to your profile will not be saved.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" id="cancel-button" data-bs-dismiss="modal">Discard changes and cancel</button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Keep editing</button>
                 </div>
                 </div>
             </div>
