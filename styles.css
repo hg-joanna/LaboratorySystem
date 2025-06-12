@@ -20,6 +20,20 @@ html, nav, .navbar-nav, .container, .transparent-container-bg-color {
     font-family: 'Poppins', sans-serif;
 }
 
+/* ID number input field (By default when input type is set to number,
+    the inner and outer spin buttons appear. This part of the CSS
+    overrides it to ensure that those buttons don't appear yet the
+    input will only accept numerical inputs */
+
+/* Chrome and other Chromium-based browsers */
+input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+
+/* Firefox and other Gecko-based browsers */
+input[type="number"] {
+    -moz-appearance: textfield;
+}
 
 /* Button custom styles */
 .btn {
@@ -37,6 +51,15 @@ html, nav, .navbar-nav, .container, .transparent-container-bg-color {
     --bs-btn-border-color: #47764D;
     --bs-btn-hover-bg: #63a16c;
     --bs-btn-hover-border-color: #63a16c;
+    --bs-btn-active-bg: #263e29;
+    --bs-btn-active-border-color: #263e29;
+}
+
+.btn.btn-outline-primary {
+    --bs-btn-border-color: #47764D;
+    color: #47764D;
+    --bs-btn-hover-bg: #47764D;
+    --bs-btn-hover-border-color: #47764D;
     --bs-btn-active-bg: #263e29;
     --bs-btn-active-border-color: #263e29;
 }
