@@ -57,6 +57,7 @@ body.homepage{
 #homepage-logo{
     max-height: 120px;     
     height: auto;
+    margin-left: 70px;
 }
 
 #homepage-account{
