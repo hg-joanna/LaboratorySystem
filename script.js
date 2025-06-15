@@ -54,12 +54,8 @@ $(document).ready(function(){
 function updateSelectedSeats()
 {
     var selected = [];
-    
+
 }
 
 /*for checking in console*/
 console.log("JS loaded");
-
-
-/* FOR SEATS: https://getbootstrap.com/docs/5.1/forms/checks-radios/
-*/
