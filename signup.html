@@ -28,7 +28,7 @@
           <span class="input-group-text icon-addon">
             <i class="bi bi-lock"></i>
           </span>
-          <input type="password" id="password" class="form-control border-0 border-bottom rounded-0 bg-transparent custom-input" id="password" placeholder="Enter Password" required>
+          <input type="password" id="password" class="form-control border-0 border-bottom rounded-0 bg-transparent custom-input" placeholder="Enter Password" required>
         </div>
 
         <!-- Confirm Password Input -->
@@ -36,7 +36,7 @@
           <span class="input-group-text icon-addon">
             <i class="bi bi-lock-fill"></i>
           </span>
-          <input type="password" id="confirmpassword" class="form-control border-0 border-bottom rounded-0 bg-transparent custom-input" id="confirmpassword" placeholder="Confirm Password" required>
+          <input type="password" id="confirmpassword" class="form-control border-0 border-bottom rounded-0 bg-transparent custom-input" placeholder="Confirm Password" required>
         </div>
   
           <!-- Account Role Classification -->
@@ -49,6 +49,9 @@
             <label for="islabtech" class="mb-0">Lab Technician</label>
           </div>
 
+          <p id="signup-error" class="text-danger small mt-2 text-center d-none"></p>
+
+
         <button type="submit" class="btn btn-primary w-50 rounded-pill">Sign Up</button>
 
         <p class="text-muted mt-3 small text-center">Already have an account? <a href="login.html" class="text-muted custom-link">Log In</a></p>
@@ -56,7 +59,8 @@
     </div>
 
   </div>
- 
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
