@@ -150,29 +150,6 @@ body h1 {
   pointer-events: none;
 }
 
-#time-options.dropdown-menu {
-  max-height: 200px;
-  overflow-y: auto;
-  display: none;
-  position: absolute;
-  top: 100%;
-  z-index: 10;
-}
-
-
-.slct-wrapper:focus-within #time-options.dropdown-menu {
-  display: block;
-  background-color: white;
-  border: 1px solid #AACFA1;
-  border-radius: 5px;
-}
-
-.dropdown-menu.show {
-  display: block !important;
-}
-
-
-
 .qty-input input {
     border: 2px solid #AACFA1;
 }
