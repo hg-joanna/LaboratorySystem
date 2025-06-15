@@ -46,7 +46,7 @@ body.homepage{
     display: flex;
     align-items: center;
     gap: 20px;
-    padding: 40px;
+    padding: 30px 40px;
 }
 
 /*Homepage: View & Log Out*/
@@ -62,12 +62,12 @@ body.homepage{
 }
 
 #homepage-logo{
-    max-height: 120px;     
+    max-height: 110px;     
     height: auto;
 }
 
 #homepage-account{
-    max-height: 165px;
+    max-height: 130px;
     border-radius: 50%;
     border: solid;
     border-color: #47764D;
