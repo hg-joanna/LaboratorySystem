@@ -1,129 +1,114 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-/*TO DO:
-    - Add dropdown content
-    - Clean HTML tags
-    - Clean CSS Codes
-    - JS: Toggle Selection of seats
-    - Change Navigation Bar
-    - Flex Layout Numbering
-    - ETC.
-*/
+/*NOTE: WILL STILL EDIT A LOT -- pushing only fixed pages first*/
 
-body{
-    font-family: 'Poppins', sans-serif;
+/*Override Bootstrap's main font*/
+body, button, input, select, textarea, label {
+    font-family: 'Poppins', sans-serif !important;
 }
 
+/*Background color for the page*/
+body{
+    background-color: #E4E8E0;
+}
+
+/*Homepage has a different background*/
 body.homepage{
     background-image: url('images/homepage_bg.png');
     background-size: cover;
 }
 
-/*background color*/
-body.container_reserve2, body.container_viewslots{
-    background-color: #E4E8E0;
-}
-
-.container_homepage{
+.homepage-container{
     display: flex;
     flex-direction: column;
     gap: 30px;
     padding: 40px;
 }
 
-.main_content_homepage {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 40px;
-
-    /* keep it center*/
-    width: 1500px;
-    margin: 0 auto;
-}
-
-.header_homepage{
+/*Homepage: Header*/
+.homepage-header{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    
     background-color: #F1FFE1;
-
-    /*spacing & size*/
-    height: 250px;
-    padding-left: 50px;
-    padding-right: 50px;
-
-    /*text*/
+    border: 5px solid #AACFA1;
+    border-radius: 20px;
+    height: auto;
+    min-height: 120px;
+    flex-wrap: wrap;
+    padding: 0 20px;
+    min-width: 900px;
     color: #869F80;
     font-size: 25px;
-
-    /*border*/
-    border-radius: 20px;
-    border-color: #AACFA1;
-    border-width: 5px;
-    border-style: solid;
 }
 
-.header_homepage_right{
+/*Homepage: Log out & account pic*/
+.homepage-header-right, .homepage-header-left{
     display: flex;
     align-items: center;
+    gap: 20px;
+    padding: 40px;
 }
 
-#logout_link{
+#logout-link{
     color:#869F80;
-    padding-right: 40px;
 }
 
-#logo_pic{
-    height: 400px;
-    margin-top: 40px;
-    margin-left: 135px;
+#homepage-logo{
+    max-height: 120px;     
+    height: auto;
 }
 
-#account_pic{
-    height: 165px;
+#homepage-account{
+    max-height: 165px;
     border-radius: 50%;
     border: solid;
     border-color: #47764D;
+    height: auto;
+    width: auto;
 }
 
-.design_homepage{
-    flex: 1;
+/*Homepage: Main Content*/
+.homepage-main{
     display: flex;
     justify-content: center;
-    margin-right: 40px;
+    align-items: flex-start;
+    gap: 40px;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    flex-wrap: wrap;
 }
 
-.design_homepage img{
-    height: 600px;
+/*Homepage: Sitting Smiski*/
+.homepage-design{
+    display: flex;
+    justify-content: center;
 }
 
-.buttons_homepage{
+.homepage-design img{
+    height: auto;
+    max-height: 600px;
+}
+
+/*Homepage: Buttons Container*/
+.homepage-buttons{
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    margin-right: 60px;
-    margin-top: 25px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30px;
 }
 
-
-.buttons_homepage button{
+.homepage-buttons button{
     background-color: white;
-
     display: flex;
     align-items: center;
-    gap: 35px;
-
-    /*border*/
+    border: 5px solid #AACFA1;
     border-radius: 25px;
-    border-color: #AACFA1;
-    border-style: solid;
-    border-width: 5px;
     box-shadow: 0px 5px 5px rgb(188, 188, 188);
 
     /*font*/
-    font-family: 'Poppins', sans-serif;
     font-weight: 500;
     font-size: 28px;
     text-align: left;
@@ -131,24 +116,44 @@ body.container_reserve2, body.container_viewslots{
     /*spacing & size*/
     height: 120px;
     width: 550px;
-    margin: 12px; /*spacing of the buttons*/
-    
+    margin: 12px; /*gap between buttons*/
+    padding: 0 50px;
+    transition: background 0.2s, border-color 0.2s;
 }
 
-.buttons_homepage button:hover{
+/*Homepage: Button SVGs from Bootstrap*/
+.bi.bi-search,.bi.bi-laptop, .bi.bi-archive, .bi.bi-eye {
+    font-size: 45px;
+    padding-right: 40px;
+}
+
+.homepage-buttons button:hover{
     background-color: #AACFA1;
     border-color: #7DB384;
 }
 
-.buttons_homepage img {
-    width: 68px;
-    padding: 10px;
-    margin-left: 25px;
+.homepage-buttons a {
+    text-decoration: none; /*Override Bootstrap link format*/
 }
 
-.buttons_homepage a {
-    text-decoration: none;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -296,6 +301,7 @@ body.container_reserve2, body.container_viewslots{
     height: 45px;
     background-color: #D9D9D9;
     border-radius: 5px;
+    border: none;
 
     /*numbering of seats*/
     display: flex;
@@ -536,11 +542,6 @@ body.container_reserve2, body.container_viewslots{
 
 .qty-input input {
     border: 2px solid #AACFA1;
-}
-
-body, button, label{
-    /*override bootstrap's default font*/
-    font-family: 'Poppins', sans-serif !important;
 }
 
 /*self*/
