@@ -1,0 +1,65 @@
+
+/*Reservation 1- Left*/
+.r1-slct {
+    flex: 1;
+    background-color: #DBE8CB;
+    border-radius: 10px;
+    border: solid #AACFA1;
+}
+
+.slct-date, .slct-time{
+    display: flex;
+    flex-direction: column;
+    margin: 45px 20px; /*edited*/
+
+}
+
+.slct-date label, .slct-time label{
+    background-color: #47764D;
+    
+    /*edited*/
+    font-size: 20px;
+    color: white;
+    font-weight: 400;
+    height: 55px;
+    border-radius: 10px;
+    line-height: 55px;
+    
+}
+
+.slct-wrapper {
+  position: relative;
+  border: 2px solid #AACFA1;
+  border-radius: 5px;
+  margin: 18px 0;
+  height: 55px;
+}
+
+.slct-wrapper input {
+  border: none;
+  padding-right: 30px;
+  background-color: white;
+  height: 50px; /*edited*/
+}
+
+
+.dropdown-menu {
+  max-height: 200px;
+  overflow-y: auto;
+  display: none;
+  position: absolute;
+  top: 100%;
+  z-index: 10;
+}
+
+.slct-wrapper:focus-within .dropdown-menu {
+  display: block;
+  background-color: white;
+  border: 1px solid #AACFA1;
+  border-radius: 5px;
+}
+
+
+.qty-input input {
+    border: 2px solid #AACFA1;
+}

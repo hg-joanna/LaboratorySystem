@@ -1,49 +1,39 @@
-const seat_container = document.getElementById("seats");
+const $seat_container = $("#seats");
 
-for (let i = 0; i < 4; i++)
-{
-    const row = document.createElement("div");
-    row.classList.add("seat_row");
+for (let i = 0; i < 4; i++) {
+    const $row = $("<div>").addClass("seat_row");
 
-    for (let j = 1; j <= 10; j++)
-    {
-        const seat = document.createElement("div");
-        seat.classList.add("seat");
+    for (let j = 1; j <= 10; j++) {
 
-        /*seat number formatting*/
+        /*seat numbering*/
         const seat_no = i * 10 + j;
-        seat.textContent = String(seat_no).padStart(2, '0');
-        row.appendChild(seat);
 
-        /*middle partition*/
-        if (j == 5)
-        {
-            row.appendChild(document.createElement("div"));
+        /*creating a button seat, then naming convention*/
+        const $seat = $("<button>").addClass("seat").text(String(seat_no).padStart(2, '0'));
+        $row.append($seat);
+
+        /* space between rows*/
+        if (j == 5) {
+            $row.append($("<div>"));
         }
     }
 
-    seat_container.appendChild(row);
+    $seat_container.append($row);
 
-    if (i == 0 || i == 2)
-    {
-        const table_row = document.createElement("div");
-        table_row.classList.add("table_rows");
-
-        for (let k = 0; k < 2; k++)
-        {
-            const table = document.createElement("div");
-            table.classList.add("tables");
-            table_row.appendChild(table);
+    /*division of seats and tables formatting*/
+    if (i == 0 || i == 2) {
+        const $table_row = $("<div>").addClass("table_rows");
+        for (let k = 0; k < 2; k++) {
+            const $table = $("<div>").addClass("tables");
+            $table_row.append($table);
         }
-
-        seat_container.appendChild(table_row);
+        $seat_container.append($table_row);
     }
 
-    if (i == 1)
-    {
-        const spacer = document.createElement("div");
-        spacer.classList.add("spacer_table");
-        seat_container.appendChild(spacer);
+    /*space between 11 and 21's row*/
+    if (i == 1) {
+        const $spacer = $("<div>").addClass("spacer_table");
+        $seat_container.append($spacer);
     }
 }
 
