@@ -42,7 +42,6 @@ body.homepage{
     font-size: 25px;
 }
 
-/*Homepage: Log out & account pic*/
 .homepage-header-right, .homepage-header-left{
     display: flex;
     align-items: center;
@@ -50,14 +49,21 @@ body.homepage{
     padding: 40px;
 }
 
+/*Homepage: View & Log Out*/
+.homepage-header-left{
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
 #logout-link{
     color:#869F80;
+    font-weight: bold;
 }
 
 #homepage-logo{
     max-height: 120px;     
     height: auto;
-    margin-left: 70px;
 }
 
 #homepage-account{
