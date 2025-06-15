@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    margin-top: 0 !important;
+}
+
+#pfp_pic {
+    height: auto;
+    width: 100px;
+    border-radius:100px;
+}
+
+#main_logo {
+    height: auto;
+    width: 250px;
+}
+
+#search_bar {
+    width: 500px;
+    border: 1px solid #73AD21;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+#search_btn {
+    margin: auto;
+    width: 100px;
+    padding: 13.5px;
+    border-radius: 5px !important;
+}
+
+.form-select {
+  border: 1px solid #47764D !important;
+  border-radius: 5px !important;
+    height: 50px;
+    width: 150px !important;
+}
+
+/* change name to text-header*/
+.legend_header {
+    color: #47764D;
+    
+}
+
+table {
+    border-collapse: separate !important;
+    border-spacing: 0 10px; /* horizontal = 0, vertical = 10px */
+}
+
+table th,
+table td {
+    text-align: center;
+    vertical-align: middle; /* optional: centers text vertically too */
+}
+
+.table-headers th {
+  background-color: #47764D !important;
+  color: white !important;
+  font-weight: normal;
+    border: 1px transparent; /* the visible "row" border */
+  padding: 10px;
+}
+
+.table-data td {
+  border: 1px solid #47764D; /* the visible "row" border */
+  padding: 10px;
+}
+
+/* Round the first and last th cells */
+.table-headers th:first-child {
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+
+.table-headers th:last-child {
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+.table-data td:first-child {
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+
+.table-data td:last-child {
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+html, nav, .container-fluid, .transparent-container-bg-color, h1 {
+    background-color: #E4E8E0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn {
+    height: auto;
+    width: 90px;
+    border-radius: 25px !important;
+}
+
+.btn.btn-link {
+    --bs-btn-color: #47764D;
+    --bs-btn-hover-color: #63a16c;
+    --bs-btn-active-color: #263e29;
+}
+
+.btn.btn-primary {
+    --bs-btn-bg: #47764D;
+    --bs-btn-border-color: #47764D;
+    --bs-btn-hover-bg: #63a16c;
+    --bs-btn-hover-border-color: #63a16c;
+    --bs-btn-active-bg: #263e29;
+    --bs-btn-active-border-color: #263e29;
+}
+
+.btn.btn-outline-primary {
+    --bs-btn-border-color: #47764D;
+    color: #47764D;
+    --bs-btn-hover-bg: #47764D;
+    --bs-btn-hover-border-color: #47764D;
+    --bs-btn-active-bg: #263e29;
+    --bs-btn-active-border-color: #263e29;
+}
