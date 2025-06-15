@@ -478,12 +478,19 @@ body h1 {
     height: 50px;
 }
 
-/*not clickable*/
+/*View Slots: not clickable*/
 .view-slots-container #seats .seat{
     pointer-events: none;
     cursor: default;
-
 }
 
+/*Reserve Page 2: Hover Seats*/
+.reserve2-main #seats .seat:not(.toggled):hover{
+    background-color: #A6A6A6;
+}
 
+.seat.toggled {
+    background: #B4D28B;
+    box-shadow: 0 8px 16px 0 #B4D28B, 0 6px 20px 0;
+}
 
