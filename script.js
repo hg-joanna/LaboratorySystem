@@ -94,6 +94,7 @@ $(document).ready(function() {
             account_bio.show();
             edit_pronouns.hide();
             pronouns_lbl.removeClass('d-none');
+            edit_birthdate.prop('readonly', true);
             edit_idNum.show();
             edit_schoolEmail.show();
             idNoLbl.show();
@@ -132,6 +133,7 @@ $(document).ready(function() {
         }
 
         edit_schoolEmail.val(users[idx].email);
+        edit_idNum.val(user_details[idx].idNumber);
         edit_account_name.val(user_details[idx].fullname);
         edit_birthdate.val(user_details[idx].birthdate);
         edit_pronouns.val(user_details[idx].pronouns);
