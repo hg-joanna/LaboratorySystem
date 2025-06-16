@@ -65,5 +65,139 @@ function updateSelectedSeats()
 
 }
 
-/*for checking in console*/
-console.log("JS loaded");
+
+/*VIEW SLOTS PAGE & RESERVE 1 PAGE*/
+
+$(document).ready(function(){
+
+
+    // TIME SLOT DROPDOWN
+    /*Required Intervals of 30 minutes*/
+    const times = [
+    "08:00 AM - 08:30 AM", "08:30 AM - 09:00 AM",
+    "09:00 AM - 09:30 AM", "09:30 AM - 10:00 AM",
+    "10:00 AM - 10:30 AM", "10:30 AM - 11:00 AM",
+    "11:00 AM - 11:30 AM", "11:30 AM - 12:00 PM",
+    "12:00 PM - 12:30 PM", "12:30 PM - 01:00 PM",
+    "01:00 PM - 01:30 PM", "01:30 PM - 02:00 PM",
+    "02:00 PM - 02:30 PM", "02:30 PM - 03:00 PM",
+    "03:00 PM - 03:30 PM", "03:30 PM - 04:00 PM",
+    "04:00 PM - 04:30 PM", "04:30 PM - 05:00 PM",
+    "05:00 PM - 05:30 PM", "05:30 PM - 06:00 PM"
+    ];
+
+    const $dropdown = $("#time-options");
+    const $timeInput = $("#time-input");
+
+    // Lists each time slot for dropdown
+    times.forEach(function (time) {
+        const $li = $("<li>")
+        .addClass("dropdown-item")
+        .text(time)
+        .on("click", function () {
+            $timeInput.val(time); // Fill input
+            $dropdown.removeClass("show"); // Hide dropdown
+        });
+        $dropdown.append($li);
+    });
+
+    // Show dropdown on focus/click
+    $timeInput.on("focus", function () {
+        $dropdown.addClass("show");
+    });
+
+    // Hide dropdown when clicking outside
+    $(document).on("click", function (e) {
+        if (!$(e.target).closest(".slct-time").length) {
+        $dropdown.removeClass("show");
+        }
+    });
+
+
+    /*VIEW SLOTS - Select Lab*/
+    const labs = ["G404", "G302A", "G302B", "G211", "G210"];
+
+    const $labDropdown = $("#lab-options");
+    const $labInput = $("#lab-input");
+
+    labs.forEach(function (lab){
+        const $li = $("<li>")
+            .addClass("dropdown-item")
+            .text(lab)
+            .on("click", function () {
+                $labInput.val(lab); // Fill input
+                $labDropdown.removeClass("show"); // Hide dropdown
+            });
+        $labDropdown.append($li);
+    })
+
+    $labInput.on("focus", function () {
+        $labDropdown.addClass("show");
+    });
+
+    // Hide dropdown when clicking outside
+    $(document).on("click", function (e) {
+        if (!$(e.target).closest(".slct-lab").length) {
+        $labDropdown.removeClass("show");
+        }
+    });
+
+
+    // VIEW SLOTS - Enter Button
+    $(".enter_button").on("click", selectButton);
+
+});
+
+
+
+
+
+/*Select Buttons Validation*/
+function selectButton(){
+
+    const selectedDate = $("#date-input").val().trim();
+    const selectedTime = $("#time-input").val().trim();
+    const viewedLab = $("#lab-input").val().trim();
+
+    const $reserveError = $("#reserve-error");
+    $reserveError.addClass("d-none").text("");
+
+    // Validate inputs
+    if (!viewedLab) {
+        $reserveError.text("Please select a lab before proceeding.").removeClass("d-none");
+        return;
+    }
+
+    if (!selectedDate || !$("#date-input")[0].checkValidity()) {
+        $reserveError.text("Please select a valid date before proceeding.").removeClass("d-none");
+        return;
+    }
+
+    // Restrict to dates from today up to 7 days ahead
+    const selectedDateObj = new Date(selectedDate);
+    const today = new Date();
+    const maxDate = new Date();
+    maxDate.setDate(today.getDate() + 7);
+
+    selectedDateObj.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0);
+    maxDate.setHours(0, 0, 0, 0);
+
+    if (selectedDateObj < today || selectedDateObj > maxDate) {
+        $reserveError.text("You can only reserve a seat within the next 7 days from today.").removeClass("d-none");
+        return;
+    }
+
+    if (!selectedTime) {
+        $reserveError.text("Please select a time before proceeding.").removeClass("d-none");
+        return;
+    }
+
+    // Get current user
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    if (!currentUser) {
+        $reserveError.text("No user logged in. Please login first.").removeClass("d-none");
+        return;
+    }
+
+  }

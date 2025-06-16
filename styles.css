@@ -337,14 +337,14 @@ body h1 {
     border: solid #AACFA1;
 }
 
-.slct-date, .slct-time{
+.slct-date, .slct-time, .slct-lab{
     display: flex;
     flex-direction: column;
     margin: 10px 10px /*gap between buttons*/
 }
 
 /*Labels: Select <option>*/
-.slct-date label, .slct-time label, .qty-input label, .r1-group-rsv label, body h2{
+.slct-date label, .slct-time label, .slct-lab label, .qty-input label, .r1-group-rsv label, body h2{
     background-color: #47764D;
     font-size: 15px;
     color: white;
