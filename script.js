@@ -240,9 +240,9 @@ $(document).ready(function () {
             return;
         }
 
-        if (selectButton()) {
-            window.location.href = "reserve_2.html";
-        }
+        if (!selectButton()) 
+            return;
+        
 
         const reservationId = generateReservationId();
         const currentUser = JSON.parse(localStorage.getItem("currentUser"));
@@ -271,10 +271,25 @@ $(document).ready(function () {
         localStorage.setItem("selectedDate", selectedDate);
         localStorage.setItem("selectedTime", selectedTime);
         localStorage.setItem("selectedQty", reservation.qty);
+
+        window.location.href = "reserve_2.html";
     });
 
    
 });
+
+
+// Reservation Details Text
+$(document).ready(function () {
+    const selectedDate = localStorage.getItem("selectedDate");
+    const selectedTime = localStorage.getItem("selectedTime");
+    const selectedQty = localStorage.getItem("selectedQty");
+
+    $("#reservation-date").text(selectedDate);
+    $("#reservation-timeslot").text(selectedTime);
+    $("#reservation-seatsQty").text(selectedQty);
+});
+
 
 
 
