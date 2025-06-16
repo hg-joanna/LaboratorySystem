@@ -93,7 +93,7 @@ $(document).ready(function() {
     let user_details = JSON.parse(localStorage.getItem("user_details")) || [];
     let dismissed_tooltips = JSON.parse(localStorage.getItem("dismissed_tooltips")) || [];
 
-    let loggedInUserId = 12279153; // Change this later once a fully fledged login has be implemented.
+    let loggedInUserId = 12279153; // Change this later to: let loggedInUserId = localStorage.getItem('loggedInUserId')
     let displayUserId;
 
     const accPageParams = new URLSearchParams(window.location.search);
@@ -165,6 +165,7 @@ $(document).ready(function() {
             editLabReservations.hide();
             accountOwnerNotices.hide();
         }
+
         if(selJSONAccIdx < 0) {
             $('body').html('<div class="modal fade" id="invalidAccProfileModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="deletedAccModalLabel" aria-hidden="true">' +
             '<div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">' +
@@ -260,7 +261,15 @@ $(document).ready(function() {
      });
 
       deleteAcc_button.on('click', function() {
-        originalValues = null;
+        let allUsersFromStorage = JSON.parse(localStorage.getItem("users"));
+        let allUserDetailsFromStorage = JSON.parse(localStorage.getItem("user_details"));
+        allUsersFromStorage = allUsersFromStorage.filter(users => users.idNumber !== loggedInUserId);
+        allUserDetailsFromStorage = allUsersFromStorage.filter(user_details => user_details.idNumber !== loggedInUserId);
+        localStorage.setItem("users", JSON.stringify(allUsersFromStorage));
+        localStorage.setItem("user_details", JSON.stringify(allUserDetailsFromStorage));
+
+        //  localStorage.removeItem('loggedInUserId'); // Clear the logged-in status <-- code that can be used for logging out.
+        
         $('body').html('<div class="modal fade" id="deletedAccProfileModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="deletedAccModalLabel" aria-hidden="true">' +
             '<div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">' +
                 '<div class="modal-content">' +
