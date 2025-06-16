@@ -320,6 +320,8 @@ function selectButton(){
         return;
     }
 
+    return true;
+
 
 }
 
