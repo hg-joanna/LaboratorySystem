@@ -10,34 +10,53 @@ function formatDateToYYYYMMDD(dateObject) {
     return `${year}-${month}-${day}`;
 }
 
-// Hardcoded Sample Data 
+// Hardcoded Sample Data (The ID numbers here are not actual ID numbers of my groupmates, except for mine)
 if (!localStorage.getItem("users")) {
   let users = [
-    { email: "marr@dlsu.edu.ph", password: "marr1", role: "student" },
-    { email: "meia_go@dlsu.edu.ph", password: "meia2", role: "labtech" },
-    { email: "tremayne@dlsu.edu.ph", password: "tremayne3", role: "student" },
-    { email: "joanna_z_hong@dlsu.edu.ph", password: "joanna4", role: "labtech" },
+    { idNumber: 12279153, email: "marr@dlsu.edu.ph", password: "marr1", role: "student" },
+    { idNumber: 12212345, email: "meia_go@dlsu.edu.ph", password: "meia2", role: "labtech" },
+    { idNumber: 12312345, email: "tremayne@dlsu.edu.ph", password: "tremayne3", role: "student" },
+    { idNumber: 12267890, email: "joanna_z_hong@dlsu.edu.ph", password: "joanna4", role: "labtech" },
   ];
 
   localStorage.setItem("users", JSON.stringify(users));
 }
 
+// Hardcoded Sample Data (The ID numbers here and birthdays are not actual ID numbers of my groupmates, except for mine)
 if(!localStorage.getItem("user_details")) {
     let user_details = [
     {   
+        idNumber: 12279153,
         fullname: "Marr Raimund Salcedo", 
         bio: "I like computers",
-        idNumber: 12279153,
         birthdate: formatDateToYYYYMMDD(new Date(2004, 11, 8)),
         pronouns: "He/Him",
-        pfpLocation: 'https://scontent.fmnl4-4.fna.fbcdn.net/v/t39.30808-1/241213937_3202479459979895_2265256663392577399_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=102&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeFzBvtcRYWKG0x_bnU9MPnSEps7GD9kCt4SmzsYP2QK3nc8aaL0t10k9g7C23Um7MUnymqo-65MD0PssQc8snZx&_nc_ohc=tkZMhGgxR-kQ7kNvwHiE77F&_nc_oc=AdmaaAn98y7ktHTi7wz7cx6_d6ccI3XFtZZwQ1-pSO-zb7ZO71abensywW2c1Ktu97Wu_9wdctRWN4ln9EZNHyWg&_nc_zt=24&_nc_ht=scontent.fmnl4-4.fna&_nc_gid=5BB9E_6xLCWpbPS8XEK2Cg&oh=00_AfPYZWNIhv0luakFYoVSgh8U63y-bb6P-YLV_b9ClTZRvQ&oe=68508FD9',
+        pfpLocation: 'https://scontent.fmnl4-4.fna.fbcdn.net/v/t39.30808-1/241213937_3202479459979895_2265256663392577399_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=102&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeFzBvtcRYWKG0x_bnU9MPnSEps7GD9kCt4SmzsYP2QK3nc8aaL0t10k9g7C23Um7MUnymqo-65MD0PssQc8snZx&_nc_ohc=tkZMhGgxR-kQ7kNvwHiE77F&_nc_oc=AdmaaAn98y7ktHTi7wz7cx6_d6ccI3XFtZZwQ1-pSO-zb7ZO71abensywW2c1Ktu97Wu_9wdctRWN4ln9EZNHyWg&_nc_zt=24&_nc_ht=scontent.fmnl4-4.fna&_nc_gid=5BB9E_6xLCWpbPS8XEK2Cg&oh=00_AfPYZWNIhv0luakFYoVSgh8U63y-bb6P-YLV_b9ClTZRvQ&oe=68508FD9'
+    },
+
+    {   
+        idNumber: 12212345,
+        fullname: "Meia Go", 
+        bio: "",
+        birthdate: formatDateToYYYYMMDD(new Date(2001, 0, 1)),
+        pronouns: "She/Her",
+        pfpLocation: ''
     }
-  ]
+  ];
 
   localStorage.setItem("user_details", JSON.stringify(user_details));
 }
 
+if(!localStorage.getItem("dismissed_tooltips")) {
+    let dismissed_tooltips = [
+    {  editLabReservationsNotice_isDismissed: false }
+  ];
+
+  localStorage.setItem("dismissed_tooltips", JSON.stringify(dismissed_tooltips));
+}
+
 $(document).ready(function() {
+    // Assignment of front-end elements to manipulate with JQuery and JavaScript
     var account_pfp = $('#profile-pic');
     var account_name = $('#account-name');
     var account_role = $('#account-role');
@@ -64,9 +83,28 @@ $(document).ready(function() {
     var lab_reservations_pane = $('#LabReservations');
     var navbar_return_btn = $('#return-btn');
     var navbar_home_btn = $('#home-btn');
+    var editLabReservationsNotice = $('#editLabReservationsNotice');
+    var dismiss_editLabReservationsNotice = $('#dismiss_editLabReservationsNotice');
+    var account_owner_options = $('#accountOwner');
+    var editLabReservations = $('#editLabReservations');
+    var accountOwnerNotices = $('#accountOwnerNotices');
 
     let users = JSON.parse(localStorage.getItem("users")) || [];
     let user_details = JSON.parse(localStorage.getItem("user_details")) || [];
+    let dismissed_tooltips = JSON.parse(localStorage.getItem("dismissed_tooltips")) || [];
+
+    let loggedInUserId = 12279153;
+    let displayUserId;
+
+    const accPageParams = new URLSearchParams(window.location.search);
+
+    if(accPageParams.has('uid')) {
+        displayUserId = accPageParams.get('uid');   
+    } else {
+        displayUserId = loggedInUserId;
+    }
+
+    let selJSONAccIdx = users.findIndex(users => users.idNumber == displayUserId);
 
      function setFormEditable(isEditable) {
         id_num_err_msg.addClass('d-none');
@@ -114,39 +152,100 @@ $(document).ready(function() {
         }
      }
 
+     // Tasks to do when the page loads
      function initializeForm() {
-        loadData(users, user_details, 0);
-        setFormEditable(false);
+        if(dismissed_tooltips[0].editLabReservationsNotice_isDismissed == false) {
+            editLabReservationsNotice.show();
+        } else if(dismissed_tooltips[0].editLabReservationsNotice_isDismissed == true) {
+            editLabReservationsNotice.hide();
+        }
+
+        if(loggedInUserId != displayUserId) {
+            account_owner_options.hide();
+            editLabReservations.hide();
+            accountOwnerNotices.hide();
+        }
+        if(selJSONAccIdx < 0) {
+            $('body').html('<div class="modal fade" id="invalidAccProfileModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="deletedAccModalLabel" aria-hidden="true">' +
+            '<div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">' +
+                '<div class="modal-content">' +
+                '<div class="modal-header">' +
+                    '<h1 class="modal-title fs-5" id="modalLabel">Cannot find this user</h1>' +
+                '</div>' +
+                '<div class="modal-body">' +
+                    "Please make sure that the user id specified is correct and try again." +
+                    '<br><br>' +
+                    "Click OK to return to the home page." +
+                '</div>' +
+                '<div class="modal-footer">' +
+                    '<button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="window.location.href=\'homepage.html\';">OK</button>' +
+                '</div>' +
+                '</div>' +
+            '</div>');
+        $('#invalidAccProfileModal').modal('show');
+        } else {
+            loadData(users, user_details, selJSONAccIdx);
+            setFormEditable(false);
+        }
      }
 
-     function loadData(users, user_details, idx) {
+     // Load "hard-coded" data
+     function loadData(users, user_details) {
 
-        if(user_details[idx].pfpLocation === '') {
+        if(user_details[selJSONAccIdx].pfpLocation === '') {
             account_pfp.attr('src', './images/pfp.jpg');
         } else {
-            account_pfp.attr('src', user_details[idx].pfpLocation);
+            account_pfp.attr('src', user_details[selJSONAccIdx].pfpLocation);
         }
         
-        account_name.text(user_details[idx].fullname)
-        if(users[idx].role == 'student') {
+        account_name.text(user_details[selJSONAccIdx].fullname)
+        if(users[selJSONAccIdx].role == 'student') {
             account_role.text("Student");
-        } else if(users[idx].role == 'labtech') {
+        } else if(users[selJSONAccIdx].role == 'labtech') {
             account_role.text("Student");
         }
         
-        account_bio.text(user_details[idx].bio);
+        account_bio.text(user_details[selJSONAccIdx].bio);
 
-        if(user_details[idx].bio === '') {
+        if(user_details[selJSONAccIdx].bio === '') {
             account_bio.html('<i>No Bio has been added</i>');
         }
 
-        edit_schoolEmail.val(users[idx].email);
-        edit_idNum.val(user_details[idx].idNumber);
-        edit_account_name.val(user_details[idx].fullname);
-        edit_birthdate.val(user_details[idx].birthdate);
-        edit_pronouns.val(user_details[idx].pronouns);
-        pronouns_lbl.val(user_details[idx].pronouns);
+        edit_schoolEmail.val(users[selJSONAccIdx].email);
+        edit_idNum.val(user_details[selJSONAccIdx].idNumber);
+        edit_account_name.val(user_details[selJSONAccIdx].fullname);
+        edit_birthdate.val(user_details[selJSONAccIdx].birthdate);
+        edit_pronouns.val(user_details[selJSONAccIdx].pronouns);
+        pronouns_lbl.val(user_details[selJSONAccIdx].pronouns);
      }
+
+     // Save new account/profile changes     
+     function save_changes(user_details) {
+        let isInputCorrect = true;
+        if(edit_account_name.val() === '') {
+            edit_account_name.addClass('is-invalid');
+            acc_name_err_msg.removeClass('d-none');
+            acc_name_err_msg.text("You need to put in a name.");
+            isInputCorrect = false;
+        }
+
+        if(isInputCorrect) {
+            user_details[selJSONAccIdx].fullname = edit_account_name.val();
+            user_details[selJSONAccIdx].bio = edit_account_bio.val();
+            user_details[selJSONAccIdx].birthdate = edit_birthdate.val();
+            user_details[selJSONAccIdx].pronouns = edit_pronouns.val();
+            localStorage.setItem("user_details", JSON.stringify(user_details));
+            edit_idNum.removeClass('is-invalid');
+            location.reload();
+        }
+    }
+
+     // Event Listeners
+
+     dismiss_editLabReservationsNotice.on('click', function () { 
+        dismissed_tooltips[0].editLabReservationsNotice_isDismissed = true;
+        localStorage.setItem("dismissed_tooltips", JSON.stringify(dismissed_tooltips));
+     })
 
      edit_profile_details_btn.on('click', function() {
         setFormEditable(true);
@@ -158,7 +257,6 @@ $(document).ready(function() {
         edit_account_name.removeClass('is-invalid');
         loadData(users, user_details, 0);
         setFormEditable(false);
-        // location.reload();
      });
 
       deleteAcc_button.on('click', function() {
@@ -185,39 +283,6 @@ $(document).ready(function() {
         save_changes(user_details, 0);
      });
 
-     function save_changes(user_details, idx) {
-        let isInputCorrect = true;
-
-        // if(!(/^[^\s@]+@dlsu\.edu\.ph$/.test(edit_schoolEmail.val()))) {
-        //     edit_schoolEmail.addClass('is-invalid');
-        //     email_err_msg.removeClass('d-none');
-        //     email_err_msg.text("Email is not a valid DLSU email format.");
-        //     isInputCorrect = false;
-        // } 
-        // if(edit_idNum.val().length != 8) {
-        //     edit_idNum.addClass('is-invalid');
-        //     id_num_err_msg.removeClass('d-none');
-        //     id_num_err_msg.text("School ID must be exactly 8-digits long.");
-        //     isInputCorrect = false;
-        // }
-        if(edit_account_name.val() === '') {
-            edit_account_name.addClass('is-invalid');
-            acc_name_err_msg.removeClass('d-none');
-            acc_name_err_msg.text("You need to put in a name.");
-            isInputCorrect = false;
-        }
-
-        if(isInputCorrect) {
-            user_details[idx].fullname = edit_account_name.val();
-            user_details[idx].bio = edit_account_bio.val();
-            user_details[idx].birthdate = edit_birthdate.val();
-            user_details[idx].pronouns = edit_pronouns.val();
-            localStorage.setItem("user_details", JSON.stringify(user_details));
-            edit_idNum.removeClass('is-invalid');
-            location.reload();
-        }
-    }
-
-       $('body').removeAttr('hidden');
-       initializeForm();
+    $('body').removeAttr('hidden');
+    initializeForm();
 });
