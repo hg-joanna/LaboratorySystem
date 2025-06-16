@@ -155,50 +155,67 @@ $(document).ready(function () {
   $groupToggle.on("change", updateQtyState); // On toggle
 
   // VIEW SEATS BUTTON 
-  $(".view-seats-btn").on("click", function () {
-    const selectedDate = $("#date-input").val().trim();
-    const selectedTime = $timeInput.val().trim();
+$(".view-seats-btn").on("click", function () {
+  const selectedDate = $("#date-input").val().trim();
+  const selectedTime = $timeInput.val().trim();
 
-    const $reserveError = $("#reserve-error");
-    $reserveError.addClass("d-none").text("");
+  const $reserveError = $("#reserve-error");
+  $reserveError.addClass("d-none").text("");
 
-    // Validate inputs
-    if (!selectedLab) {
-      $reserveError.text("Please select a lab before proceeding.").removeClass("d-none");
-      return;
-    }
-    if (!selectedDate || !$("#date-input")[0].checkValidity()) {
-      $reserveError.text("Please select a valid date before proceeding.").removeClass("d-none");
-      return;
-    }
-    if (!selectedTime) {
-      $reserveError.text("Please select a time before proceeding.").removeClass("d-none");
-      return;
-    }
+  // Validate inputs
+  if (!selectedLab) {
+    $reserveError.text("Please select a lab before proceeding.").removeClass("d-none");
+    return;
+  }
+  if (!selectedDate || !$("#date-input")[0].checkValidity()) {
+    $reserveError.text("Please select a valid date before proceeding.").removeClass("d-none");
+    return;
+  }
 
-    // Add current user's email to the reservation - for referencing / showing later
-    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  // ✅ New: Restrict to dates from today up to 7 days ahead
+  const selectedDateObj = new Date(selectedDate);
+  const today = new Date();
+  const maxDate = new Date();
+  maxDate.setDate(today.getDate() + 7);
 
-    const reservation = {
-      email: currentUser.email,
-      lab: selectedLab,
-      date: selectedDate,
-      time: selectedTime,
-      qty: $groupToggle.is(":checked") ? $qtyInput.val() : 1 // Use 1, if grouptoggle is not chosen
-    };
+  selectedDateObj.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
+  maxDate.setHours(0, 0, 0, 0);
 
-    // Save reservation to localStorage (appends to current list)
-    let reservations = JSON.parse(localStorage.getItem("reservations")) || [];
-    reservations.push(reservation);
-    localStorage.setItem("reservations", JSON.stringify(reservations));
+  if (selectedDateObj < today || selectedDateObj > maxDate) {
+    $reserveError.text("You can only reserve a seat within the next 7 days from today.").removeClass("d-none");
+    return;
+  }
 
-    // FOR RESERVE_2 USE THESE INFORMATION to display
-    localStorage.setItem("selectedLab", selectedLab);
-    localStorage.setItem("selectedDate", selectedDate);
-    localStorage.setItem("selectedTime", selectedTime);
-    localStorage.setItem("selectedQty", $groupToggle.is(":checked") ? $qtyInput.val() : 1);
+  if (!selectedTime) {
+    $reserveError.text("Please select a time before proceeding.").removeClass("d-none");
+    return;
+  }
 
-    // Move to seat selection or confirmation page
-    window.location.href = "reserve_2.html";
-  });
+  // Add current user's email to the reservation - for referencing / showing later
+  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+  const reservation = {
+    email: currentUser.email,
+    lab: selectedLab,
+    date: selectedDate,
+    time: selectedTime,
+    qty: $groupToggle.is(":checked") ? $qtyInput.val() : 1 // Use 1, if grouptoggle is not chosen
+  };
+
+  // Save reservation to localStorage (appends to current list)
+  let reservations = JSON.parse(localStorage.getItem("reservations")) || [];
+  reservations.push(reservation);
+  localStorage.setItem("reservations", JSON.stringify(reservations));
+
+  // FOR RESERVE_2 USE THESE INFORMATION to display
+  localStorage.setItem("selectedLab", selectedLab);
+  localStorage.setItem("selectedDate", selectedDate);
+  localStorage.setItem("selectedTime", selectedTime);
+  localStorage.setItem("selectedQty", $groupToggle.is(":checked") ? $qtyInput.val() : 1);
+
+  // Move to seat selection or confirmation page
+  window.location.href = "reserve_2.html";
+});
+
 });
