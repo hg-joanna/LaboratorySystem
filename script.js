@@ -93,7 +93,7 @@ $(document).ready(function() {
     let user_details = JSON.parse(localStorage.getItem("user_details")) || [];
     let dismissed_tooltips = JSON.parse(localStorage.getItem("dismissed_tooltips")) || [];
 
-    let loggedInUserId = 12279153;
+    let loggedInUserId = 12279153; // Change this later once a fully fledged login has be implemented.
     let displayUserId;
 
     const accPageParams = new URLSearchParams(window.location.search);
