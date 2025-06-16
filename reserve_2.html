@@ -15,7 +15,7 @@
             <ul class="navbar-nav w-100 d-flex flex-row gap-2">
                 <!-- Return Button -->
                 <li class="nav-item">
-                    <button class="btn btn-primary btn-sm">
+                    <button class="btn btn-primary btn-sm" id="return_button">
                         <i class="bi bi-arrow-left-circle me-1"></i> Return
                     </button>
                 </li>
@@ -133,12 +133,32 @@
                     </div>
 
                 </div>
-            </section> <!--Reservation Details-->
+            </section> 
 
             </main>
         </div>
+
+        <!-- Help dialog  -->
+        <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="helpModalLabel">Reservation Help</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                This page allows you to select your seat/s once you have chosen a lab, date and time slot. You may also choose to keep your reservation anonymous. 
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+            </div>
+            </div>
+        </div>
+        </div>
+
     
         <!--JS Script-->
         <script src ="script.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
     </body>
 </html>

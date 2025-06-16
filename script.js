@@ -1,3 +1,13 @@
+
+
+// Return button
+$(document).ready(function() {
+    $('#return_button').on('click', function() {
+        history.back();
+    });
+});
+
+
 // Looping of Seats
 $(document).ready(function(){
 
@@ -43,8 +53,6 @@ $(document).ready(function(){
     /*If seat is chosen, .toggled*/
     $seat_container.on("click", ".seat", function(){
         $(this).toggleClass("toggled");
-
-        
     })
 
     
