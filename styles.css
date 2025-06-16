@@ -20,6 +20,10 @@ html, nav, .navbar-nav, .container, .transparent-container-bg-color {
     font-family: 'Poppins', sans-serif;
 }
 
+::placeholder {
+    color: #b4b4b4 !important;
+}
+
 /* ID number input field (By default when input type is set to number,
     the inner and outer spin buttons appear. This part of the CSS
     overrides it to ensure that those buttons don't appear yet the

@@ -45,10 +45,15 @@
                                 <img id="profile-pic" src="./images/pfp.jpg" alt="Profile Picture" class="rounded-circle img-fluid pfp-img">
                             </div>
                             <h4 id="account-name" class="mb-1">Name</h4>
-                            <input type="text" class="h4 text-center fs-4 fw-medium form-control" id="edit-acc-name"/>
+                            <div id="pfp-selector" class="mb-3">
+                                <label for="pfp-selector-formFile" class="form-label"><h5>Choose a new profile picture:</h5></label>
+                                <label for="pfp-selector-formFile" class="form-label"><i>A preview of it will appear above</i></label>
+                                <input class="form-control" type="file" id="pfp-selector-formFile" accept="image/png, image/jpg, image/jpeg, image/bmp">
+                                <label id="pfp-selector-formFile-err-msg" for="edit-acc-name" class="text-danger"></label>
+                            </div>
+                            <input type="text" class="h4 text-center fs-4 fw-medium form-control" id="edit-acc-name" placeholder="Enter new name..."/>
                             <label id="acc_name_err_msg" for="edit-acc-name" class="text-danger"></label>
                             <p id="account-role" class="text-muted mb-0">Role</p>
-                            <!-- <input type="text" class="form-control" id="edit-role"/> -->
                             <p id="account-bio" class="text-muted small">(Bio)</p>
                             <textarea type="text" class="form-control text-center" id="edit-bio" placeholder="Enter your new Bio..."></textarea>
                             <div id="accountOwner">
@@ -73,12 +78,10 @@
                             <div class="col-md-6 mb-3"> 
                                 <label for="email" id="emailLbl" class="form-label mb-1">Email</label>
                                 <input type="text" class="form-control" id="email" readonly/>
-                                <label id="email_err_msg" for="email" class="text-danger"></label>
                             </div>
                             <div class="col-md-6 mb-3"> 
                                 <label for="idNumber" id="idNoLbl" class="form-label mb-1">ID Number</label>
                                 <input type="number" class="form-control" id="idNumber" maxlength="8" readonly/>
-                                <label id="id_num_err_msg" for="number" class="text-danger"></label>
                             </div>
                             <div class="col-md-6 mb-3"> 
                                 <label for="birthday" class="form-label mb-1">Birthday</label>
@@ -129,7 +132,7 @@
                             </table>
                         </div>
                         <div id="editLabReservations">
-                            <div id="editLabReservationsNotice" class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <div id="editLabReservationsNotice" class="alert alert-info alert-dismissible fade show" role="alert">
                                 <i class="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
                                 <strong>Notice:</strong>
                                 <br>
@@ -154,13 +157,22 @@
             </div>
             <div class="offcanvas-body" id="helpPaneBody">
                 <p>This page allows you to view and modify your account details, modify your account profile, as well as deleting your account, and viewing your lab reservations.</p>
-                <p>The availablity and accessibility of any of these features of the account page will depend on what type of user are you &lpar;your user role which can be found just below your full name&rpar;.</p>
-                <div class="alert alert-warning" role="alert" id="accountOwnerNotices">
-                    <i class="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
-                    <strong>Notice:</strong>
-                    <br>
-                    To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Manage lab reservations</strong>" button located on the "<strong>Your Lab Reservations</strong>" pane, just right below the table containing your inital list of lab reservations.
+                <p>Additonally, you may also view other users' profile and their lab reservations.</p>
+                <div id="accountOwnerNotices">
+                    <div class="alert alert-info" role="alert">
+                        <i class="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
+                        <strong>Notice:</strong>
+                        <br>
+                        To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Manage lab reservations</strong>" button located on the "<strong>Your Lab Reservations</strong>" pane, just right below the table containing your inital list of lab reservations.
+                    </div>
+                    <div class="alert alert-warning" role="alert">
+                        <i class="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
+                        <strong>When picking a profile picture</strong>
+                        <br>
+                        The image must be square meaning that all of its dimensions (height and width) must be equal.
+                    </div>
                 </div>
+
             </div>
         </div>
 

@@ -56,7 +56,7 @@ if(!localStorage.getItem("dismissed_tooltips")) {
 }
 
 $(document).ready(function() {
-    // Assignment of front-end elements to manipulate with JQuery and JavaScript
+    // Get references to the HTML elements through JQuery
     var account_pfp = $('#profile-pic');
     var account_name = $('#account-name');
     var account_role = $('#account-role');
@@ -77,8 +77,6 @@ $(document).ready(function() {
     var cancel_btn = $('#cancel-button');
     var deleteAcc_button = $('#deleteAcc-button');
     var save_changes_btn = $('#save-changes-btn');
-    var id_num_err_msg = $('#id_num_err_msg');
-    var email_err_msg = $('#email_err_msg');
     var acc_name_err_msg = $('#acc_name_err_msg');
     var lab_reservations_pane = $('#LabReservations');
     var navbar_return_btn = $('#return-btn');
@@ -88,7 +86,11 @@ $(document).ready(function() {
     var account_owner_options = $('#accountOwner');
     var editLabReservations = $('#editLabReservations');
     var accountOwnerNotices = $('#accountOwnerNotices');
+    var pfp_selector = $('#pfp-selector');
+    var pfp_selector_formFile = $('#pfp-selector-formFile');
+    var pfp_selector_formFile_errMsg = $('#pfp-selector-formFile-err-msg');
 
+    // Load hardcoded sample data stored on a persistent JSON array (localstorage)
     let users = JSON.parse(localStorage.getItem("users")) || [];
     let user_details = JSON.parse(localStorage.getItem("user_details")) || [];
     let dismissed_tooltips = JSON.parse(localStorage.getItem("dismissed_tooltips")) || [];
@@ -108,9 +110,8 @@ $(document).ready(function() {
     let selJSONUserDetailsIdx = user_details.findIndex(user_details => user_details.idNumber === displayUserId);
 
      function setFormEditable(isEditable) {
-        id_num_err_msg.addClass('d-none');
-        email_err_msg.addClass('d-none');
         acc_name_err_msg.addClass('d-none');
+        pfp_selector_formFile_errMsg.addClass('d-none');
 
         if(isEditable) {
             // Unlock form and make certain fields editable
@@ -118,6 +119,7 @@ $(document).ready(function() {
             account_name.hide();
             edit_account_bio.show();
             account_bio.hide();
+            account_role.hide();
             edit_pronouns.show();
             pronouns_lbl.addClass('d-none');
             edit_birthdate.removeAttr('readonly');
@@ -131,6 +133,7 @@ $(document).ready(function() {
             lab_reservations_pane.hide();
             navbar_home_btn.prop('disabled', true);
             navbar_return_btn.prop('disabled', true);
+            pfp_selector.show();
         } else {
             // Lock form
             edit_account_name.hide();
@@ -138,6 +141,7 @@ $(document).ready(function() {
             edit_account_bio.hide();
             account_bio.show();
             edit_pronouns.hide();
+            account_role.show();
             pronouns_lbl.removeClass('d-none');
             edit_birthdate.prop('readonly', true);
             edit_idNum.show();
@@ -150,6 +154,7 @@ $(document).ready(function() {
             lab_reservations_pane.show();
             navbar_home_btn.removeAttr('disabled');
             navbar_return_btn.removeAttr('disabled');
+            pfp_selector.hide();
         }
      }
 
@@ -218,6 +223,7 @@ $(document).ready(function() {
         edit_account_name.val(user_details[selJSONUserDetailsIdx].fullname);
         edit_birthdate.val(user_details[selJSONUserDetailsIdx].birthdate);
         edit_pronouns.val(user_details[selJSONUserDetailsIdx].pronouns);
+        edit_account_bio.text(user_details[selJSONUserDetailsIdx].bio);
         pronouns_lbl.val(user_details[selJSONUserDetailsIdx].pronouns);
      }
 
@@ -236,6 +242,7 @@ $(document).ready(function() {
             user_details[selJSONUserDetailsIdx].bio = edit_account_bio.val();
             user_details[selJSONUserDetailsIdx].birthdate = edit_birthdate.val();
             user_details[selJSONUserDetailsIdx].pronouns = edit_pronouns.val();
+            user_details[selJSONUserDetailsIdx].pfpLocation = account_pfp.attr('src');
             localStorage.setItem("user_details", JSON.stringify(user_details));
             edit_idNum.removeClass('is-invalid');
             location.reload();
@@ -243,22 +250,62 @@ $(document).ready(function() {
     }
 
      // Event Listeners
-
      dismiss_editLabReservationsNotice.on('click', function () { 
         dismissed_tooltips[0].editLabReservationsNotice_isDismissed = true;
         localStorage.setItem("dismissed_tooltips", JSON.stringify(dismissed_tooltips));
      })
+
+     pfp_selector_formFile.on('change', function(event) {
+        const newPfp = event.target.files[0];
+        if (newPfp && newPfp.type.startsWith('image/')) {
+            pfp_selector_formFile_errMsg.addClass('d-none');
+            pfp_selector_formFile.removeClass('is-invalid');
+            // Create a new FileReader object
+            const reader = new FileReader();
+
+            // Set up the FileReader's onload event handler
+            reader.onload = function(e) {
+                const img = new Image();
+                img.src = e.target.result;
+                img.onload = function() {
+                    if (img.naturalWidth === img.naturalHeight) {
+                        // If width and height are the same, display the image
+                        account_pfp.attr('src', e.target.result);
+                    } else {
+                        // If dimensions are not equal, show an error
+                        pfp_selector_formFile.addClass('is-invalid');
+                        pfp_selector_formFile_errMsg.removeClass('d-none');
+                        pfp_selector_formFile_errMsg.text('The selected image is not a square.');
+                    }
+                };
+                img.onerror = function() {
+                    pfp_selector_formFile.addClass('is-invalid');
+                    pfp_selector_formFile_errMsg.removeClass('d-none');
+                    pfp_selector_formFile_errMsg.text('Could not load image. Please try again.');
+                }
+            };
+
+            reader.onerror = function() {
+                pfp_selector_formFile.addClass('is-invalid');
+                pfp_selector_formFile_errMsg.removeClass('d-none');
+                pfp_selector_formFile_errMsg.text('Failed to read image file.');
+            };
+
+            // Read the file as a Data URL (base64 encoded string)
+            reader.readAsDataURL(newPfp);
+        } else {
+           pfp_selector_formFile.addClass('is-invalid');
+           pfp_selector_formFile_errMsg.removeClass('d-none');
+           pfp_selector_formFile_errMsg.text('Please select a valid image file.');
+        }
+     });
 
      edit_profile_details_btn.on('click', function() {
         setFormEditable(true);
      });
 
      cancel_btn.on('click', function() {
-        edit_idNum.removeClass('is-invalid');
-        edit_schoolEmail.removeClass('is-invalid');
-        edit_account_name.removeClass('is-invalid');
-        loadData(users, user_details, 0);
-        setFormEditable(false);
+        location.reload();
      });
 
       deleteAcc_button.on('click', function() {
@@ -290,7 +337,7 @@ $(document).ready(function() {
 
 
      save_changes_btn.on('click', function() {
-        save_changes(user_details, 0);
+        save_changes(user_details);
      });
 
     $('body').removeAttr('hidden');
