@@ -1,3 +1,14 @@
+if (!localStorage.getItem("users")) {
+  let users = [
+    { email: "marr@dlsu.edu.ph", password: "marr1", role: "student" },
+    { email: "meia_go@dlsu.edu.ph", password: "meia2", role: "labtech" },
+    { email: "tremayne@dlsu.edu.ph", password: "tremayne3", role: "student" },
+    { email: "joanna_z_hong@dlsu.edu.ph", password: "joanna4", role: "labtech" },
+  ];
+  localStorage.setItem("users", JSON.stringify(users));
+}
+
+
 $(document).ready(function () {
 
   // Enforce only one role checkbox selection (student OR labtech)
