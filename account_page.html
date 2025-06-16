@@ -69,12 +69,12 @@
                         <h5 id="account_details_subtitle" class="card-title mb-3 text-uppercase">Account Details</h5>
                         <div class="row">
                             <div class="col-md-6 mb-3"> 
-                                <label for="email" class="form-label mb-1">Email</label>
+                                <label for="email" id="emailLbl" class="form-label mb-1">Email</label>
                                 <input type="text" class="form-control" id="email" value="123@dlsu.edu.ph"/>
                                 <label id="email_err_msg" for="email" class="text-danger"></label>
                             </div>
                             <div class="col-md-6 mb-3"> 
-                                <label for="idNumber" class="form-label mb-1">ID Number</label>
+                                <label for="idNumber" id="idNoLbl" class="form-label mb-1">ID Number</label>
                                 <input type="number" class="form-control" id="idNumber" value="12345678" maxlength="8"/>
                                 <label id="id_num_err_msg" for="number" class="text-danger"></label>
                             </div>
@@ -112,29 +112,31 @@
                                 </thead>
                                 <tbody class="tcontent-color">
                                 <tr>
-                                    <td>AG1904</td>
-                                    <td>10</td>
+                                    <td>G210</td>
+                                    <td>2</td>
                                     <td>For capstone consulation.</td>
-                                    <td>Reserved at 02/15/2026 &lpar;10:30 AM to 2:30 PM&rpar;</td>
+                                    <td>Reserved at 02/15/2025 &lpar;10:00 AM to 11:00 AM&rpar;</td>
                                 </tr>
                                 <tr>
-                                    <td>GK302</td>
+                                    <td>G302</td>
                                     <td>4</td>
                                     <td>For CCINFOM MP Demo and Defense.</td>
-                                    <td>Reserved at 04/08/2026 &lpar;1:30 PM to 2:00 PM&rpar;</td>
+                                    <td>Reserved at 04/08/2025 &lpar;1:00 PM to 2:00 PM&rpar;</td>
                                 </tr>
                                 </tbody>
                             </table>
-                            <div class="d-grid gap-2 p-0">
-                                <button id="manage-lab-reservations-btn" class="btn btn-primary btn-sm">Manage lab reservations</button>
-                            </div>
                         </div>
-                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                            <i class="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
-                            <strong>Notice:</strong>
-                            <br>
-                            To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Manage lab reservations</strong>" button.
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        <div id="editLabReservations">
+                            <div class="d-grid gap-2 p-0">
+                                <button id="manage-lab-reservations-btn" class="btn btn-primary">Manage lab reservations</button>
+                            </div>
+                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                <i class="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
+                                <strong>Notice:</strong>
+                                <br>
+                                To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Manage lab reservations</strong>" button.
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -173,7 +175,7 @@
                     Once you've deleted your account, it will be permanently deleted. <strong class="text-danger">THIS CANNOT BE UNDONE.</strong>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-danger" onclick="">Yes</button>
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal" id="deleteAcc-button">Yes</button>
                     <button type="button" class="btn btn-primary" data-bs-dismiss="modal">No</button>
                 </div>
                 </div>

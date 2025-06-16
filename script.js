@@ -1,14 +1,43 @@
-$(document).ready(function() {
-    // In the upcoming days, these should be stored in a separate JSON file. JSON will be our data source for phase 1 of this MCO.
-    const $pfpLocation = 'https://scontent.fmnl4-4.fna.fbcdn.net/v/t39.30808-1/241213937_3202479459979895_2265256663392577399_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=102&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeFzBvtcRYWKG0x_bnU9MPnSEps7GD9kCt4SmzsYP2QK3nc8aaL0t10k9g7C23Um7MUnymqo-65MD0PssQc8snZx&_nc_ohc=tkZMhGgxR-kQ7kNvwHiE77F&_nc_oc=AdmaaAn98y7ktHTi7wz7cx6_d6ccI3XFtZZwQ1-pSO-zb7ZO71abensywW2c1Ktu97Wu_9wdctRWN4ln9EZNHyWg&_nc_zt=24&_nc_ht=scontent.fmnl4-4.fna&_nc_gid=5BB9E_6xLCWpbPS8XEK2Cg&oh=00_AfPYZWNIhv0luakFYoVSgh8U63y-bb6P-YLV_b9ClTZRvQ&oe=68508FD9';
-    const $fullname = 'Marr Raimund Salcedo';
-    const $userRole = 'Lab Technician';
-    const $bio = 'I like computers';
-    const $emailInput = '123@dlsu.edu.ph';
-    const $idNumberInput = 12345678;
-    const $birthdateInput = formatDateToYYYYMMDD(new Date(2001, 0, 1));
-    const $pronouns = 'He/Him';
+// Date calculator
+function formatDateToYYYYMMDD(dateObject) {  
+    if (!dateObject instanceof Date || isNaN(dateObject.getTime())) {
+        return '';
+    }
+    const year = dateObject.getFullYear();
 
+    const month = String(dateObject.getMonth() + 1).padStart(2, '0');
+    const day = String(dateObject.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+// Hardcoded Sample Data 
+if (!localStorage.getItem("users")) {
+  let users = [
+    { email: "marr@dlsu.edu.ph", password: "marr1", role: "student" },
+    { email: "meia_go@dlsu.edu.ph", password: "meia2", role: "labtech" },
+    { email: "tremayne@dlsu.edu.ph", password: "tremayne3", role: "student" },
+    { email: "joanna_z_hong@dlsu.edu.ph", password: "joanna4", role: "labtech" },
+  ];
+
+  localStorage.setItem("users", JSON.stringify(users));
+}
+
+if(!localStorage.getItem("user_details")) {
+    let user_details = [
+    {   
+        fullname: "Marr Raimund Salcedo", 
+        bio: "I like computers",
+        idNumber: 1227953,
+        birthdate: formatDateToYYYYMMDD(new Date(2004, 11, 8)),
+        pronouns: "He/Him",
+        pfpLocation: 'https://scontent.fmnl4-4.fna.fbcdn.net/v/t39.30808-1/241213937_3202479459979895_2265256663392577399_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=102&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeFzBvtcRYWKG0x_bnU9MPnSEps7GD9kCt4SmzsYP2QK3nc8aaL0t10k9g7C23Um7MUnymqo-65MD0PssQc8snZx&_nc_ohc=tkZMhGgxR-kQ7kNvwHiE77F&_nc_oc=AdmaaAn98y7ktHTi7wz7cx6_d6ccI3XFtZZwQ1-pSO-zb7ZO71abensywW2c1Ktu97Wu_9wdctRWN4ln9EZNHyWg&_nc_zt=24&_nc_ht=scontent.fmnl4-4.fna&_nc_gid=5BB9E_6xLCWpbPS8XEK2Cg&oh=00_AfPYZWNIhv0luakFYoVSgh8U63y-bb6P-YLV_b9ClTZRvQ&oe=68508FD9',
+    }
+  ]
+
+  localStorage.setItem("user_details", JSON.stringify(user_details));
+}
+
+$(document).ready(function() {
     var account_pfp = $('#profile-pic');
     var account_name = $('#account-name');
     var account_role = $('#account-role');
@@ -23,36 +52,37 @@ $(document).ready(function() {
     var editAccountModeOptions = $('#EditAccountMode');
     var edit_profile_details_btn = $('#edit-profile-details-btn');
     var edit_account_name = $('#edit-acc-name');
-    // var edit_account_role = $('#edit-role');
     var edit_account_bio = $('#edit-bio');
+    var emailLbl = $('#emailLbl');
+    var idNoLbl = $('#idNoLbl');
     var cancel_btn = $('#cancel-button');
+    var deleteAcc_button = $('#deleteAcc-button');
     var save_changes_btn = $('#save-changes-btn');
     var id_num_err_msg = $('#id_num_err_msg');
     var email_err_msg = $('#email_err_msg');
     var acc_name_err_msg = $('#acc_name_err_msg');
     var lab_reservations_pane = $('#LabReservations');
 
-    let originalValues = {}; // This should be an empty array in the upcoming days.
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let user_details = JSON.parse(localStorage.getItem("user_details")) || [];
 
      function setFormEditable(isEditable) {
         id_num_err_msg.addClass('d-none');
         email_err_msg.addClass('d-none');
         acc_name_err_msg.addClass('d-none');
-        edit_schoolEmail.removeClass('is-invalid');
-        edit_idNum.removeClass('is-invalid');
 
         if(isEditable) {
             edit_account_name.show();
             account_name.hide();
-            // edit_account_role.show();
-            // account_role.hide();
             edit_account_bio.show();
             account_bio.hide();
             edit_pronouns.show();
             pronouns_lbl.addClass('d-none');
             edit_birthdate.removeAttr('readonly');
-            edit_idNum.removeAttr('readonly');
-            edit_schoolEmail.removeAttr('readonly');
+            edit_idNum.hide();
+            edit_schoolEmail.hide();
+            idNoLbl.hide();
+            emailLbl.hide();
             normalModeOptions.addClass('d-none');
             editAccountModeOptions.removeClass('d-none');
             account_details_subtitle.text("Change account details");
@@ -60,15 +90,14 @@ $(document).ready(function() {
         } else {
             edit_account_name.hide();
             account_name.show();
-            // edit_account_role.hide();
-            // account_role.show();
             edit_account_bio.hide();
             account_bio.show();
             edit_pronouns.hide();
             pronouns_lbl.removeClass('d-none');
-            edit_birthdate.prop('readonly', true);
-            edit_idNum.prop('readonly', true);
-            edit_schoolEmail.prop('readonly', true);
+            edit_idNum.show();
+            edit_schoolEmail.show();
+            idNoLbl.show();
+            emailLbl.show();
             normalModeOptions.removeClass('d-none');
             editAccountModeOptions.addClass('d-none');
             account_details_subtitle.text("Account details");
@@ -77,55 +106,37 @@ $(document).ready(function() {
      }
 
      function initializeForm() {
-        originalValues = {
-            pfpLink: $pfpLocation,
-            name: $fullname,
-            role: $userRole,
-            bio: $bio,
-            email: $emailInput,
-            idNumber: $idNumberInput,
-            birthdate: $birthdateInput,
-            pronouns: $pronouns
-        }; // This should be an array of JSON-formatted data from the JSON file in the upcoming days.
-        loadData();
+        loadData(users, user_details, 0);
         setFormEditable(false);
      }
 
-     function loadData() {
-        
-        if(originalValues.pfpLink === '') {
+     function loadData(users, user_details, idx) {
+
+        if(user_details[idx].pfpLocation === '') {
             account_pfp.attr('src', './images/pfp.jpg');
         } else {
-            account_pfp.attr('src', originalValues.pfpLink);
+            account_pfp.attr('src', user_details[idx].pfpLocation);
         }
         
-        account_name.text(originalValues.name);
-        account_role.text(originalValues.role);
-        account_bio.text(originalValues.bio);
+        account_name.text(user_details[idx].fullname)
+        if(users[idx].role == 'student') {
+            account_role.text("Student");
+        } else if(users[idx].role == 'labtech') {
+            account_role.text("Student");
+        }
+        
+        account_bio.text(user_details[idx].bio);
 
-        if(originalValues.bio === '') {
+        if(user_details[idx].bio === '') {
             account_bio.html('<i>No Bio has been added</i>');
         }
 
-        edit_account_name.val(originalValues.name);
-        // edit_account_role.text(originalValues.role);
-        edit_schoolEmail.val(originalValues.email);
-        edit_idNum.val(originalValues.idNumber);
-        edit_birthdate.val(originalValues.birthdate);
-        edit_pronouns.val(originalValues.pronouns);
-        pronouns_lbl.val(originalValues.pronouns);
+        edit_schoolEmail.val(users[idx].email);
+        edit_account_name.val(user_details[idx].fullname);
+        edit_birthdate.val(user_details[idx].birthdate);
+        edit_pronouns.val(user_details[idx].pronouns);
+        pronouns_lbl.val(user_details[idx].pronouns);
      }
-
-    function formatDateToYYYYMMDD(dateObject) {
-        if (!dateObject instanceof Date || isNaN(dateObject.getTime())) {
-            return '';
-        }
-        const year = dateObject.getFullYear();
-
-        const month = String(dateObject.getMonth() + 1).padStart(2, '0');
-        const day = String(dateObject.getDate()).padStart(2, '0');
-        return `${year}-${month}-${day}`;
-    }
 
      edit_profile_details_btn.on('click', function() {
         setFormEditable(true);
@@ -135,12 +146,36 @@ $(document).ready(function() {
         edit_idNum.removeClass('is-invalid');
         edit_schoolEmail.removeClass('is-invalid');
         edit_account_name.removeClass('is-invalid');
-        loadData();
+        loadData(users, user_details, 0);
         setFormEditable(false);
         // location.reload();
      });
 
+      deleteAcc_button.on('click', function() {
+        originalValues = null;
+        $('body').html('<div class="modal fade" id="deletedAccProfileModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="deletedAccModalLabel" aria-hidden="true">' +
+            '<div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">' +
+                '<div class="modal-content">' +
+                '<div class="modal-header">' +
+                    '<h1 class="modal-title fs-5" id="modalLabel">Account Deleted</h1>' +
+                '</div>' +
+                '<div class="modal-body">' +
+                    "You will be automatically be redirected to the login page in a few moments." +
+                '</div>' +
+                '</div>' +
+            '</div>');
+        $('#deletedAccProfileModal').modal('show');
+        setTimeout(function() {
+            window.location.href = 'login.html';
+        }, 3000); 
+     });
+
+
      save_changes_btn.on('click', function() {
+        save_changes(user_details, 0);
+     });
+
+     function save_changes(user_details, idx) {
         let isInputCorrect = true;
 
         if(!(/^[^\s@]+@dlsu\.edu\.ph$/.test(edit_schoolEmail.val()))) {
@@ -163,19 +198,15 @@ $(document).ready(function() {
         }
 
         if(isInputCorrect) {
-            originalValues.name = edit_account_name.val();
-            // originalValues.role = edit_account_role.val();
-            originalValues.bio = edit_account_bio.val();
-            originalValues.email = edit_schoolEmail.val()
-            originalValues.idNumber = edit_idNum.val();
-            originalValues.birthdate = edit_birthdate.val();
-            originalValues.pronouns = edit_pronouns.val();
+            user_details[idx].fullname = edit_account_name.val();
+            user_details[idx].bio = edit_account_bio.val();
+            user_details[idx].birthdate = edit_birthdate.val();
+            user_details[idx].pronouns = edit_pronouns.val();
+            localStorage.setItem("user_details", JSON.stringify(user_details));
             edit_idNum.removeClass('is-invalid');
-            setFormEditable(false);
-            loadData();
-            // location.reload();
+            location.reload();
         }
-     });
+    }
 
        $('body').removeAttr('hidden');
        initializeForm();
