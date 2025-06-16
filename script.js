@@ -180,7 +180,7 @@ $(document).ready(function() {
                     '<h1 class="modal-title fs-5" id="modalLabel">Cannot find this user</h1>' +
                 '</div>' +
                 '<div class="modal-body">' +
-                    "When this happens, it's usually because you are attempting to display a profile page of a certain user that has already been deleted." +
+                    "When this happens, it's usually because you are attempting to display a profile page of a certain user that has already been deleted or a certain user hasn't been created yet." +
                     '<br><br>' +
                     "Click OK to return to the home page." +
                 '</div>' +
