@@ -112,13 +112,28 @@ $(document).ready(function () {
 
     // Reserve 1 Page - LAB SELECTION 
     let selectedLab = null;
-
     $(".lab-card").on("click", function () {
         $(".lab-card").removeClass("selected"); // Remove previous selection
         $(this).addClass("selected"); // Highlight selected
         selectedLab = $(this).find(".lab-name").text().trim(); // Get lab name
         console.log("Selected lab:", selectedLab);
     });
+
+    // Reserve 1 Page - GROUP RESERVATION TOGGLE   
+    const $groupToggle = $("#group-toggle");
+    const $qtyInput = $("#qty");
+
+    function updateQtyState() {
+        if ($groupToggle.is(":checked")) {
+        $qtyInput.prop("disabled", false).attr("max", 5); // Enable input
+        } else {
+        $qtyInput.val(1).prop("disabled", true); // Reset and disable
+        }
+    }
+
+    updateQtyState(); // On load
+    $groupToggle.on("change", updateQtyState); // On toggle
+
 
 
 
@@ -195,61 +210,84 @@ $(document).ready(function () {
     });
 
 
-    // Reserve 1 Page - GROUP RESERVATION TOGGLE   
-    const $groupToggle = $("#group-toggle");
-    const $qtyInput = $("#qty");
-
-    function updateQtyState() {
-        if ($groupToggle.is(":checked")) {
-        $qtyInput.prop("disabled", false).attr("max", 5); // Enable input
-        } else {
-        $qtyInput.val(1).prop("disabled", true); // Reset and disable
-        }
-    }
-
-    updateQtyState(); // On load
-    $groupToggle.on("change", updateQtyState); // On toggle
-
-
     
+
+
 
     /*Entry Validation and Storing to LocalStorage*/
     // View Slots Page - Enter Button
-    $(".enter_button").on("click", selectButton);
+    $(".enter_button").on("click", function(){
+        const $reserveError = $("#reserve-error");
+        $reserveError.addClass("d-none").text("");
+        const viewedLab = $("#lab-input").val().trim();
+
+        if (!viewedLab) {
+        $reserveError.text("Please select a lab before proceeding.").removeClass("d-none");
+        return;
+        }
+
+        selectButton();
+    });
 
     // Reserve 1 Page - View Seats Button
-    $(".view-seats-btn").on("click", selectButton);
+    // Check validity and go to the next step (Reserve 2)
+    $(".view-seats-btn").on("click", function(){
+        const $reserveError = $("#reserve-error");
+        $reserveError.addClass("d-none").text("");
 
+        if (!selectedLab) {
+            $reserveError.text("Please select a lab before proceeding.").removeClass("d-none");
+            return;
+        }
 
+        if (selectButton()) {
+            window.location.href = "reserve_2.html";
+        }
 
+        const reservationId = generateReservationId();
+        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+        const selectedDate = $("#date-input").val().trim();
+        const selectedTime = $("#time-input").val().trim();
+        const $groupToggle = $("#group-toggle"); 
+        const $qtyInput = $("#qty-input");      
 
+        const reservation = {
+            reservationId,
+            email: currentUser.email,
+            lab: selectedLab,
+            date: selectedDate,
+            time: selectedTime,
+            qty: $groupToggle.is(":checked") ? $qtyInput.val() : 1
+        };
+
+        // Save to localStorage
+        let reservations = JSON.parse(localStorage.getItem("reservations")) || [];
+        reservations.push(reservation);
+        localStorage.setItem("reservations", JSON.stringify(reservations));
+
+        // for editing in reserve_2 or edit reservation
+        localStorage.setItem("reservationId", reservationId);
+        localStorage.setItem("selectedLab", selectedLab);
+        localStorage.setItem("selectedDate", selectedDate);
+        localStorage.setItem("selectedTime", selectedTime);
+        localStorage.setItem("selectedQty", reservation.qty);
+    });
+
+   
 });
 
 
 
-
-
-
-
-
-
-/*Select Buttons Validation*/
+/*Select Buttons Validation For TIME & DATE*/
 function selectButton(){
 
     const selectedDate = $("#date-input").val().trim();
     const selectedTime = $("#time-input").val().trim();
-    const viewedLab = $("#lab-input").val().trim();
-
+    
     const $reserveError = $("#reserve-error");
     $reserveError.addClass("d-none").text("");
 
     // Validate inputs
-    if (!viewedLab || !selectedLab) {
-        $reserveError.text("Please select a lab before proceeding.").removeClass("d-none");
-        return;
-    }
-    
-
     if (!selectedDate || !$("#date-input")[0].checkValidity()) {
         $reserveError.text("Please select a valid date before proceeding.").removeClass("d-none");
         return;
@@ -282,33 +320,19 @@ function selectButton(){
         return;
     }
 
-    // Reservation ID based on current date and time
-    const reservationId = "RSV" + Date.now();
 
-    const reservation = {
-        reservationId, // save it!
-        email: currentUser.email,
-        lab: selectedLab,
-        date: selectedDate,
-        time: selectedTime,
-        qty: $groupToggle.is(":checked") ? $qtyInput.val() : 1 //If unchecked, qty of seats is 1
-    };
+}
 
-    // Save to localStorage
-    let reservations = JSON.parse(localStorage.getItem("reservations")) || [];
-    reservations.push(reservation);
-    localStorage.setItem("reservations", JSON.stringify(reservations));
+// Reservation ID based on current date and time
+function generateReservationId() {
+    return "RSV" + Date.now(); 
+}
 
-    // for editing in reserve_2 or edit reservation
-    localStorage.setItem("reservationId", reservationId);
-    localStorage.setItem("selectedLab", selectedLab);
-    localStorage.setItem("selectedDate", selectedDate);
-    localStorage.setItem("selectedTime", selectedTime);
-    localStorage.setItem("selectedQty", reservation.qty);
 
-    window.location.href = "reserve_2.html";
 
-} /* Select Buttons Validation Function */
+
+
+
 
 
 
