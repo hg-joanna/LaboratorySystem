@@ -96,15 +96,16 @@ $(document).ready(function() {
     let loggedInUserId = 12279153; // Change this later to: let loggedInUserId = localStorage.getItem('loggedInUserId')
     let displayUserId;
 
+    // Determine if a 'uid' URL parameter is specified. This will be used when displaying someone else's user profile/account using your own account that the user is currently signed in.
     const accPageParams = new URLSearchParams(window.location.search);
-
     if(accPageParams.has('uid')) {
-        displayUserId = accPageParams.get('uid');   
+        displayUserId = Number(accPageParams.get('uid'));   
     } else {
         displayUserId = loggedInUserId;
     }
 
-    let selJSONAccIdx = users.findIndex(users => users.idNumber == displayUserId);
+    let selJSONAccIdx = users.findIndex(users => users.idNumber === displayUserId);
+    let selJSONUserDetailsIdx = user_details.findIndex(user_details => user_details.idNumber === displayUserId);
 
      function setFormEditable(isEditable) {
         id_num_err_msg.addClass('d-none');
@@ -154,9 +155,9 @@ $(document).ready(function() {
 
      // Tasks to do when the page loads
      function initializeForm() {
-        if(dismissed_tooltips[0].editLabReservationsNotice_isDismissed == false) {
+        if(dismissed_tooltips[0].editLabReservationsNotice_isDismissed === false) {
             editLabReservationsNotice.show();
-        } else if(dismissed_tooltips[0].editLabReservationsNotice_isDismissed == true) {
+        } else if(dismissed_tooltips[0].editLabReservationsNotice_isDismissed === true) {
             editLabReservationsNotice.hide();
         }
 
@@ -185,7 +186,7 @@ $(document).ready(function() {
             '</div>');
         $('#invalidAccProfileModal').modal('show');
         } else {
-            loadData(users, user_details, selJSONAccIdx);
+            loadData(users, user_details);
             setFormEditable(false);
         }
      }
@@ -193,31 +194,31 @@ $(document).ready(function() {
      // Load "hard-coded" data
      function loadData(users, user_details) {
 
-        if(user_details[selJSONAccIdx].pfpLocation === '') {
+        if(user_details[selJSONUserDetailsIdx].pfpLocation === '') {
             account_pfp.attr('src', './images/pfp.jpg');
         } else {
-            account_pfp.attr('src', user_details[selJSONAccIdx].pfpLocation);
+            account_pfp.attr('src', user_details[selJSONUserDetailsIdx].pfpLocation);
         }
         
-        account_name.text(user_details[selJSONAccIdx].fullname)
-        if(users[selJSONAccIdx].role == 'student') {
+        account_name.text(user_details[selJSONUserDetailsIdx].fullname)
+        if(users[selJSONAccIdx].role === 'student') {
             account_role.text("Student");
-        } else if(users[selJSONAccIdx].role == 'labtech') {
-            account_role.text("Student");
+        } else if(users[selJSONAccIdx].role === 'labtech') {
+            account_role.text("Laboratory Technician");
         }
         
-        account_bio.text(user_details[selJSONAccIdx].bio);
+        account_bio.text(user_details[selJSONUserDetailsIdx].bio);
 
-        if(user_details[selJSONAccIdx].bio === '') {
+        if(user_details[selJSONUserDetailsIdx].bio === '') {
             account_bio.html('<i>No Bio has been added</i>');
         }
 
         edit_schoolEmail.val(users[selJSONAccIdx].email);
-        edit_idNum.val(user_details[selJSONAccIdx].idNumber);
-        edit_account_name.val(user_details[selJSONAccIdx].fullname);
-        edit_birthdate.val(user_details[selJSONAccIdx].birthdate);
-        edit_pronouns.val(user_details[selJSONAccIdx].pronouns);
-        pronouns_lbl.val(user_details[selJSONAccIdx].pronouns);
+        edit_idNum.val(user_details[selJSONUserDetailsIdx].idNumber);
+        edit_account_name.val(user_details[selJSONUserDetailsIdx].fullname);
+        edit_birthdate.val(user_details[selJSONUserDetailsIdx].birthdate);
+        edit_pronouns.val(user_details[selJSONUserDetailsIdx].pronouns);
+        pronouns_lbl.val(user_details[selJSONUserDetailsIdx].pronouns);
      }
 
      // Save new account/profile changes     
@@ -231,10 +232,10 @@ $(document).ready(function() {
         }
 
         if(isInputCorrect) {
-            user_details[selJSONAccIdx].fullname = edit_account_name.val();
-            user_details[selJSONAccIdx].bio = edit_account_bio.val();
-            user_details[selJSONAccIdx].birthdate = edit_birthdate.val();
-            user_details[selJSONAccIdx].pronouns = edit_pronouns.val();
+            user_details[selJSONUserDetailsIdx].fullname = edit_account_name.val();
+            user_details[selJSONUserDetailsIdx].bio = edit_account_bio.val();
+            user_details[selJSONUserDetailsIdx].birthdate = edit_birthdate.val();
+            user_details[selJSONUserDetailsIdx].pronouns = edit_pronouns.val();
             localStorage.setItem("user_details", JSON.stringify(user_details));
             edit_idNum.removeClass('is-invalid');
             location.reload();
