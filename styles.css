@@ -193,11 +193,10 @@ body h1 {
 .reserve2-container, .view-slots-container{
     display: flex;
     flex-direction: column;
-    margin: 0 40px;
 }
 
-/* View Slots Page & Reserve 1 Page*/
-.r1-slct {
+/* View Slots Page, Reserve 1 Page, Reserve 2 Page*/
+.r1-slct, .reservation-details {
     flex: 1;
     background-color: #DBE8CB;
     border-radius: 10px;
@@ -207,7 +206,7 @@ body h1 {
 .slct-date, .slct-time{
     display: flex;
     flex-direction: column;
-    margin: 45px 20px /*gap between buttons*/
+    margin: 25px 10px /*gap between buttons*/
 }
 
 /*Labels: Select <option>*/
@@ -277,11 +276,17 @@ body h1 {
 .view-main, .reserve2-main{
     display: flex;
     gap: 40px;
+    padding: 0 50px;
+}
+
+.view-main{
     justify-content: center;
+    padding: 0 170px;
+    
 }
 
 .view-seats{
-    padding: 10px 65px;
+    padding: 25px 65px;
     max-width: 850px;
 
 }
@@ -292,37 +297,36 @@ body h1 {
 
 /*Reserve 2 Page: White Background*/
 /*Reservation Details Background*/
-.view-seats, .reservation-details{
+.view-seats{
     background-color: white;
-    height: 750px;
+    height: 650px;
     border: 3px solid #AACFA1;
     border-radius: 10px;
 }
-
 
 /* Reservation Details*/
 .details-title{
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 12px;
+    margin: 30px;
     background-color: #7DB384;
     border-radius: 10px;
-    padding: 20px;
+    padding: 15px;
 
     /*text*/
     color: white;
-    font-size: 32px;
+    font-size: 25px;
 }
 
 /* Reservation (2): Details Content*/
 .details-content{
     display: flex;
     flex-direction: column;
-    border-radius: 10px;
+    align-items: center;
 
     /*text*/
-    font-size: 22px;
+    font-size: 20px;
     color: #505050;
     font-weight: 500; /*medium poppins*/
     text-align: left;
@@ -330,15 +334,15 @@ body h1 {
 
 .details-content-row{
     display: flex;
-    margin: auto;
-    padding-top: 30px;
-    gap: 50px;
+    margin: 0 20px;
+    padding-top: 15px;
+    gap: 50px; /*gap between each box*/
 }
 
 .white_box{
     background-color: white;
     height: 45px;
-    width: 210px;
+    width: 200px;
     border-radius: 10px;
     margin-top: 10px;
 }
@@ -357,8 +361,8 @@ body h1 {
 }
 
 #id_number_form{
-    padding: 25px 45px;
-    font-size: 18px;
+    padding: 10px 45px; /*white form box for student id*/
+    font-size: 15px;
 }
 
 /* Reservation (2): Reserve Anonymously*/
@@ -374,19 +378,19 @@ body h1 {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 35px auto;
+    margin: 30px auto;
 }
 
 .reservation-confirm button{
     background-color: #47764D;
-    width: 350px;
-    height: 70px;
+    width: 330px;
+    height: 50px;
     border-radius: 10px;
     border: none;
 
     /*text*/
     color: white;
-    font-size: 25px;
+    font-size: 20px;
 }
 
 
@@ -398,7 +402,7 @@ body h1 {
     justify-content: center;
     align-items: center;
     margin-top: 40px;
-    font-size: 20px;
+    font-size: 18px;
     gap: 60px;
 }
 
@@ -418,16 +422,16 @@ body h1 {
 .seats-front{
     background-color: #A6A6A6;
     color:white; /*text*/
-    font-size: 20px;
+    font-size: 18px;
 
     /*keep it center*/
     display: flex;
     align-items: center; 
     justify-content: center;
 
-    width: 200px;
-    height: 50px;
-    margin: 30px auto 40px auto; 
+    width: 180px;
+    height: 45px;
+    margin: 20px auto 45px auto; 
 }
 
 .seats-container{
@@ -443,12 +447,12 @@ body h1 {
     grid-template-columns: repeat(5, 45px) 80px repeat(5, 45px);
     gap: 12px;
     justify-content: center;
-    margin: 10px 0;
+    margin: 5px 0;
 }
 
 .seat {
-    width: 45px;
-    height: 45px;
+    width: 40px;
+    height: 40px;
     background-color: #D9D9D9;
     border-radius: 5px;
     border: none;
@@ -458,24 +462,23 @@ body h1 {
     align-items: center;
     justify-content: center;
     color: white;
-    font-size: 20px;
+    font-size: 18px;
 }
 
 .table_rows{
     display: flex;
-    padding-left: 2px;
-    gap: 125px;
+    gap: 105px;
 }
 
 .tables{
-    height: 40px;
-    width: 260px;
+    height: 30px;
+    width: 270px;
     border: #505050;
     border-style: solid;
 }
 
 .spacer_table{
-    height: 50px;
+    height: 25px;
 }
 
 /*View Slots: not clickable*/
