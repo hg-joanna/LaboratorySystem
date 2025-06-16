@@ -55,6 +55,11 @@ input[type="number"] {
     --bs-btn-active-border-color: #263e29;
 }
 
+.btn.btn-primary:disabled {
+    background-color: #6a9b70;
+    border-color: #6a9b70;
+}
+
 .btn.btn-outline-primary {
     --bs-btn-border-color: #47764D;
     color: #47764D;

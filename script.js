@@ -27,7 +27,7 @@ if(!localStorage.getItem("user_details")) {
     {   
         fullname: "Marr Raimund Salcedo", 
         bio: "I like computers",
-        idNumber: 1227953,
+        idNumber: 12279153,
         birthdate: formatDateToYYYYMMDD(new Date(2004, 11, 8)),
         pronouns: "He/Him",
         pfpLocation: 'https://scontent.fmnl4-4.fna.fbcdn.net/v/t39.30808-1/241213937_3202479459979895_2265256663392577399_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=102&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeFzBvtcRYWKG0x_bnU9MPnSEps7GD9kCt4SmzsYP2QK3nc8aaL0t10k9g7C23Um7MUnymqo-65MD0PssQc8snZx&_nc_ohc=tkZMhGgxR-kQ7kNvwHiE77F&_nc_oc=AdmaaAn98y7ktHTi7wz7cx6_d6ccI3XFtZZwQ1-pSO-zb7ZO71abensywW2c1Ktu97Wu_9wdctRWN4ln9EZNHyWg&_nc_zt=24&_nc_ht=scontent.fmnl4-4.fna&_nc_gid=5BB9E_6xLCWpbPS8XEK2Cg&oh=00_AfPYZWNIhv0luakFYoVSgh8U63y-bb6P-YLV_b9ClTZRvQ&oe=68508FD9',
@@ -62,6 +62,8 @@ $(document).ready(function() {
     var email_err_msg = $('#email_err_msg');
     var acc_name_err_msg = $('#acc_name_err_msg');
     var lab_reservations_pane = $('#LabReservations');
+    var navbar_return_btn = $('#return-btn');
+    var navbar_home_btn = $('#home-btn');
 
     let users = JSON.parse(localStorage.getItem("users")) || [];
     let user_details = JSON.parse(localStorage.getItem("user_details")) || [];
@@ -72,6 +74,7 @@ $(document).ready(function() {
         acc_name_err_msg.addClass('d-none');
 
         if(isEditable) {
+            // Unlock form and make certain fields editable
             edit_account_name.show();
             account_name.hide();
             edit_account_bio.show();
@@ -87,7 +90,10 @@ $(document).ready(function() {
             editAccountModeOptions.removeClass('d-none');
             account_details_subtitle.text("Change account details");
             lab_reservations_pane.hide();
+            navbar_home_btn.prop('disabled', true);
+            navbar_return_btn.prop('disabled', true);
         } else {
+            // Lock form
             edit_account_name.hide();
             account_name.show();
             edit_account_bio.hide();
@@ -103,6 +109,8 @@ $(document).ready(function() {
             editAccountModeOptions.addClass('d-none');
             account_details_subtitle.text("Account details");
             lab_reservations_pane.show();
+            navbar_home_btn.removeAttr('disabled');
+            navbar_return_btn.removeAttr('disabled');
         }
      }
 
@@ -180,18 +188,18 @@ $(document).ready(function() {
      function save_changes(user_details, idx) {
         let isInputCorrect = true;
 
-        if(!(/^[^\s@]+@dlsu\.edu\.ph$/.test(edit_schoolEmail.val()))) {
-            edit_schoolEmail.addClass('is-invalid');
-            email_err_msg.removeClass('d-none');
-            email_err_msg.text("Email is not a valid DLSU email format.");
-            isInputCorrect = false;
-        } 
-        if(edit_idNum.val().length != 8) {
-            edit_idNum.addClass('is-invalid');
-            id_num_err_msg.removeClass('d-none');
-            id_num_err_msg.text("School ID must be exactly 8-digits long.");
-            isInputCorrect = false;
-        }
+        // if(!(/^[^\s@]+@dlsu\.edu\.ph$/.test(edit_schoolEmail.val()))) {
+        //     edit_schoolEmail.addClass('is-invalid');
+        //     email_err_msg.removeClass('d-none');
+        //     email_err_msg.text("Email is not a valid DLSU email format.");
+        //     isInputCorrect = false;
+        // } 
+        // if(edit_idNum.val().length != 8) {
+        //     edit_idNum.addClass('is-invalid');
+        //     id_num_err_msg.removeClass('d-none');
+        //     id_num_err_msg.text("School ID must be exactly 8-digits long.");
+        //     isInputCorrect = false;
+        // }
         if(edit_account_name.val() === '') {
             edit_account_name.addClass('is-invalid');
             acc_name_err_msg.removeClass('d-none');
