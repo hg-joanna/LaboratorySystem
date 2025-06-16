@@ -154,11 +154,10 @@ $(document).ready(function () {
   updateQtyState(); // On load
   $groupToggle.on("change", updateQtyState); // On toggle
 
-  // VIEW SEATS BUTTON 
+// VIEW SEATS BUTTON 
 $(".view-seats-btn").on("click", function () {
   const selectedDate = $("#date-input").val().trim();
   const selectedTime = $timeInput.val().trim();
-
   const $reserveError = $("#reserve-error");
   $reserveError.addClass("d-none").text("");
 
@@ -167,12 +166,13 @@ $(".view-seats-btn").on("click", function () {
     $reserveError.text("Please select a lab before proceeding.").removeClass("d-none");
     return;
   }
+
   if (!selectedDate || !$("#date-input")[0].checkValidity()) {
     $reserveError.text("Please select a valid date before proceeding.").removeClass("d-none");
     return;
   }
 
-  // ✅ New: Restrict to dates from today up to 7 days ahead
+  // Restrict to dates from today up to 7 days ahead
   const selectedDateObj = new Date(selectedDate);
   const today = new Date();
   const maxDate = new Date();
@@ -192,30 +192,39 @@ $(".view-seats-btn").on("click", function () {
     return;
   }
 
-  // Add current user's email to the reservation - for referencing / showing later
+  // Get current user
   const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  if (!currentUser) {
+    $reserveError.text("No user logged in. Please login first.").removeClass("d-none");
+    return;
+  }
+
+  // Rservation ID based on current date and time
+  const reservationId = "RSV" + Date.now();
 
   const reservation = {
+    reservationId, // save it!
     email: currentUser.email,
     lab: selectedLab,
     date: selectedDate,
     time: selectedTime,
-    qty: $groupToggle.is(":checked") ? $qtyInput.val() : 1 // Use 1, if grouptoggle is not chosen
+    qty: $groupToggle.is(":checked") ? $qtyInput.val() : 1 //If unchecked, qty of seats is 1
   };
 
-  // Save reservation to localStorage (appends to current list)
+  // Save to localStorage
   let reservations = JSON.parse(localStorage.getItem("reservations")) || [];
   reservations.push(reservation);
   localStorage.setItem("reservations", JSON.stringify(reservations));
 
-  // FOR RESERVE_2 USE THESE INFORMATION to display
+  // for editing in reserve_2 or edit reservation
+  localStorage.setItem("reservationId", reservationId);
   localStorage.setItem("selectedLab", selectedLab);
   localStorage.setItem("selectedDate", selectedDate);
   localStorage.setItem("selectedTime", selectedTime);
-  localStorage.setItem("selectedQty", $groupToggle.is(":checked") ? $qtyInput.val() : 1);
+  localStorage.setItem("selectedQty", reservation.qty);
 
-  // Move to seat selection or confirmation page
   window.location.href = "reserve_2.html";
 });
+
 
 });
