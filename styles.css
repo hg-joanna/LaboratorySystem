@@ -21,14 +21,14 @@ body {
     width: 250px;
 }
 
-#search_bar {
+#search {
     width: 500px;
     border: 1px solid #73AD21;
     border-radius: 5px;
     padding: 10px;
 }
 
-#search_btn {
+#user-search-btn #reservation-search-btn{
     margin: auto;
     width: 100px;
     padding: 13.5px;
@@ -48,7 +48,7 @@ body {
     
 }
 
-table {
+.table {
     border-collapse: separate !important;
     border-spacing: 0 10px; /* horizontal = 0, vertical = 10px */
 }
@@ -68,11 +68,12 @@ table td {
 }
 
 .table-data td {
+    background-color: white;
   border: 1px solid #47764D; /* the visible "row" border */
   padding: 10px;
 }
 
-/* Round the first and last th cells */
+/* Round the first and last cells */
 .table-headers th:first-child {
   border-top-left-radius: 5px;
   border-bottom-left-radius: 5px;
