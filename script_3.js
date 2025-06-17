@@ -11,26 +11,26 @@ if (!localStorage.getItem("users")) {
 
 if (!localStorage.getItem("reservations")) {
   let reservations = [
-    { labNumber: "G404", seat: "35", date: "06/17/2025", time: "08:00 AM - 08:30 AM", referenceNumber: "7XKF4NQ2BJP" },
-    { labNumber: "G302A", seat: "35", date: "06/18/2025", time: "08:30 AM - 09:00 AM", referenceNumber: "F9Z02R7XWQB" },
-    { labNumber: "G302B", seat: "35", date: "06/19/2025", time: "09:00 AM - 09:30 AM", referenceNumber: "4MNPAVB9XZC" },
-    { labNumber: "G211", seat: "35", date: "06/20/2025", time: "09:30 AM - 10:00 AM", referenceNumber: "L1G5CUENXZF" },
-    { labNumber: "G210", seat: "35", date: "06/21/2025", time: "10:00 AM - 10:30 AM", referenceNumber: "8TX4PYWJOKQ" },
-    { labNumber: "G404", seat: "35", date: "06/22/2025", time: "10:30 AM - 11:00 AM", referenceNumber: "NQM2X5R7KVL" },
-    { labNumber: "G302A", seat: "35", date: "06/23/2025", time: "11:00 AM - 11:30 AM", referenceNumber: "XCKD7QRP2LA" },
-    { labNumber: "G302B", seat: "35", date: "06/17/2025", time: "11:30 AM - 12:00 PM", referenceNumber: "TZMWERKX9VF" },
-    { labNumber: "G211", seat: "35", date: "06/18/2025", time: "12:00 PM - 12:30 PM", referenceNumber: "B6A5Z3NXJVR" },
-    { labNumber: "G210", seat: "35", date: "06/19/2025", time: "12:30 PM - 01:00 PM", referenceNumber: "K9TRP7YWLMB" },
-    { labNumber: "G404", seat: "35", date: "06/20/2025", time: "01:00 PM - 01:30 PM", referenceNumber: "EWN0LZB84CT" },
-    { labNumber: "G302A", seat: "35", date: "06/21/2025", time: "01:30 PM - 02:00 PM", referenceNumber: "9QLVEWZPUKM" },
-    { labNumber: "G302B", seat: "35", date: "06/22/2025", time: "02:00 PM - 02:30 PM", referenceNumber: "WX7YKPCLMVO" },
-    { labNumber: "G211", seat: "35", date: "06/23/2025", time: "02:30 PM - 03:00 PM", referenceNumber: "VZ9CBTNAKYW" },
-    { labNumber: "G210", seat: "35", date: "06/17/2025", time: "03:00 PM - 03:30 PM", referenceNumber: "YHQNJKF4MWC" },
-    { labNumber: "G404", seat: "35", date: "06/18/2025", time: "03:30 PM - 04:00 PM", referenceNumber: "A5C7WTXVN1Z" },
-    { labNumber: "G302A", seat: "35", date: "06/19/2025", time: "04:00 PM - 04:30 PM", referenceNumber: "M3ZF7WVKJ9E" },
-    { labNumber: "G302B", seat: "35", date: "06/20/2025", time: "04:30 PM - 05:00 PM", referenceNumber: "PB0QMCZW74H" },
-    { labNumber: "G211", seat: "35", date: "06/21/2025", time: "05:00 PM - 05:30 PM", referenceNumber: "HR7NQWVM4XE" },
-    { labNumber: "G210", seat: "35", date: "06/22/2025", time: "05:30 PM - 06:00 PM", referenceNumber: "KPDZRWXN0AG" }  
+    { labNumber: "G404", seat: "35", date: "06/17/2025", time: "08:00 AM - 08:30 AM", referenceNumber: "RSV1721061759002" },
+    { labNumber: "G302A", seat: "07", date: "06/18/2025", time: "08:30 AM - 09:00 AM", referenceNumber: "RSV1750146351301" },
+    { labNumber: "G302B", seat: "09", date: "06/19/2025", time: "09:00 AM - 09:30 AM", referenceNumber: "RSV1750146148583" },
+    { labNumber: "G211", seat: "19", date: "06/20/2025", time: "09:30 AM - 10:00 AM", referenceNumber: "RSV1721061759001" },
+    { labNumber: "G210", seat: "15", date: "06/21/2025", time: "10:00 AM - 10:30 AM", referenceNumber: "RSV1750145724586" },
+    { labNumber: "G404", seat: "35", date: "06/22/2025", time: "10:30 AM - 11:00 AM", referenceNumber: "RSV1750145446098" },
+    { labNumber: "G302A", seat: "35", date: "06/23/2025", time: "11:00 AM - 11:30 AM", referenceNumber: "RSV1750145725616" },
+    { labNumber: "G302B", seat: "21", date: "06/17/2025", time: "11:30 AM - 12:00 PM", referenceNumber: "RSV1750146349523" },
+    { labNumber: "G211", seat: "19", date: "06/18/2025", time: "12:00 PM - 12:30 PM", referenceNumber: "RSV1750145447131" },
+    { labNumber: "G210", seat: "22", date: "06/19/2025", time: "12:30 PM - 01:00 PM", referenceNumber: "RSV1750145447131" },
+    { labNumber: "G404", seat: "34", date: "06/20/2025", time: "01:00 PM - 01:30 PM", referenceNumber: "RSV1721061759001" },
+    { labNumber: "G302A", seat: "35", date: "06/21/2025", time: "01:30 PM - 02:00 PM", referenceNumber: "RRSV1750145723547" },
+    { labNumber: "G302B", seat: "16", date: "06/22/2025", time: "02:00 PM - 02:30 PM", referenceNumber: "RSV1750145447131" },
+    { labNumber: "G211", seat: "35", date: "06/23/2025", time: "02:30 PM - 03:00 PM", referenceNumber: "RSV1750146353304" },
+    { labNumber: "G210", seat: "01", date: "06/17/2025", time: "03:00 PM - 03:30 PM", referenceNumber: "RSV1721061759020" },
+    { labNumber: "G404", seat: "35", date: "06/18/2025", time: "03:30 PM - 04:00 PM", referenceNumber: "RSV1750145464633" },
+    { labNumber: "G302A", seat: "17", date: "06/19/2025", time: "04:00 PM - 04:30 PM", referenceNumber: "RSV1750146370786" },
+    { labNumber: "G302B", seat: "40", date: "06/20/2025", time: "04:30 PM - 05:00 PM", referenceNumber: "RSV1750146167107" },
+    { labNumber: "G211", seat: "13", date: "06/21/2025", time: "05:00 PM - 05:30 PM", referenceNumber: "RSV1750146371815" },
+    { labNumber: "G210", seat: "02", date: "06/22/2025", time: "05:30 PM - 06:00 PM", referenceNumber: "RSV1750145465662" }  
     ];
   localStorage.setItem("reservations", JSON.stringify(reservations));
 }
