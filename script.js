@@ -537,7 +537,24 @@ $(document).ready(function(){
         const $reserveError = $("#reserve-error");
         $reserveError.addClass("d-none").text("");
 
+        // check if selected no. of seats is correct
+        const selectedQty = parseInt(localStorage.getItem("selectedQty"), 10);
+        const selectedCount = $(".seat.toggled").length;
+
+        if (selectedCount < selectedQty) {
+            $reserveError.text("Please select " + selectedQty + " seats/s before confirming.").removeClass("d-none");
+        
+            setTimeout(function () {
+                $reserveError.addClass("d-none").text("");
+            }, 2000);
+
+            return;
+        }
+    
+
+        //check if student id is entered
         const studentId = $("#id_number_form").val().trim();
+
         if (!studentId) {
             $reserveError.text("Please enter your Student ID Number before confirming.").removeClass("d-none");
             
@@ -548,7 +565,6 @@ $(document).ready(function(){
             return;
         }
 
-        
 
         const anonymous = $("#anonymous-toggle").is(":checked") ? "YES" : "NO";
         const selectedSeats = selectedSeatsArray.join(", ");
