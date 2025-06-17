@@ -220,15 +220,30 @@ $(document).ready(function () {
     $(".enter_button").on("click", function(){
         const $reserveError = $("#reserve-error");
         $reserveError.addClass("d-none").text("");
+        
         const viewedLab = $("#lab-input").val().trim();
 
         if (!viewedLab) {
-        $reserveError.text("Please select a lab before proceeding.").removeClass("d-none");
-        return;
+            $reserveError.text("Please select a lab before proceeding.").removeClass("d-none");
+            return;
         }
 
-        selectButton();
+        if (!selectButton()) 
+            return;
+
+        const selectedDate = $("#date-input").val().trim();
+        const selectedTime = $("#time-input").val().trim();
+
+        // for editing in reserve_2 or edit reservation
+        localStorage.setItem("selectedLab", viewedLab);
+        localStorage.setItem("selectedDate", selectedDate);
+        localStorage.setItem("selectedTime", selectedTime);
+
+        location.reload(); // reload the page to show the booked seats
     });
+
+
+
 
     // Reserve 1 Page - View Seats Button
     // Check validity and go to the next step (Reserve 2)
@@ -520,7 +535,7 @@ $(document).ready(function(){
     $(".reservation-confirm").on("click", function(){
 
         // ADD TO CHECK IF ALL DETAILS ARE ALREADY PLACED 
-        
+
         const anonymous = $("#anonymous-toggle").is(":checked") ? "YES" : "NO";
         const selectedSeats = selectedSeatsArray.join(", ");
 
