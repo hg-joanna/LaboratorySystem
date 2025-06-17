@@ -143,7 +143,7 @@ $(document).ready(function() {
     let selUserIdx = -1; // Initialize with -1
 
 
-    // Main initialization function, now async
+    // Main async initialization function
     async function initializeFormAndLoadData() {
         await initializeDataFromStorageOrFile(); // Ensure ALL data is loaded first
 
@@ -155,8 +155,7 @@ $(document).ready(function() {
             if (!isNaN(parsedUid)) {
                 displayUserId = parsedUid;
             } else {
-                console.error("Invalid 'uid' parameter in URL:", uidFromUrl);
-                displayUserId = loggedInUserId; // Fallback to loggedInUserId
+                displayUserId = loggedInUserId;
             }
         } else {
             displayUserId = loggedInUserId;
@@ -248,11 +247,6 @@ $(document).ready(function() {
             emailLbl.show();
             normalModeOptions.removeClass('d-none');
             editAccountModeOptions.addClass('d-none');
-            if (loggedInUserId === displayUserId) {
-                account_details_subtitle.text("Account details");
-            } else {
-                account_details_subtitle.text("Viewing Profile");
-            }
             lab_reservations_pane.show(); // Show reservations table in view mode
             navbar_home_btn.removeAttr('disabled');
             navbar_return_btn.removeAttr('disabled');
@@ -381,6 +375,7 @@ $(document).ready(function() {
         localStorage.setItem("dismissed_tooltips", JSON.stringify(dismissed_tooltips));
     });
 
+    // Update Profile Picture
     pfp_selector_formFile.on('change', function(event) {
         const newPfp = event.target.files[0];
         if (newPfp && newPfp.type.startsWith('image/')) {
@@ -429,16 +424,13 @@ $(document).ready(function() {
         location.reload();
     });
 
+    // Delete account (and associated reservations)
     deleteAcc_button.on('click', function() {
-        if (!confirm("Are you sure you want to delete this account? This action cannot be undone.")) {
-            return;
-        }
-
         let allUsersFromStorage = JSON.parse(localStorage.getItem("allUsers"));
         allUsersFromStorage = allUsersFromStorage.filter(user => user.idNumber !== loggedInUserId);
         localStorage.setItem("allUsers", JSON.stringify(allUsersFromStorage));
 
-        // You might also want to clear any reservations made by this user
+        // Clear any reservations made by the user that's about get deleted
         for (const roomCode in allLabSlotsData) {
             if (allLabSlotsData.hasOwnProperty(roomCode)) {
                 allLabSlotsData[roomCode].forEach(slot => {
