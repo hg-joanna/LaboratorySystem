@@ -41,22 +41,36 @@
         <!-- Leave the form tag for now, remove if not needed -->
         <nav class="navbar px-5">
             <div class="container-fluid d-flex justify-content-center align-items-center w-100">
-                <form action="" class="d-flex gap-2 align-items-center"> <!-- for server/database -->
-                <!-- LAB NO. -->
-                <select class="form-select" name="" id=""> <!-- for server/database -->
-                    <option value="">LAB NO.</option>
-                </select>
-                <!-- DATE -->
-                <select class="form-select" name="" id=""> <!-- for server/database -->
-                    <option value="">DATE</option>
-                </select>
-                <!-- TIME SLOT -->
-                <select class="form-select" name="" id=""> <!-- for server/database -->
-                    <option value="">TIME SLOT</option>
-                </select>
-                <!-- SEARCH BUTTON -->
-                <button id="search_btn" class="btn btn-primary btn-sm">Search</button>
-            </form>
+                <div class="d-flex gap-2 align-items-center"> <!-- for server/database -->
+                    
+                    <!-- LAB NO. -->
+                    <select class="form-select"  id="lab-filter"> <!-- for server/database -->
+                        <option value="">LAB NO.</option>
+                        <option value="G404">G404</option>
+                        <option value="G302A">G302A</option>
+                        <option value="G302B">G302B</option>
+                        <option value="G211">G211</option>
+                        <option value="G210">G210</option>
+                    </select>
+                    <!-- DATE -->
+                    <select class="form-select" id="date-filter"> <!-- for server/database -->
+                        <option value="">DATE</option>
+                        <option value="01/01/2025">01/01/2025</option>
+                        <option value="01/02/2025">01/02/2025</option>
+                        <option value="01/03/2025">01/03/2025</option>
+                        <option value="01/05/2025">01/05/2025</option>
+                        <option value="01/06/2025">01/06/2025</option>
+                    </select>
+                    <!-- TIME SLOT -->
+                    <select class="form-select" id="time-filter"> <!-- for server/database -->
+                        <option value="">TIME SLOT</option>
+                        <option value="00:00 - 01:00">00:00 - 01:00</option>
+                        <option value="01:30 - 02:30">01:30 - 02:30</option>
+                        <option value="03:00 - 04:00">03:00 - 04:00</option>
+                    </select>
+                    <!-- SEARCH BUTTON -->
+                    <button id="search-btn" class="btn btn-primary btn-sm">Search</button>
+                    
                 </div>
             </div>
         </nav>
@@ -64,11 +78,11 @@
         <!-- MAIN CONTENT -->
         <div class="container-fluid px-5 py-5">
             <!-- HEADER -->
-            <h1 class="legend_header">All Users</h1>
+            <h1 class="legend_header">Reservations</h1>
             <!-- TABLE: animation/frame? upon search add the data rows -->
             <div>
                 
-                <table class="table">
+                <table class="table" reservation-data-container>
                     
                     <!-- TABLE HEADER -->
                     <tr class="table-headers">
@@ -79,62 +93,31 @@
                         <th>REFERENCE NO.</th>
                         <th></th>
                     </tr>
-                    <!-- TABLE DATA -->
-                    <tr class="table-data">
-                        <td>G404B</td>
-                        <td>16</td>
-                        <td>01/01/2025</td>
-                        <td>00:00 - 01:00</td>
-                        <td>578R9WFHSF2</td>
-                        <td>
-                            <a href="">
-                                <i class="bi bi-pencil-square text-black"></i>
-                            </a>
-                        </td>
+                    <!-- TABLE DATA: try to hide until filtered -->
+                    <template reservation-data-template>
+                        <tr class="table-data">
+                            <td class="lab-number" data-lab-number></td>
+                            <td class="seat" data-seat></td>
+                            <td class="date" data-date></td>
+                            <td class="time" data-time></td>
+                            <td class="reference-number" data-reference-number></td>
+                            <td class="reservation-link" data-reservation-link>
+                                <a href=""> <!-- NEEDS A LINK -->
+                                    <i class="bi bi-pencil-square text-black"></i>
+                                </a>
+                            </td>
                     </tr>
-                    <tr class="table-data">
-                        <td>G404B</td>
-                        <td>16</td>
-                        <td>01/01/2025</td>
-                        <td>00:00 - 01:00</td>
-                        <td>578R9WFHSF2</td>
-                        <td>
-                            <a href="">
-                                <i class="bi bi-pencil-square text-black"></i>
-                            </a>
-                        </td>
-                    </tr>
-                    <tr class="table-data">
-                        <td>G404B</td>
-                        <td>16</td>
-                        <td>01/01/2025</td>
-                        <td>00:00 - 01:00</td>
-                        <td>578R9WFHSF2</td>
-                        <td>
-                            <a href="">
-                                <i class="bi bi-pencil-square text-black"></i>
-                            </a>
-                        </td>
-                    </tr>
-                    <tr class="table-data">
-                        <td>G404B</td>
-                        <td>16</td>
-                        <td>01/01/2025</td>
-                        <td>00:00 - 01:00</td>
-                        <td>578R9WFHSF2</td>
-                        <td>
-                            <a href="">
-                                <i class="bi bi-pencil-square text-black"></i>
-                            </a>
-                        </td>
-                    </tr>
+                    </template>
                     
                 </table>
-                
             </div>
+            
         </div>
         
         
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="script.js"></script>
+        
     </body>
 </html>
