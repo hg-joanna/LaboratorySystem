@@ -236,6 +236,14 @@ body.homepage{
     color: #b4b4b4 !important;
 }
 
+.btn.btn-primary:disabled {
+    background-color: #6a9b70;
+    border-color: #6a9b70;
+}
+
+.btn {
+    border-radius: 25px !important;
+}
 
 /* Account owner - basic details panel custom styles */
 .logo {
