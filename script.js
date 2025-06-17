@@ -538,6 +538,8 @@ $(document).ready(function(){
 
     });
 
+
+    // Reserve 2 Page - Confirm Reservation
     $(".reservation-confirm").on("click", function(){
 
         const $reserveError = $("#reserve-error");
