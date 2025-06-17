@@ -7,7 +7,7 @@ body, button, input, select, textarea, label {
 }
 
 /*Background color for the page*/
-body.view-slots-container, body.reserve2-container, body.reserve1-container, body.account-container, body.search-users-container{
+body.view-slots-container, body.reserve2-container, body.reserve1-container, body.account-page-bg, body.search-users-container{
     background-color: #E4E8E0;
 }
 
