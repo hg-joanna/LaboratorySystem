@@ -468,7 +468,7 @@ $(document).ready(function(){
             if(booked_seats.includes(seat_no))
             {
                 $seat.addClass("booked").prop("disabled", true)
-                    .attr("title", "This seat is already booked")
+                    .attr("title", "Reserved by: ANONYMOUS") // to edit
                     .attr("data-bs-toggle", "tooltip");
             }
 
