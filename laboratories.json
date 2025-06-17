@@ -2,36 +2,26 @@
   {
     "roomCode": "G404",
     "location": "Gokongwei Hall, 4th Floor",
-    "capacity": 30,
-    "equipment": ["High-Performance PCs", "Dual Monitors", "Software IDEs (VS Code, IntelliJ)", "Networking Gear"],
-    "description": "Ideal for collaborative software development, coding bootcamps, and competitive programming sessions."
+    "capacity": 30
    },
   {
     "roomCode": "G302A",
     "location": "Gokongwei Hall, 3rd Floor",
-    "capacity": 30,
-    "equipment": ["High-Performance PCs", "Dual Monitors", "Software IDEs (VS Code, IntelliJ)", "Networking Gear"],
-    "description": "Ideal for collaborative software development, coding bootcamps, and competitive programming sessions."
+    "capacity": 30
   },
   {
     "roomCode": "G302B",
     "location": "Gokongwei Hall, 3rd Floor",
-    "capacity": 30,
-    "equipment": ["High-Performance PCs", "Dual Monitors", "Software IDEs (VS Code, IntelliJ)", "Networking Gear"],
-    "description": "Ideal for collaborative software development, coding bootcamps, and competitive programming sessions."
+    "capacity": 30
   },
   {
     "roomCode": "G211",
     "location": "Gokongwei Hall, 2nd Floor",
-    "capacity": 30,
-    "equipment": ["High-Performance PCs", "Dual Monitors", "Software IDEs (VS Code, IntelliJ)", "Networking Gear"],
-    "description": "Ideal for collaborative software development, coding bootcamps, and competitive programming sessions."
+    "capacity": 30
   },
   {
     "roomCode": "G210",
     "location": "Gokongwei Hall, 2nd Floor",
-    "capacity": 30,
-    "equipment": ["High-Performance PCs", "Dual Monitors", "Software IDEs (VS Code, IntelliJ)", "Networking Gear"],
-    "description": "Ideal for collaborative software development, coding bootcamps, and competitive programming sessions."
+    "capacity": 30
   }
 ]
