@@ -300,7 +300,9 @@ $(document).ready(function() {
             if (allLabSlotsData.hasOwnProperty(roomCode)) {
                 allLabSlotsData[roomCode].forEach(slot => {
                     // Only include reserved slots
-                    if (slot.status === 'reserved') {
+                    if (slot.status === 'reserved' & slot.reservedByUserId == displayUserId) {
+                        relevantReservations.push(slot);
+                    } else if (slot.status === 'reserved' & isLabTech) {
                         relevantReservations.push(slot);
                     }
                 });
@@ -327,7 +329,7 @@ $(document).ready(function() {
                 <tr>
                     <td>${reservation.assignedRoomCode}</td>
                     <td>${reservation.seatNumber}</td>
-                    <td>${reservation.requestDetails || 'No specific request'}</td>
+                    <td>${reservation.requestDetails || '<i>No specific request</i>'}</td>
                     <td>Reserved at ${formattedDate} (${formattedStartTime} to ${formattedEndTime})</td>
                 </tr>
             `;

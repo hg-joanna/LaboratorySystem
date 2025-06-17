@@ -379,9 +379,9 @@
     "date": "2025-06-16",
     "timeStart": "14:00",
     "timeEnd": "14:30",
-    "reservedByUserId": null,
-    "status": "available",
-    "seatNumber": null,
+    "reservedByUserId": 12279153,
+    "status": "reserved",
+    "seatNumber": 8,
     "requestDetails": ""
   }
 ]

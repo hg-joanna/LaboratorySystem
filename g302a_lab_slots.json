@@ -16,10 +16,10 @@
     "date": "2025-06-12",
     "timeStart": "08:30",
     "timeEnd": "09:00",
-    "reservedByUserId": null,
-    "status": "available",
-    "seatNumber": null,
-    "requestDetails": ""
+    "reservedByUserId": 12279153,
+    "status": "reserved",
+    "seatNumber": 6,
+    "requestDetails": "ITSSDLC Consulation"
   },
   {
     "reservationReferenceNumber": "RSV1750145725616",
