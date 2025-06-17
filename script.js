@@ -587,4 +587,35 @@ $(document).ready(function(){
 
  
 });
-     
+
+
+
+// Homepage: Determine if Student or Labtech
+// Log out function
+$(document).ready(function(){
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+    if (!currentUser || isLoggedIn !== "true") {
+        window.location.href = "login.html";
+        return;
+    }
+
+    // displayed in homepage
+    if (currentUser.role === "labtech") 
+    {
+        $("#role-view").text("(Lab Tech View)");
+    } 
+    else if (currentUser.role === "student") 
+    {
+        $("#role-view").text("(Student View)");
+    }
+
+    // log out & remove items to reset
+    $("#logout-link").on("click", function(e) {
+        e.preventDefault();
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("currentUser");
+        window.location.href = "login.html";
+    });
+})
