@@ -224,6 +224,10 @@ body.homepage{
 
 /*ACCOUNT PAGE*/
 /* *********************************************************************/
+.account-page-bg {
+    background-color: #e4e8e0;
+}
+
 .modal-title {
     text-transform: capitalize;
 }
