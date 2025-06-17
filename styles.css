@@ -28,7 +28,7 @@ body {
     padding: 10px;
 }
 
-#search-btn {
+#user-search-btn #reservation-search-btn{
     margin: auto;
     width: 100px;
     padding: 13.5px;

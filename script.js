@@ -21,50 +21,54 @@ if (!localStorage.getItem("reservations")) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const searchInput = document.querySelector("[user-search]");
-  const searchButton = document.getElementById("search-btn");
   const userRowTemplate = document.querySelector("[user-data-template]");
   const userRowContainer = document.querySelector("[user-data-container]");
 
-  let userRows = [];
+  const reservationRowTemplate = document.querySelector("[reservation-data-template]");
+  const reservationRowContainer = document.querySelector("[reservation-data-container]");
 
-  searchButton.addEventListener("click", () => {
-    const value = searchInput.value.toLowerCase();
-    userRows.forEach(row => {
-      const isVisible =
-        row.name.toLowerCase().includes(value) ||
-        row.email.toLowerCase().includes(value) ||
-        row.idNumber.includes(value);
-      row.element.classList.toggle("d-none", !isVisible);
+  if (userRowTemplate && userRowContainer) {
+    const searchInput = document.querySelector("[user-search]");
+    const searchButton = document.getElementById("user-search-btn");
+    let userRows = [];
+  
+    searchButton.addEventListener("click", () => {
+      const value = searchInput.value.toLowerCase();
+      userRows.forEach(row => {
+        const isVisible =
+          row.name.toLowerCase().includes(value) ||
+          row.email.toLowerCase().includes(value) ||
+          row.idNumber.includes(value);
+        row.element.classList.toggle("d-none", !isVisible);
+      });
     });
-  });
+  
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+  
+    userRows = users.map(user => {
+      const row = userRowTemplate.content.cloneNode(true).children[0];
+      const name = row.querySelector("[data-name]");
+      const role = row.querySelector("[data-role]");
+      const idnumber = row.querySelector("[data-id-number]");
+      const profilelink = row.querySelector("[data-profile-link] a");
+  
+      name.textContent = user.email; // replace with full name if you have it
+      role.textContent = user.role;
+      idnumber.textContent = user.idNumber;
+      profilelink.href = `profile.html?email=${encodeURIComponent(user.email)}`;
+  
+      userRowContainer.appendChild(row);
+  
+      return {
+        name: name.textContent,
+        email: user.email,
+        idNumber: user.idNumber.toString(),
+        element: row
+      };
+    });
+  }
 
-  const users = JSON.parse(localStorage.getItem("users")) || [];
-
-  userRows = users.map(user => {
-    const row = userRowTemplate.content.cloneNode(true).children[0];
-    const name = row.querySelector("[data-name]");
-    const role = row.querySelector("[data-role]");
-    const idnumber = row.querySelector("[data-id-number]");
-    const profilelink = row.querySelector("[data-profile-link] a");
-
-    name.textContent = user.email; // replace with full name if you have it
-    role.textContent = user.role;
-    idnumber.textContent = user.idNumber;
-    profilelink.href = `profile.html?email=${encodeURIComponent(user.email)}`;
-
-    userRowContainer.appendChild(row);
-
-    return {
-      name: name.textContent,
-      email: user.email,
-      idNumber: user.idNumber.toString(),
-      element: row
-    };
-  });
-});
-
-/*
+  /*
   For reservation log/reservation manager,
   it should take into consideration the logged in user.
   Based on the logged in user, the program should list
@@ -73,14 +77,12 @@ document.addEventListener("DOMContentLoaded", () => {
   That is where the filter comes in. The filter will
   filter the currnet user reversations. 
 */
-document.addEventListener("DOMContentLoaded", () => {
+  
+  if (reservationRowTemplate && reservationRowContainer) {
     const labFilter = document.getElementById("lab-filter");
     const dateFilter = document.getElementById("date-filter");
     const timeFilter = document.getElementById("time-filter");
-    const searchBtn = document.getElementById("search-btn");
-
-    const reservationRowTemplate = document.querySelector("[reservation-data-template]");
-    const reservationRowContainer = document.querySelector("[reservation-data-container]");
+    const searchBtn = document.getElementById("reservation-search-btn");
     
     let reservationRows = [];
 
@@ -132,4 +134,6 @@ document.addEventListener("DOMContentLoaded", () => {
             reservation.element.classList.toggle("d-none", !isVisible);
         });
     });
+  }
+    
 });
