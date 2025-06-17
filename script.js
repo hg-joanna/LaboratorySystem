@@ -1,12 +1,3 @@
-// Return button
-$(document).ready(function() {
-    $('#return_button').on('click', function() {
-        history.back();
-    });
-});
-
-
-
 // Accounts
 if (!localStorage.getItem("users")) {
   let users = [
@@ -17,6 +8,16 @@ if (!localStorage.getItem("users")) {
   ];
   localStorage.setItem("users", JSON.stringify(users));
 }
+
+
+
+
+// Return button
+$(document).ready(function() {
+    $('#return_button').on('click', function() {
+        history.back();
+    });
+});
 
 
 
@@ -243,8 +244,7 @@ $(document).ready(function () {
         if (!selectButton()) 
             return;
         
-
-        const reservationId = generateReservationId();
+        const reservationId = null;
         const currentUser = JSON.parse(localStorage.getItem("currentUser"));
         const selectedDate = $("#date-input").val().trim();
         const selectedTime = $("#time-input").val().trim();
@@ -266,7 +266,6 @@ $(document).ready(function () {
         localStorage.setItem("reservations", JSON.stringify(reservations));
 
         // for editing in reserve_2 or edit reservation
-        localStorage.setItem("reservationId", reservationId);
         localStorage.setItem("selectedLab", selectedLab);
         localStorage.setItem("selectedDate", selectedDate);
         localStorage.setItem("selectedTime", selectedTime);
@@ -281,16 +280,16 @@ $(document).ready(function () {
 
 // Reservation Details Text
 $(document).ready(function () {
+    const selectedLab = localStorage.getItem("selectedLab");
     const selectedDate = localStorage.getItem("selectedDate");
     const selectedTime = localStorage.getItem("selectedTime");
     const selectedQty = localStorage.getItem("selectedQty");
 
+    $("#reservation-lab").text(selectedLab);
     $("#reservation-date").text(selectedDate);
     $("#reservation-timeslot").text(selectedTime);
     $("#reservation-seatsQty").text(selectedQty);
 });
-
-
 
 
 /*Select Buttons Validation For TIME & DATE*/
@@ -350,17 +349,64 @@ function generateReservationId() {
 
 
 
+// Lab Sample Data
+
+const sampleLabData = {
+    "G404":
+    {
+        "2025-06-19":
+        {
+            "08:00 AM - 08:30 AM": [1, 2, 3],   // seats taken
+            "03:30 PM - 04:00 PM": [17]
+        },
+
+        "2025-06-20":
+        {
+            "11:30 AM - 12:00 PM": [30, 31]
+        }
+    },
+
+    "G302A":
+    {
+        "2025-06-23":
+        {
+            "11:30 AM - 12:00 PM": [30, 31],
+            "03:30 PM - 04:00 PM": [12, 13, 14, 21, 39, 40]
+        }
+    },
+
+    "G302B":
+    {
+        "2025-06-24":
+        {
+            "05:30 PM - 06:00 PM": [31, 32]
+        }
+    },
+
+    "G211":
+    {
+        "2025-06-21":
+        {
+            "02:30 PM - 03:00 PM": [17, 18]
+        }
+    },
+
+    
+    "G210":
+    {
+        "2025-06-21":
+        {
+            "04:30 PM - 05:00 PM": [21, 22],
+            "05:30 PM - 06:00 PM": [31, 32]
+        }
+    }
+
+}
 
 
-
-
-
-
-
-
-
-
-
+if (!localStorage.getItem("booked_seats")) {
+    localStorage.setItem("booked_seats", JSON.stringify(sampleLabData));
+}
 
 
 
@@ -368,6 +414,27 @@ function generateReservationId() {
 $(document).ready(function(){
 
     const $seat_container = $("#seats");
+    const booked_seats_data = JSON.parse(localStorage.getItem("booked_seats")) || {};
+
+
+
+    // selected lab by user
+    const selectedLab = localStorage.getItem("selectedLab");
+    // selected date & time slot by user
+    const selectedDate = localStorage.getItem("selectedDate"); 
+    const selectedTime = localStorage.getItem("selectedTime");
+
+    const booked_seats = (booked_seats_data[selectedLab]?.[selectedDate]?.[selectedTime] || []).map(Number);
+
+
+    // for checking in console
+    console.log(localStorage.getItem("selectedLab"));
+    console.log(localStorage.getItem("selectedDate"));
+    console.log(localStorage.getItem("selectedTime"));
+    console.log("Booked Seats (Raw):", booked_seats);
+
+    let selectedSeatsArray = [];
+    
 
     for (let i = 0; i < 4; i++) {
         const $row = $("<div>").addClass("seat_row");
@@ -378,8 +445,15 @@ $(document).ready(function(){
             const seat_no = i * 10 + j;
 
             /*creating a button seat, then naming convention*/
-            const $seat = $("<button>").addClass("seat").text(String(seat_no).padStart(2, '0'));
+            const $seat = $("<button>").addClass("seat").text(String(seat_no).padStart(2, '0'))
+                        .attr("data-seat", seat_no);;
             $row.append($seat);
+
+            /* if seat, is taken = disabled*/
+            if(booked_seats.includes(seat_no))
+            {
+                $seat.addClass("booked").prop("disabled", true);
+            }
 
             /* space between rows*/
             if (j == 5) {
@@ -408,15 +482,64 @@ $(document).ready(function(){
 
     /*If seat is chosen, .toggled*/
     $seat_container.on("click", ".seat", function(){
-        $(this).toggleClass("toggled");
-    })
 
-    
+        const selectedQty = parseInt(localStorage.getItem("selectedQty"), 10);
+        const currentlyToggledQty = $(".seat.toggled").length;
+
+        if ($(this).hasClass("toggled"))
+        {
+            $(this).removeClass("toggled");
+        }
+
+        else
+        {
+            if (currentlyToggledQty < selectedQty)
+            {
+                $(this).addClass("toggled");
+            }
+
+            else 
+            {
+                const $reserveError = $("#reserve-error");
+                $reserveError.addClass("d-none").text("");
+                $reserveError.text("You can only select up to + selectedQty + seat/s.").removeClass("d-none");
+
+                // make error message disappear
+                setTimeout(function () {
+                    $reserveError.addClass("d-none").text("");
+                }, 2000);
+            }
+        }
+
+        selectedSeatsArray = $(".seat.toggled").map(function () {
+            return $(this).attr("data-seat");
+        }).get();
+
+    });
+
+    $(".reservation-confirm").on("click", function(){
+
+        // ADD TO CHECK IF ALL DETAILS ARE ALREADY PLACED 
         
+        const anonymous = $("#anonymous-toggle").is(":checked") ? "YES" : "NO";
+        const selectedSeats = selectedSeatsArray.join(", ");
+
+        console.log(selectedSeats);
+
+        message =   "<strong> Reservation ID: </strong>" + generateReservationId() + 
+                    "<br> <strong> Lab No: </strong>" + selectedLab +
+                    "<br> <strong> Selected Seats: </strong>" + selectedSeats +
+                    "<br> <strong> Date: </strong>" + selectedDate +
+                    "<br> <strong> Time Slot: </strong>" + selectedTime +
+                    
+                    "<br> <strong> Anonymous: </strong>" + anonymous; // to edit
+
+        $("#helpModalLabel").text("Reservation Confirmed");
+        $("#helpModal .modal-body").html(message);
+        $("#helpModal").modal("show");
+    });
+
+
+ 
 });
-
-function updateSelectedSeats()
-{
-    var selected = [];
-
-}
+     
