@@ -7,7 +7,7 @@ body, button, input, select, textarea, label {
 }
 
 /*Background color for the page*/
-body.view-slots-container, body.reserve2-container, body.reserve1-container, body.account-container{
+body.view-slots-container, body.reserve2-container, body.reserve1-container, body.account-container, body.search-users-container{
     background-color: #E4E8E0;
 }
 
@@ -224,10 +224,6 @@ body.homepage{
 
 /*ACCOUNT PAGE*/
 /* *********************************************************************/
-.account-page-bg {
-    background-color: #e4e8e0;
-}
-
 .modal-title {
     text-transform: capitalize;
 }
@@ -236,14 +232,6 @@ body.homepage{
     color: #b4b4b4 !important;
 }
 
-.btn.btn-primary:disabled {
-    background-color: #6a9b70;
-    border-color: #6a9b70;
-}
-
-.btn {
-    border-radius: 25px !important;
-}
 
 /* Account owner - basic details panel custom styles */
 .logo {
@@ -395,7 +383,7 @@ body h1 {
   margin: 20px 10px;
 }
 
-.view-seats-btn {
+.view-seats-btn, .user-search-btn, .reservation-search-btn {
     background-color: #47764D !important; 
 }
 
@@ -435,15 +423,15 @@ body h1 {
 }
 
 /*Labels: Select <option>*/
-.slct-date label, .slct-time label, .slct-lab label, .qty-input label, .r1-group-rsv label, body h2{
-    background-color: #47764D;
+.slct-date label, .slct-time label, .slct-lab label, .qty-input label, .r1-group-rsv label, body h2, .table-headers th{
+    background-color: #47764D !important;
     font-size: 15px;
-    color: white;
+    color: white !important;
     font-weight: 400;
     line-height: 40px;
 }
 
-.slct-wrapper {
+.slct-wrapper, .txt-fld-wrapper{
   position: relative;
   border: 2px solid #AACFA1;
   border-radius: 5px;
@@ -515,12 +503,6 @@ body h1 {
 /*RESERVE 2 PAGE*/
 /* *********************************************************************/
 
-
-/* Reserve 2 Page*/
-
-
-/*Reserve 2 Page: White Background*/
-/*Reservation Details Background*/
 .view-seats{
     background-color: white;
     height: 650px;
@@ -715,7 +697,8 @@ body h1 {
 
 /*View Slots: not clickable*/
 .view-slots-container #seats .seat{
-    cursor: not-allowed;
+    pointer-events: none;
+    cursor: default;
 }
 
 /*Reserve Page 2: Hover Seats*/
@@ -735,3 +718,79 @@ body h1 {
 }
 
 
+/*SEARCH USERS*/
+/* *********************************************************************/
+
+#search-users-account {
+    max-height: 130px;
+    border-radius: 50%;
+    border: 1px solid #47764D;
+    height: auto;
+    width: auto;
+}
+
+.table-spacing {
+    border-collapse: separate !important;
+    border-spacing: 0 20px;
+}
+
+/* Round the first and last cells */
+.table-headers th:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+  }
+  
+  .table-headers th:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+  }
+
+  .table-data td:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+  }
+  
+  .table-data td:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+  }
+
+  .txt-fld-wrapper {
+    width: 100%;
+  }
+
+  .fixed-table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .fixed-col {
+    width: 25%;
+  }
+
+  .table-headers th, .table-data td {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .table-data td{
+    border: 2px solid #AACFA1 !important;
+    background-color: white !important;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 40px;
+  }
+
+  .table-data .name, .table-data .role, .table-data .labnumber, .table-data .referencenumber {
+    text-transform: uppercase;
+  }
+
+  .custom-select-style {
+    background-color: #f5f5f5 !important;
+    border: 2px solid #AACFA1 !important;
+    border-radius: 5px !important;
+    box-shadow: none !important;
+    height: 44px !important;
+    width: 225px !important;
+  }
