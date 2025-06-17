@@ -152,3 +152,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
     
 });
+
+// Return button
+$(document).ready(function() {
+    $('#return_button').on('click', function() {
+        history.back();
+    });
+});
