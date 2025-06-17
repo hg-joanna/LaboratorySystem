@@ -23,7 +23,6 @@ $(document).ready(function() {
 
 
 $(document).ready(function () {
-
     //LOG IN/SIGN UP
     // Enforce only one role checkbox selection (student OR labtech)
     $('input[name="role"]').on('change', function () {
