@@ -264,7 +264,7 @@ $(document).ready(function () {
         const selectedDate = $("#date-input").val().trim();
         const selectedTime = $("#time-input").val().trim();
         const $groupToggle = $("#group-toggle"); 
-        const $qtyInput = $("#qty-input");      
+        const $qtyInput = $("#qty");      
 
         const reservation = {
             reservationId,
@@ -517,7 +517,7 @@ $(document).ready(function(){
             {
                 const $reserveError = $("#reserve-error");
                 $reserveError.addClass("d-none").text("");
-                $reserveError.text("You can only select up to + selectedQty + seat/s.").removeClass("d-none");
+                $reserveError.text("You can only select up to "+ selectedQty + " seat/s.").removeClass("d-none");
 
                 // make error message disappear
                 setTimeout(function () {
@@ -534,14 +534,29 @@ $(document).ready(function(){
 
     $(".reservation-confirm").on("click", function(){
 
-        // ADD TO CHECK IF ALL DETAILS ARE ALREADY PLACED 
+        const $reserveError = $("#reserve-error");
+        $reserveError.addClass("d-none").text("");
+
+        const studentId = $("#id_number_form").val().trim();
+        if (!studentId) {
+            $reserveError.text("Please enter your Student ID Number before confirming.").removeClass("d-none");
+            
+            setTimeout(function () {
+                $reserveError.addClass("d-none").text("");
+            }, 2000);
+
+            return;
+        }
+
+        
 
         const anonymous = $("#anonymous-toggle").is(":checked") ? "YES" : "NO";
         const selectedSeats = selectedSeatsArray.join(", ");
 
         console.log(selectedSeats);
 
-        message =   "<strong> Reservation ID: </strong>" + generateReservationId() + 
+        message =   "<strong> Reservation ID: </strong>" + generateReservationId() +
+                    "<br> <strong> Student ID: </strong>" + studentId +
                     "<br> <strong> Lab No: </strong>" + selectedLab +
                     "<br> <strong> Selected Seats: </strong>" + selectedSeats +
                     "<br> <strong> Date: </strong>" + selectedDate +
