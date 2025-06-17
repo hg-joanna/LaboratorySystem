@@ -239,6 +239,7 @@ $(document).ready(function () {
         localStorage.setItem("selectedTime", selectedTime);
 
         location.reload(); // reload the page to show the booked seats
+
     });
 
 
@@ -427,9 +428,9 @@ if (!localStorage.getItem("booked_seats")) {
   // Looping of Seats
 $(document).ready(function(){
 
+
     const $seat_container = $("#seats");
     const booked_seats_data = JSON.parse(localStorage.getItem("booked_seats")) || {};
-
 
 
     // selected lab by user
@@ -460,13 +461,15 @@ $(document).ready(function(){
 
             /*creating a button seat, then naming convention*/
             const $seat = $("<button>").addClass("seat").text(String(seat_no).padStart(2, '0'))
-                        .attr("data-seat", seat_no);;
+                        .attr("data-seat", seat_no);
             $row.append($seat);
 
             /* if seat, is taken = disabled*/
             if(booked_seats.includes(seat_no))
             {
-                $seat.addClass("booked").prop("disabled", true);
+                $seat.addClass("booked").prop("disabled", true)
+                    .attr("title", "This seat is already booked")
+                    .attr("data-bs-toggle", "tooltip");
             }
 
             /* space between rows*/
@@ -492,7 +495,11 @@ $(document).ready(function(){
             const $spacer = $("<div>").addClass("spacer_table");
             $seat_container.append($spacer);
         }
+
+        $('[data-bs-toggle="tooltip"]').tooltip();
     }
+
+   
 
     /*If seat is chosen, .toggled*/
     $seat_container.on("click", ".seat", function(){
