@@ -287,9 +287,8 @@ $(document).ready(function() {
         edit_account_name.val(currentUser.fullname);
         edit_birthdate.val(currentUser.birthdate);
         edit_pronouns.val(currentUser.pronouns);
+        pronouns_lbl.val(currentUser.pronouns);
         edit_account_bio.text(currentUser.bio);
-        // Note: pronouns_lbl is a span, so .text() not .val()
-        pronouns_lbl.text(currentUser.pronouns);
     }
 
     // Load reservations into the table
