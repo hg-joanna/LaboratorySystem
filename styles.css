@@ -697,8 +697,7 @@ body h1 {
 
 /*View Slots: not clickable*/
 .view-slots-container #seats .seat{
-    pointer-events: none;
-    cursor: default;
+    cursor: not-allowed;
 }
 
 /*Reserve Page 2: Hover Seats*/
