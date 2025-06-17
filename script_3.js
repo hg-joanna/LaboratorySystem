@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
             date.textContent = reservation.date;
             time.textContent = reservation.time;
             referencenumber.textContent = reservation.referenceNumber;
-            reservationlink.href = `profile.html?email=${encodeURIComponent(reservation.link)}`;
+            //reservationlink.href = `profile.html?email=${encodeURIComponent(reservation.link)}`; // to be edited in later
 
             reservationRowContainer.appendChild(row);
 
