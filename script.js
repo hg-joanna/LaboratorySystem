@@ -10,41 +10,90 @@ function formatDateToYYYYMMDD(dateObject) {
 }
 
 // --- Global Data Variables ---
-let allUsers = []; // This will be populated after fetching
+let allUsers = [];
 let dismissed_tooltips = [];
+let laboratories = {}; // To store lab details by roomCode
+let allLabSlotsData = {}; // To store lab slots by roomCode
 
-// Function to initialize user data, now loading from external JSON if not in localStorage
+const LAB_SLOT_FILES = [
+    'g210_lab_slots.json',
+    'g211_lab_slots.json',
+    'g302a_lab_slots.json',
+    'g302b_lab_slots.json',
+    'g404_lab_slots.json'
+];
+
+// Function to fetch and initialize all data (users, tooltips, labs, lab slots)
 async function initializeDataFromStorageOrFile() {
+    // 1. Initialize Users
     if (!localStorage.getItem("allUsers")) {
         console.log("No users found in localStorage. Attempting to load from users.json...");
         try {
-            // Adjust the path if your users.json is in a subdirectory (e.g., './data/users.json')
-            const response = await fetch('./users.json'); //
-
-            if (!response.ok) {
-                // Check for HTTP errors (e.g., 404 Not Found)
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const initialUsers = await response.json(); //
-            localStorage.setItem("allUsers", JSON.stringify(initialUsers)); //
+            const response = await fetch('./users.json');
+            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+            const initialUsers = await response.json();
+            localStorage.setItem("allUsers", JSON.stringify(initialUsers));
             console.log("Users loaded from users.json and saved to localStorage.");
         } catch (error) {
             console.error("Failed to load users from users.json:", error);
-            alert("Error loading initial user data. Please check console.");
-            // Fallback: Initialize with an empty array if loading fails
             localStorage.setItem("allUsers", JSON.stringify([]));
         }
     }
-    // Load dismissed tooltips
+    allUsers = JSON.parse(localStorage.getItem("allUsers")) || [];
+
+    // 2. Initialize Dismissed Tooltips
     if (!localStorage.getItem("dismissed_tooltips")) {
         let defaultTooltips = [{ editLabReservationsNotice_isDismissed: false }];
         localStorage.setItem("dismissed_tooltips", JSON.stringify(defaultTooltips));
     }
-
-    // Now, load the data from localStorage into the global variables
-    allUsers = JSON.parse(localStorage.getItem("allUsers")) || [];
     dismissed_tooltips = JSON.parse(localStorage.getItem("dismissed_tooltips")) || [];
+
+    // 3. Initialize Laboratories
+    if (!localStorage.getItem("laboratories")) {
+        console.log("No laboratories found in localStorage. Attempting to load from laboratories.json...");
+        try {
+            const response = await fetch('./laboratories.json');
+            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+            const initialLabs = await response.json();
+            localStorage.setItem("laboratories", JSON.stringify(initialLabs));
+            console.log("Laboratories loaded from laboratories.json and saved to localStorage.");
+        } catch (error) {
+            console.error("Failed to load laboratories from laboratories.json:", error);
+            localStorage.setItem("laboratories", JSON.stringify([]));
+        }
+    }
+    const loadedLabsArray = JSON.parse(localStorage.getItem("laboratories")) || [];
+    // Convert array to object for easy lookup by roomCode
+    laboratories = loadedLabsArray.reduce((acc, lab) => {
+        acc[lab.roomCode] = lab;
+        return acc;
+    }, {});
+
+
+    // 4. Initialize Lab Slots (for each room)
+    const fetchPromises = LAB_SLOT_FILES.map(async (fileName) => {
+        const roomCode = fileName.split('_')[0].toUpperCase(); // e.g., 'g210_lab_slots.json' -> 'G210'
+        const localStorageKey = `${roomCode.toLowerCase()}_lab_slots`;
+
+        if (!localStorage.getItem(localStorageKey)) {
+            console.log(`No slots found for ${roomCode} in localStorage. Attempting to load from ${fileName}...`);
+            try {
+                const response = await fetch(`./${fileName}`); // Assuming files are in the same directory
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const slots = await response.json();
+                localStorage.setItem(localStorageKey, JSON.stringify(slots));
+                console.log(`Slots for ${roomCode} loaded from ${fileName} and saved to localStorage.`);
+            } catch (error) {
+                console.error(`Failed to load slots for ${roomCode} from ${fileName}:`, error);
+                // Initialize with empty array for this room if loading fails
+                localStorage.setItem(localStorageKey, JSON.stringify([]));
+            }
+        }
+        allLabSlotsData[roomCode] = JSON.parse(localStorage.getItem(localStorageKey)) || [];
+    });
+
+    await Promise.all(fetchPromises); // Wait for all lab slot files to be processed
+    console.log("All data initialized.");
 }
 
 
@@ -82,16 +131,21 @@ $(document).ready(function() {
     var pfp_selector = $('#pfp-selector');
     var pfp_selector_formFile = $('#pfp-selector-formFile');
     var pfp_selector_formFile_errMsg = $('#pfp-selector-formFile-err-msg');
+    var labReservationsTableBody = $('#lab-reservations-tabular-list');
+    var editColumnHeader = $('#editColumnHeader');
+    var noReservationsMessage = $('#noReservationsMessage');
+    var labReservationsHeader = $('#labReservationsHeader');
 
-    // NOTE: This loggedInUserId should eventually come from your login page
-    let loggedInUserId = 12279153;
+
+    let loggedInUserId = 12279153; // Change this later to: let loggedInUserId = localStorage.getItem('loggedInUserId')
 
     let displayUserId;
     let selUserIdx = -1; // Initialize with -1
 
+
     // Main initialization function, now async
     async function initializeFormAndLoadData() {
-        await initializeDataFromStorageOrFile(); // Ensure data is loaded first
+        await initializeDataFromStorageOrFile(); // Ensure ALL data is loaded first
 
         // Determine if a 'uid' URL parameter is specified.
         const accPageParams = new URLSearchParams(window.location.search);
@@ -122,7 +176,12 @@ $(document).ready(function() {
             account_owner_options.hide();
             editLabReservations.hide();
             accountOwnerNotices.hide();
+            // Change subtitle for viewing other profiles
+            account_details_subtitle.text("Viewing Profile");
+        } else {
+             account_details_subtitle.text("Account details");
         }
+
 
         if (selUserIdx < 0) { // Check if the user was found
             $('body').html('<div class="modal fade" id="invalidAccProfileModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="deletedAccModalLabel" aria-hidden="true">' +
@@ -143,7 +202,8 @@ $(document).ready(function() {
                 '</div>');
             $('#invalidAccProfileModal').modal('show');
         } else {
-            loadData(); // Load data for the found user
+            loadProfileData(); // Load profile data for the found user
+            loadReservationsTable(); // Load reservations for the found user
             setFormEditable(false);
         }
     }
@@ -169,7 +229,7 @@ $(document).ready(function() {
             normalModeOptions.addClass('d-none');
             editAccountModeOptions.removeClass('d-none');
             account_details_subtitle.text("Change account details");
-            lab_reservations_pane.hide();
+            lab_reservations_pane.hide(); // Hide reservations table in edit mode
             navbar_home_btn.prop('disabled', true);
             navbar_return_btn.prop('disabled', true);
             pfp_selector.show();
@@ -193,16 +253,16 @@ $(document).ready(function() {
             } else {
                 account_details_subtitle.text("Viewing Profile");
             }
-            lab_reservations_pane.show();
+            lab_reservations_pane.show(); // Show reservations table in view mode
             navbar_home_btn.removeAttr('disabled');
             navbar_return_btn.removeAttr('disabled');
             pfp_selector.hide();
         }
     }
 
-    // Load data into the form fields
-    function loadData() {
-        const currentUser = allUsers[selUserIdx]; // Get the current user object
+    // Load main profile data into the form fields
+    function loadProfileData() {
+        const currentUser = allUsers[selUserIdx];
 
         if (currentUser.pfpLocation === '') {
             account_pfp.attr('src', './images/pfp.jpg');
@@ -228,10 +288,72 @@ $(document).ready(function() {
         edit_birthdate.val(currentUser.birthdate);
         edit_pronouns.val(currentUser.pronouns);
         edit_account_bio.text(currentUser.bio);
+        // Note: pronouns_lbl is a span, so .text() not .val()
         pronouns_lbl.text(currentUser.pronouns);
     }
 
-    // Save account/profile changes
+    // Load reservations into the table
+    function loadReservationsTable() {
+        labReservationsTableBody.empty(); // Clear existing rows
+        noReservationsMessage.hide(); // Hide no reservations message by default
+
+        const currentUser = allUsers[selUserIdx];
+        const isLabTech = (currentUser.role === 'labtech');
+
+        let relevantReservations = [];
+
+        // Aggregate all reservations
+        for (const roomCode in allLabSlotsData) {
+            if (allLabSlotsData.hasOwnProperty(roomCode)) {
+                allLabSlotsData[roomCode].forEach(slot => {
+                    // Only include reserved slots
+                    if (slot.status === 'reserved') {
+                        relevantReservations.push(slot);
+                    }
+                });
+            }
+        }
+
+        if (relevantReservations.length === 0) {
+            noReservationsMessage.show();
+            return;
+        }
+
+        relevantReservations.forEach(reservation => {
+
+            // Format date and time
+            const reservationDate = new Date(`${reservation.date}T${reservation.timeStart}:00`); // Combine date and start time for parsing
+            const formattedDate = reservationDate.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
+
+            const startTime = new Date(`2000/01/01 ${reservation.timeStart}`);
+            const endTime = new Date(`2000/01/01 ${reservation.timeEnd}`);
+            const formattedStartTime = startTime.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+            const formattedEndTime = endTime.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+
+            const row = `
+                <tr>
+                    <td>${reservation.assignedRoomCode}</td>
+                    <td>${reservation.seatNumber}</td>
+                    <td>${reservation.requestDetails || 'No specific request'}</td>
+                    <td>Reserved at ${formattedDate} (${formattedStartTime} to ${formattedEndTime})</td>
+                </tr>
+            `;
+            labReservationsTableBody.append(row);
+        });
+
+        // Attach event listeners for delete buttons (only for lab techs)
+        if (isLabTech) {
+            $('.delete-reservation-btn').on('click', function() {
+                const roomCode = $(this).data('room-code');
+                const rfn = $(this).data('rfn');
+                if (confirm(`Are you sure you want to delete reservation ${rfn} for ${roomCode}?`)) {
+                    deleteReservation(roomCode, rfn);
+                }
+            });
+        }
+    }
+
+    // Save new account/profile changes
     function save_changes() {
         let isInputCorrect = true;
         if (edit_account_name.val() === '') {
@@ -242,16 +364,15 @@ $(document).ready(function() {
         }
 
         if (isInputCorrect) {
-            // Update the user object directly in the allUsers array
             allUsers[selUserIdx].fullname = edit_account_name.val();
             allUsers[selUserIdx].bio = edit_account_bio.val();
             allUsers[selUserIdx].birthdate = edit_birthdate.val();
             allUsers[selUserIdx].pronouns = edit_pronouns.val();
             allUsers[selUserIdx].pfpLocation = account_pfp.attr('src');
 
-            localStorage.setItem("allUsers", JSON.stringify(allUsers)); // Save the updated allUsers array
+            localStorage.setItem("allUsers", JSON.stringify(allUsers));
             edit_idNum.removeClass('is-invalid');
-            location.reload(); // Reload the page to display updated data
+            location.reload();
         }
     }
 
@@ -315,9 +436,23 @@ $(document).ready(function() {
         }
 
         let allUsersFromStorage = JSON.parse(localStorage.getItem("allUsers"));
-        // Filter out the user to be deleted based on loggedInUserId
         allUsersFromStorage = allUsersFromStorage.filter(user => user.idNumber !== loggedInUserId);
-        localStorage.setItem("allUsers", JSON.stringify(allUsersFromStorage)); //
+        localStorage.setItem("allUsers", JSON.stringify(allUsersFromStorage));
+
+        // You might also want to clear any reservations made by this user
+        for (const roomCode in allLabSlotsData) {
+            if (allLabSlotsData.hasOwnProperty(roomCode)) {
+                allLabSlotsData[roomCode].forEach(slot => {
+                    if (slot.reservedByUserId === loggedInUserId) {
+                        slot.status = 'available';
+                        slot.reservedByUserId = null;
+                        slot.requestDetails = "";
+                    }
+                });
+                localStorage.setItem(`${roomCode.toLowerCase()}_lab_slots`, JSON.stringify(allLabSlotsData[roomCode]));
+            }
+        }
+
 
         // localStorage.removeItem('loggedInUserId'); // Uncomment this when you have actual login/logout flow
 
@@ -328,7 +463,7 @@ $(document).ready(function() {
             '<h1 class="modal-title fs-5" id="modalLabel">Account Deleted</h1>' +
             '</div>' +
             '<div class="modal-body">' +
-            "You will be automatically redirected to the login page in a few moments." +
+            "You will be automatically be redirected to the login page in a few moments." +
             '</div>' +
             '</div>' +
             '</div>');
@@ -342,7 +477,7 @@ $(document).ready(function() {
         save_changes();
     });
 
-    // Make body visible after JS loads to prevent FOUC (Flash Of Unstyled Content)
+    // Make body visible after JS loads to prevent FOUC
     $('body').removeAttr('hidden');
     initializeFormAndLoadData(); // Call the async initialization function
 });
