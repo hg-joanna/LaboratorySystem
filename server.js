@@ -12,6 +12,10 @@ app.use(express.static(path.join(__dirname, 'public'))); // Serve static fronten
 const userController = require('./controllers/userController');
 app.use('/api/users', userController);
 
+const reservationController = require('./controllers/reservationController');
+app.use('/api/reservations', reservationController);
+
+
 // Base route
 app.get("/", (req, res) => {
   res.send("Server is running");

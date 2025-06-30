@@ -67,3 +67,23 @@ router.delete('/:reservationID', async (req, res) => {
 });
 
 module.exports = router;
+
+// GET booked seats for a specific lab, date, and time
+router.get('/booked-seats', async (req, res) => {
+  const { lab, date, time } = req.query;
+
+  if (!lab || !date || !time) {
+    return res.status(400).json({ error: 'Missing lab, date, or time query parameters' });
+  }
+
+  try {
+    const reservations = await Reservation.find({ lab, date, time });
+
+    // Extract and flatten all booked seat numbers
+    const bookedSeats = reservations.flatMap(r => r.seats.map(Number));
+    res.json({ bookedSeats });
+  } catch (err) {
+    console.error('Error fetching booked seats:', err);
+    res.status(500).json({ error: 'Failed to fetch booked seats.' });
+  }
+});
