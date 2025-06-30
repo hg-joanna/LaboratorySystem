@@ -7,6 +7,4 @@ Log in Details:
 3) tremayne@dlsu.edu.ph - tremayne3
 4) joanna_z_hong@dlsu.edu.ph - joanna4
 
-Clearing Local Storage:
-- Inspect > Application > Clear Local Storage > Refresh
-(In case the reservation log and search users page's sample data is not showing up.)
+Setting up Node.js

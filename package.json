@@ -1,0 +1,26 @@
+{
+  "name": "ccapdev_mco",
+  "version": "1.0.0",
+  "description": "Log in Details: \r - The following accounts are available: \r 1) marr@dlsu.edu.ph  -  marr1\r 2) meia_go@dlsu.edu.ph  -  meia2\r 3) tremayne@dlsu.edu.ph - tremayne3\r 4) joanna_z_hong@dlsu.edu.ph - joanna4",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meia0528/ccapdev_mco.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/meia0528/ccapdev_mco/issues"
+  },
+  "homepage": "https://github.com/meia0528/ccapdev_mco#readme",
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "express": "^5.1.0",
+    "mongoose": "^8.16.1"
+  }
+}
