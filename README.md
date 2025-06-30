@@ -7,4 +7,5 @@ Log in Details:
 3) tremayne@dlsu.edu.ph - tremayne3
 4) joanna_z_hong@dlsu.edu.ph - joanna4
 
-Setting up Node.js
+Setting up Node.js WIP
+https://docs.google.com/document/d/1stRnPsOQPORHFd4-IFD5-_Q3l3o_C_l3MFaTa4ZR76k/edit?usp=sharing
