@@ -8,7 +8,7 @@ const userSchema = new mongoose.Schema({
   birthday: { type: String, default: '' },
   idNumber: { type: String, default: '' },
   pronouns: { type: String, default: '' },
-  nio: { type: String, default: '' }
+  bio: { type: String, default: '' }
 });
 
 module.exports = mongoose.model('User', userSchema);
