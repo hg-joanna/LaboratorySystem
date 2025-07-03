@@ -1,10 +1,11 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const path = require('path');
-
+const cors = require('cors');
 const app = express();
 
-// Middleware
+// middleware
+app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public'))); // Serve static frontend from "public" folder
 
@@ -28,7 +29,7 @@ mongoose.connect('mongodb://localhost:27017/CCAPDEV', {
 })
 .then(() => {
   console.log('Connected to MongoDB');
-  app.listen(3000, () => console.log('Server running at http://localhost:3000'));
+  app.listen(5000, () => console.log('Server running at http://localhost:5000')); // different port from front end
 })
 .catch(err => {
   console.error('MongoDB connection failed:', err);

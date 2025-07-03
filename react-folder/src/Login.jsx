@@ -1,0 +1,112 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import "./styles.css"; // your custom CSS
+import "bootstrap/dist/css/bootstrap.min.css"; // Bootstrap 5
+import "bootstrap-icons/font/bootstrap-icons.css"; // Bootstrap icons
+import logo from './images/logo.png';
+import smiskilogo from './images/smiski_login.png'
+
+const Login = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loginError, setLoginError] = useState("");
+
+  const handleLogin = async (e) => {
+  e.preventDefault();
+  setLoginError("");
+
+  try {
+    const response = await fetch("/api/users/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      // Set custom messages based on backend response
+      if (result.message === "No users found") {
+        setLoginError("No users found. Please sign up first.");
+      } else if (result.message === "Incorrect email or password") {
+        setLoginError("Incorrect email or password.");
+      } else {
+        setLoginError(result.message || "Login failed.");
+      }
+      return;
+    }
+
+    // Success
+    sessionStorage.setItem("isLoggedIn", "true");
+    sessionStorage.setItem("currentUser", JSON.stringify(result.user));
+    window.location.href = "homepage.html";
+  } catch (err) {
+    setLoginError("Login failed. Please try again.");
+  }
+};
+
+
+   return (
+    <div className="login-page d-flex justify-content-center align-items-center">
+      <div className="text-center position-relative mx auto">
+        <img src={logo} alt="Lab de Salle Logo" className="login-logo" />
+
+        <div className="login-container mx-auto px-4 py-3 shadow-lg rounded-4">
+          <img src={smiskilogo} alt="Smiski" className="smiski-img" />
+
+          <form onSubmit={handleLogin}>
+            {/* Email Field */}
+            <div className="d-flex align-items-center justify-content-start w-75 mx-auto mb-3">
+              <span className="input-group-text bg-transparent border-0 border-bottom rounded-0">
+                <i className="bi bi-person fs-5 text-secondary"></i>
+              </span>
+              <input
+                type="email"
+                id="login-email"
+                className="form-control border-0 border-bottom rounded-0 bg-transparent custom-input"
+                placeholder="Enter Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+
+            {/* Password Field */}
+            <div className="d-flex align-items-center justify-content-start w-75 mx-auto mb-3">
+              <span className="input-group-text bg-transparent border-0 border-bottom rounded-0">
+                <i className="bi bi-key fs-5 text-secondary"></i>
+              </span>
+              <input
+                type="password"
+                id="login-password"
+                className="form-control border-0 border-bottom rounded-0 bg-transparent custom-input"
+                placeholder="Enter Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
+
+            {/* Remember Me */}
+            <div className="d-flex align-items-center w-75 mx-auto pb-1 medium text-muted mb-3">
+              <input type="checkbox" id="remember" className="me-2 custom-checkbox" />
+              <label htmlFor="remember" className="mb-0">Remember Me</label>
+            </div>
+
+            {/* Error Message */}
+            {loginError && <p className="text-danger small mt-2 text-center">{loginError}</p>}
+
+            {/* Submit Button */}
+            <button type="submit" className="btn btn-primary w-50 rounded-pill">Log In</button>
+
+            <p className="text-muted mt-3 small text-center">
+              Don't have an account? <Link to="/signup" className="text-muted custom-link">Sign up</Link>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Login;

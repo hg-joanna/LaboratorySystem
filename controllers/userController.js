@@ -9,7 +9,6 @@ router.post('/', async (req, res) => {
 
     console.log("[DEBUG] Sign up attempt:", email);
 
-    // Prevent duplicate registration
     const existingUser = await User.findOne({ email });
     if (existingUser) {
       console.log("[DEBUG] Email already exists:", email);
@@ -33,20 +32,26 @@ router.post('/login', async (req, res) => {
   console.log("[DEBUG] Login attempt:", email);
 
   try {
-    const user = await User.findOne({ email });
+    const users = await User.find();
 
+    if (users.length === 0) {
+      console.log("[DEBUG] No users exist in the database.");
+      return res.status(404).json({ message: "No users found" });
+    }
+
+    const user = users.find(u => u.email === email);
     if (!user) {
-      console.log("[DEBUG] No user found with email:", email);
-      return res.status(401).json({ message: "Invalid email or password" });
+      console.log("[DEBUG] Email not found:", email);
+      return res.status(404).json({ message: "No users found" });
     }
 
     if (user.password !== password) {
-      console.log("[DEBUG] Password mismatch for:", email);
-      return res.status(401).json({ message: "Invalid email or password" });
+      console.log("[DEBUG] Incorrect password for:", email);
+      return res.status(401).json({ message: "Incorrect email or password" });
     }
 
     console.log("[DEBUG] Login successful:", email);
-    res.json({ user });
+    res.status(200).json({ user });
   } catch (err) {
     console.error("[ERROR] Login failed:", err);
     res.status(500).json({ message: "Server error during login" });
