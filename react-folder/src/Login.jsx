@@ -14,6 +14,7 @@ const Login = () => {
   const handleLogin = async (e) => {
   e.preventDefault();
   setLoginError("");
+  const navigate = useNavigate();
 
   try {
     const response = await fetch("/api/users/login", {
@@ -39,7 +40,7 @@ const Login = () => {
     // Success
     sessionStorage.setItem("isLoggedIn", "true");
     sessionStorage.setItem("currentUser", JSON.stringify(result.user));
-    window.location.href = "homepage.html";
+    navigate("/homepage"); // to be edited in
   } catch (err) {
     setLoginError("Login failed. Please try again.");
   }
