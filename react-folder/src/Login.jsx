@@ -41,7 +41,7 @@ const Login = () => {
     // Success
     sessionStorage.setItem("isLoggedIn", "true");
     sessionStorage.setItem("currentUser", JSON.stringify(result.user));
-    /*navigate("/homepage");*/ // to be edited in
+    navigate("/homepage");
   } catch (err) {
     setLoginError("Login failed. Please try again.");
   }

@@ -89,8 +89,8 @@ input[type="radio"] {
 /* *********************************************************************/
 
 /*Homepage has a different background*/
-body.homepage{
-    background-image: url('images/homepage_bg.png');
+#homepagebg{
+    background-image: url('./images/homepage_bg.png');
     background-size: cover;
 }
 
