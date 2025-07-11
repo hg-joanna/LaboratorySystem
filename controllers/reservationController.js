@@ -5,7 +5,7 @@ const Reservation = require('../models/Reservation');
 // CREATE a reservation
 router.post('/', async (req, res) => {
   try {
-    // You can generate a unique reservationID if not provided
+    // Generate reservationId based on date filed
     const reservationData = {
       ...req.body,
       reservationID: req.body.reservationID || `RES-${Date.now()}`
