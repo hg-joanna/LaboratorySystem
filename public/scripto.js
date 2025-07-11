@@ -365,62 +365,6 @@ function generateReservationId() {
 
 
 
-
-// Lab Sample Data
-
-const sampleLabData = {
-    "G404":
-    {
-        "2025-06-19":
-        {
-            "08:00 AM - 08:30 AM": [1, 2, 3],   // seats taken
-            "03:30 PM - 04:00 PM": [17]
-        },
-
-        "2025-06-20":
-        {
-            "11:30 AM - 12:00 PM": [30, 31]
-        }
-    },
-
-    "G302A":
-    {
-        "2025-06-23":
-        {
-            "11:30 AM - 12:00 PM": [30, 31],
-            "03:30 PM - 04:00 PM": [12, 13, 14, 21, 39, 40]
-        }
-    },
-
-    "G302B":
-    {
-        "2025-06-24":
-        {
-            "05:30 PM - 06:00 PM": [31, 32]
-        }
-    },
-
-    "G211":
-    {
-        "2025-06-21":
-        {
-            "02:30 PM - 03:00 PM": [17, 18]
-        }
-    },
-
-    
-    "G210":
-    {
-        "2025-06-21":
-        {
-            "04:30 PM - 05:00 PM": [21, 22],
-            "05:30 PM - 06:00 PM": [31, 32]
-        }
-    }
-
-}
-
-
 if (!localStorage.getItem("booked_seats")) {
     localStorage.setItem("booked_seats", JSON.stringify(sampleLabData));
 }

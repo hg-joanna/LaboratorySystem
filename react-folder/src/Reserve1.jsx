@@ -72,7 +72,7 @@ function Reserve1() {
       }
 
       const { reservationID } = await resp.json();
-      navigate(`/reserve/2?resId=${reservationID}`);
+      navigate(`/reserve-step2?resId=${reservationID}`);
     } catch {
       setError("Server not responding.");
     }
