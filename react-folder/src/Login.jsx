@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useNavigate } from 'react-router-dom';
-import "./styles.css"; // your custom CSS
-import "bootstrap/dist/css/bootstrap.min.css"; // Bootstrap 5
-import "bootstrap-icons/font/bootstrap-icons.css"; // Bootstrap icons
+import "./styles.css";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 import logo from './images/logo.png';
 import smiskilogo from './images/smiski_login.png'
 
@@ -27,7 +27,7 @@ const Login = () => {
     const result = await response.json();
 
     if (!response.ok) {
-      // Set custom messages based on backend response
+      // Custom messages based on backend response
       if (result.message === "No users found") {
         setLoginError("No users found. Please sign up first.");
       } else if (result.message === "Incorrect email or password") {
@@ -38,7 +38,7 @@ const Login = () => {
       return;
     }
 
-    // Success
+    // Success in logging in
     sessionStorage.setItem("isLoggedIn", "true");
     sessionStorage.setItem("currentUser", JSON.stringify(result.user));
     navigate("/homepage");
