@@ -62,6 +62,7 @@ function Reserve2() {
         </nav>
         </div>
 
+
         <div className="container-fluid py-4">
         {/* Reserve a Seat text */}
         <h1 className="mb-4">Reserve a Seat</h1>
@@ -71,7 +72,7 @@ function Reserve2() {
             <section className="view-seats">
             <div className="seats-front">FRONT</div>
 
-            {/* TODO: Seats are looped*/}
+            {/* Seats are looped */}
             <div className="seats-container">
             {seat_plan.map((row, i) => (
                 <div key={i + "-row"}>
@@ -110,9 +111,7 @@ function Reserve2() {
             {/* Seats Legend */}
             <div className="lgnd-availability">
                 <div className="lgnd-slctd"><i className="bi bi-circle-fill"></i>  Selected</div>
-
                 <div className="lgnd-avail"><i className="bi bi-circle-fill"></i>  Available</div>
-
                 <div className="lgnd-booked"><i className="bi bi-circle-fill"></i>  Booked</div>
             </div>
             </section>
