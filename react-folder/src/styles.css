@@ -662,7 +662,7 @@ body h1 {
     grid-template-columns: repeat(5, 45px) 80px repeat(5, 45px);
     gap: 12px;
     justify-content: center;
-    margin: 5px 0;
+    margin: 5px 0 20px 0;
 }
 
 .seat {

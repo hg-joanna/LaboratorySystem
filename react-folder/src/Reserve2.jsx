@@ -73,16 +73,47 @@ function Reserve2() {
 
             {/* TODO: Seats are looped*/}
             <div className="seats-container">
-         
+            {seat_plan.map((row, i) => (
+                <div key={i + "-row"}>
+                    <div className="seat_row">
+                        {/* Left seats */}
+                        {row.slice(0, 5).map(seat_no => (
+                        <button key={seat_no} className="seat">
+                            {String(seat_no).padStart(2, '0')}
+                        </button>
+                        ))}
+
+                        <div/> {/*Space*/}
+
+                        {/* Right seats */}
+                        {row.slice(5).map(seat_no => (
+                        <button key={seat_no} className="seat">
+                            {String(seat_no).padStart(2, '0')}
+                        </button>
+                        ))}
+                    </div>
+
+                    {/* Tables */}
+                    {(i === 0 || i === 2) && (
+                        <div className="table_rows">
+                        <div className="tables"></div>
+                        <div className="tables"></div>
+                        </div>
+                    )}
+                    {i === 1 && <div className="spacer_table"></div>}
+
+                </div>
+            ))}
             </div>
+
 
             {/* Seats Legend */}
             <div className="lgnd-availability">
-                <div className="lgnd-slctd"><i className="bi bi-circle-fill"></i>Selected</div>
+                <div className="lgnd-slctd"><i className="bi bi-circle-fill"></i>  Selected</div>
 
-                <div className="lgnd-avail"><i className="bi bi-circle-fill"></i>Available</div>
+                <div className="lgnd-avail"><i className="bi bi-circle-fill"></i>  Available</div>
 
-                <div className="lgnd-booked"><i className="bi bi-circle-fill"></i>Booked</div>
+                <div className="lgnd-booked"><i className="bi bi-circle-fill"></i>  Booked</div>
             </div>
             </section>
 
