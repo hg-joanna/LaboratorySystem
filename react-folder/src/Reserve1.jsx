@@ -40,6 +40,7 @@ function Reserve1() {
     G210: g210,
   };
 
+  // HANDLES VERIFICATION BEFORE POSTING TO SERVER
   const handleViewSeats = async () => {
     setError('');
     if (!selectedLab) return setError('Please select a lab.');
