@@ -21,6 +21,8 @@ function App() {
         <Route path="/reserve-step2" element={<Reserve2 />} />
         <Route path="/viewslots" element={<ViewSlots />} />
         <Route path="/account" element={<Account />} />
+        <Route path="/account/:uid?" element={<Account />} />
+        <Route path="/account/:email?" element={<Account />} />
         {/*
         <Route path="/searchusers" element={<SearchUsers />} />
         <Route path="/reservationlog" element={<ReservationLog />} />

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import "./styles.css";
 import "bootstrap/dist/css/bootstrap.min.css"; // Bootstrap 5
 import "bootstrap-icons/font/bootstrap-icons.css"; // Bootstrap icons
@@ -7,50 +7,23 @@ import defaultPfp from './images/pfp.jpg';
 import './styles.css';
 
 const AccountPage = () => {    
-    const [email, setEmail] = useState("");
-    const [_id, setuid] = useState("");
-    const [selUser, setSelUser] = useState("");
+    const [selUser, setSelUser] = useState([]);
     const [userReservations, setUserReservations] = useState([]);
     const [isEditMode, setIsEditMode] = useState(false);
     const navigate = useNavigate();
 
-    useEffect(() => {
-        const postLogin = async () => {
-            try {
-                const response = await fetch("/api/users/login", {
-                    method: "GET",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ email, _id }),
-                });
-                const data = await response.json();
-            } catch (err) {
-                console.error("Login fetch failed:", err);
-            }
-        };
-
-        postLogin();
-    }, [email, _id]);
-    
     // State for form data, separate from the main user object
-    const [formData, setFormData] = useState({
-        fullname: '',
-        bio: '',
-        pronouns: '',
-        birthdate: ''
-    });
+    const [formData, setFormData] = useState([]);
 
     // State for loading and error status
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    const loggedInUserId = 0;
+    const loggedInUserId = JSON.parse(sessionStorage.currentUser)._id;
+    const { uid } = useParams();
+    const displayId = uid || loggedInUserId;
 
     useEffect(() => {
-        // Determine which user profile to display from URL parameter or logged-in user
-        const params = new URLSearchParams(window.location.search);
-        const uid = params.get('id');
-        const displayId = uid ? Number(uid) : loggedInUserId;
-
         const fetchData = async () => {
             setLoading(true);
             setError(null);
@@ -63,13 +36,23 @@ const AccountPage = () => {
                 const userData = await userResponse.json();
                 setSelUser(userData);
 
+                // Human readable role mappings
+                const roleMap = {
+                    student: 'Student',
+                    labtech: 'Lab Technician'
+                };
+
                 // Populate form with fetched user data
                 setFormData({
-                    fullname: userData.fullname || '',
-                    bio: userData.bio || '',
-                    pronouns: userData.pronouns || 'No preference',
-                    birthdate: userData.birthdate ? new Date(userData.birthdate).toISOString().split('T')[0] : '',
-                    pfpLocation: userData.pfpLocation || defaultPfp
+                    uid: userData.user._id,
+                    fullname: userData.user.name || '',
+                    bio: userData.user.bio || '',
+                    pronouns: userData.user.pronouns || 'No preference',
+                    birthdate: userData.user.birthday ? new Date(userData.user.birthday).toISOString().split('T')[0] : '',
+                    pfpLocation: userData.user.pfpLocation || defaultPfp,
+                    schoolIDNumber: userData.user.idNumber,
+                    email: userData.user.email,
+                    role: roleMap[userData.user.role] || 'Unknown role'
                 });
 
                 // Fetch reservation data for the user
@@ -92,9 +75,10 @@ const AccountPage = () => {
         setFormData(prev => ({ ...prev, [id]: value }));
     };
 
+
     const handleSaveChanges = async () => {
         try {
-            const response = await fetch(`/api/users/${selUser.idNumber}`, {
+            const response = await fetch(`/api/users/${formData.uid}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData)
@@ -113,119 +97,242 @@ const AccountPage = () => {
         }
     };
 
-    if (loading) return <div>Loading...</div>;
-    if (error) return <div className="alert alert-danger">{error}</div>;
-    if (!selUser) return <div>User not found.</div>;
+    // For Help Pane
+    useEffect(() => {
+        const helpPaneModal = document.getElementById('helpPane');
+        if (helpPaneModal) {
+        import('bootstrap').then(({ Offcanvas }) => {
+            Offcanvas.getOrCreateInstance(helpPaneModal);
+        });
+        }
+    }, []);
+
+    // For Account Deletion Confirmation
+    useEffect(() => {
+        const deleteAccountModal = document.getElementById('deleteAccountModal');
+        if (deleteAccountModal) {
+        import('bootstrap').then(({ Offcanvas }) => {
+            Offcanvas.getOrCreateInstance(deleteAccountModal);
+        });
+        }
+    }, []);
+
+    // For Cancelling account modification confirmation
+    useEffect(() => {
+        const cancelChangeProfileModal = document.getElementById('cancelChangeProfileModal');
+        if (cancelChangeProfileModal) {
+        import('bootstrap').then(({ Offcanvas }) => {
+            Offcanvas.getOrCreateInstance(cancelChangeProfileModal);
+        });
+        }
+    }, []);
 
     return (
-        <div className="account-page-bg">
-            {/* Navbar */}
-            <nav class="navbar px-5 py-5">
-                <ul class="navbar-nav w-100 d-flex flex-row gap-2">
-                    <li class="nav-item">
-                        <button id="return-btn" class="btn btn-primary btn-sm" onClick={() => navigate(-1)}>
-                            <i class="bi bi-arrow-left-circle me-1"></i>Return
-                        </button>
-                    </li>
-                    <li class="nav-item">
-                        <Link to="/homepage" className="btn btn-primary btn-sm">
-                        <i className="bi bi-house-door-fill me-1" /> Home
-                        </Link>
-                    </li>
-                    <li class="nav-item ms-auto">
-                        <button id="help-btn" class="btn btn-primary btn-sm"  data-bs-toggle="offcanvas" data-bs-target="#helpPane">
-                            <i class="bi bi-question-circle-fill me-1"></i>What's this?
-                        </button>
-                    </li>
-                </ul>
-            </nav>
-            <div className="container-fluid px-5">
-                <div className="row">
-                    {/* Profile Details Column */}
-                    <div className="col-lg-4 col-md-4 col-sm-12">
-                        <div className="card p-3 mb-3">
-                            <div className="text-center">
-                                <img src={formData.pfpLocation} alt="Profile" className="rounded-circle img-fluid pfp-img" />
-                                {!isEditMode ? (
-                                    <>
-                                        <h4 className="mb-1">{selUser.fullname}</h4>
-                                        <p className="text-muted mb-0">{selUser.role}</p>
-                                        <p className="text-muted small">{selUser.bio}</p>
-                                        <button onClick={() => setIsEditMode(true)} className="btn btn-primary mt-3">Edit Profile</button>
-                                    </>
-                                ) : (
-                                    <>
-                                        <input type="text" id="fullname" value={formData.fullname} onChange={handleInputChange} className="form-control mt-2" />
-                                        <textarea id="bio" value={formData.bio} onChange={handleInputChange} className="form-control mt-2"></textarea>
-                                        <button onClick={handleSaveChanges} className="btn btn-primary mt-2">Save Changes</button>
-                                        <button onClick={() => setIsEditMode(false)} className="btn btn-secondary mt-2">Cancel</button>
-                                    </>
-                                )}
-                            </div>
-                        </div>
-                    </div>
-                    {/* Account and Reservations Column */}
-                    <div className="col-lg-8 col-md-8 col-sm-12">
-                        <div className="card p-3 mb-4">
-                            <h5>Account Details</h5>
-                            <div className="row">
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Email</label>
-                                    <input type="text" value={selUser.email} className="form-control" readOnly />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">ID Number</label>
-                                    <input type="text" value={selUser.idNumber} className="form-control" readOnly />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Birthday</label>
-                                    <input type="date" id="birthdate" value={formData.birthdate} onChange={handleInputChange} className="form-control" readOnly={!isEditMode} />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">Pronouns</label>
-                                    <select id="pronouns" value={formData.pronouns} onChange={handleInputChange} className="form-select" disabled={!isEditMode}>
-                                        <option value="No preference">No preference</option>
-                                        <option value="She/Her">She/Her</option>
-                                        <option value="He/Him">He/Him</option>
-                                    </select>
+    <div className="account-page-bg">
+        {/* Navbar */}
+        <nav className="navbar px-5 py-5">
+            <ul className="navbar-nav w-100 d-flex flex-row gap-2">
+                <li className="nav-item">
+                    <button id="return-btn" className="btn btn-primary btn-sm" onClick={() => navigate(-1)}>
+                        <i className="bi bi-arrow-left-circle me-1"></i>Return
+                    </button>
+                </li>
+                <li className="nav-item">
+                    <Link to="/homepage" className="btn btn-primary btn-sm">
+                    <i className="bi bi-house-door-fill me-1" /> Home
+                    </Link>
+                </li>
+                <li className="nav-item ms-auto">
+                    <button id="help-btn" className="btn btn-primary btn-sm"  data-bs-toggle="offcanvas" data-bs-target="#helpPane">
+                        <i className="bi bi-question-circle-fill me-1"></i>What's this?
+                    </button>
+                </li>
+            </ul>
+        </nav>
+        {/* Conditional Rendering */}
+        <div className="container-fluid px-5">
+            {error ? (
+                <div className="alert alert-danger">{error}</div>
+            ) : loading ? (
+                <div className="text-muted">Please wait...</div>
+            ) : !selUser ? (
+                <div className="text-danger">User not found.</div>
+            ) : (
+                <div className="container-fluid px-5">
+                    <div className="row">
+                        {/* Profile Details Column */}
+                        <div className="col-lg-4 col-md-4 col-sm-12">
+                            <div className="card p-3 mb-3">
+                                <div className="text-center">
+                                    <img src={formData.pfpLocation} alt="Profile" className="rounded-circle img-fluid pfp-img" />
+                                    {!isEditMode ? (
+                                        <>
+                                            <h4 className="mb-1">{formData.fullname}</h4>
+                                            <p className="text-muted mb-0">{formData.role}</p>
+                                            <p className="text-muted small">{formData.bio}</p>
+                                            <button onClick={() => setIsEditMode(true)} className="btn btn-primary mt-3">Edit Profile</button>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <input type="text" id="fullname" value={formData.fullname} className="form-control mt-2" />
+                                            <textarea id="bio" value={formData.bio} className="form-control mt-2"></textarea>
+                                            <button onClick={handleSaveChanges} className="btn btn-primary mt-2">Save Changes</button>
+                                            <button onClick={() => setIsEditMode(false)} className="btn btn-secondary mt-2">Cancel</button>
+                                        </>
+                                    )}
                                 </div>
                             </div>
                         </div>
-                        <div className="card p-3">
-                            <h5>Lab Reservations</h5>
-                            <div className="table-responsive">
-                                <table className="table table-bordered">
-                                    <thead>
-                                        <tr>
-                                            <th>Lab</th>
-                                            <th>Seat</th>
-                                            <th>Request Details</th>
-                                            <th>Reservation Details</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {userReservations.length > 0 ? (
-                                            userReservations.map(res => (
-                                                <tr key={res.reservationReferenceNumber}>
-                                                    <td>{res.assignedRoomCode}</td>
-                                                    <td>{res.seatNumber}</td>
-                                                    <td>{res.requestDetails || 'N/A'}</td>
-                                                    <td>{res.date} from {res.timeStart} to {res.timeEnd}</td>
-                                                </tr>
-                                            ))
+                        {/* Account and Reservations Column */}
+                        <div className="col-lg-8 col-md-8 col-sm-12">
+                            <div className="card p-3 mb-4">
+                                <h5>Account Details</h5>
+                                <div className="row">
+                                    <div className="col-md-6 mb-3">
+                                        <label className="form-label" hidden={isEditMode}>Email</label>
+                                        <input type="text" value={formData.email} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
+                                    </div>
+                                    <div className="col-md-6 mb-3">
+                                        <label className="form-label" hidden={isEditMode}>ID Number</label>
+                                        <input type="text" value={formData.schoolIDNumber} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
+                                    </div>
+                                    <div className="col-md-6 mb-3">
+                                        <label className="form-label">Birthday</label>
+                                        <input type="date" id="birthdate" value={formData.birthdate} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode} />
+                                    </div>
+                                    <div className="col-md-6 mb-3">
+                                        <label className="form-label">Pronouns</label>
+                                        {!isEditMode ? (
+                                            <>
+                                                <input type="text" value={formData.pronouns} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
+                                            </>
                                         ) : (
-                                            <tr>
-                                                <td colSpan="4">No reservations found.</td>
-                                            </tr>
+                                            <>
+                                            <select id="pronouns" value={formData.pronouns} className={`form-select ${!isEditMode ? 'border-0 fw-bold' : ''}`}>
+                                                <option value="No preference">No preference</option>
+                                                <option value="she/her">she/her</option>
+                                                <option value="he/him">he/him</option>
+                                                <option value="she/her">she/they</option>
+                                                <option value="he/him">he/they</option>
+                                                <option value="they/them">they/them</option>
+                                            </select>
+                                            </>
                                         )}
-                                    </tbody>
-                                </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="card p-3">
+                                <h5>Lab Reservations</h5>
+                                <div className="table-responsive">
+                                    <table className="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Lab</th>
+                                                <th>Seat</th>
+                                                <th>Request Details</th>
+                                                <th>Reservation Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {userReservations.length > 0 ? (
+                                                userReservations.map(res => (
+                                                    <tr key={res.reservationReferenceNumber}>
+                                                        <td>{res.assignedRoomCode}</td>
+                                                        <td>{res.seatNumber}</td>
+                                                        <td>{res.requestDetails || 'N/A'}</td>
+                                                        <td>{res.date} from {res.timeStart} to {res.timeEnd}</td>
+                                                    </tr>
+                                                ))
+                                            ) : (
+                                                <tr>
+                                                    <td colSpan="4">No reservations found.</td>
+                                                </tr>
+                                            )}
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div id="editLabReservationsNotice" class="alert alert-info alert-dismissible fade show" role="alert">
+                                    <i class="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
+                                    <strong>Notice:</strong>
+                                    <br></br>
+                                    To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Manage lab reservations</strong>" button.
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" id="dismiss_editLabReservationsNotice"></button>
+                                </div>
+                                <div class="d-grid gap-2 p-0">
+                                    <button id="manage-lab-reservations-btn" class="btn btn-primary">Manage lab reservations</button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+            )}
+        </div>
+
+        { /* Help pane */ }
+        <div class="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="helpPane" aria-labelledby="helpPaneLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="helpPaneTitle">Account Page Help</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body" id="helpPaneBody">
+                <p>This page allows you to view and modify your account details, modify your account profile, as well as deleting your account, and viewing your lab reservations.</p>
+                <p>Additonally, you may also view other users' profile and their lab reservations.</p>
+                <div id="accountOwnerNotices">
+                    <div class="alert alert-info" role="alert">
+                        <i class="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
+                        <strong>Notice:</strong>
+                        <br></br>
+                        To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Manage lab reservations</strong>" button located on the "<strong>Your Lab Reservations</strong>" pane, just right below the table containing your inital list of lab reservations.
+                    </div>
+                    <div class="alert alert-warning" role="alert">
+                        <i class="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
+                        <strong>When picking a profile picture</strong>
+                        <br></br>
+                        The selected or the specified image must be a square meaning that all of its dimensions (height and width) must be equal.
+                    </div>
+                </div>
             </div>
         </div>
+
+        { /* Account Deletion Confirmation */ }
+        <div class="modal fade" id="deleteAccountModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="accountDeletionModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5 text-danger" id="modalLabel">Delete Account</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <h6><strong>Are you sure you want to delete your account?</strong></h6>
+                        Once you've deleted your account, it will be permanently deleted. <strong class="text-danger">THIS CANNOT BE UNDONE.</strong>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal" id="deleteAcc-button">Yes</button>
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        { /* Cancel account profile change confirmation */ }
+        <div class="modal fade" id="cancelChangeProfileModal" tabindex="-1" aria-labelledby="cancelChangeProfileModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modalLabel">Cancel Edit Profile Details</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    Once you cancel, the changes/edits you've just made to your profile will not be saved.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" id="cancel-button" data-bs-dismiss="modal">Discard changes and cancel</button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Keep editing</button>
+                </div>
+            </div>
+        </div>
+    </div>
     );
 };
 
