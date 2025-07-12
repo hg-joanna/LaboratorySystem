@@ -22,8 +22,9 @@ const AccountPage = () => {
     const [error, setError] = useState(null);
 
     const loggedInUserId = JSON.parse(sessionStorage.currentUser).idNumber;
-    const { uid } = useParams();
-    const displayId = uid || loggedInUserId;
+    const { uid: userIdParams } = useParams();
+    const displayId = userIdParams || loggedInUserId;
+    const isOwnProfile = displayId === loggedInUserId;
 
     useEffect(() => {
         const fetchData = async () => {
@@ -68,19 +69,12 @@ const AccountPage = () => {
                 setLoading(false);
             }
         };
-
         fetchData();
     }, [loggedInUserId]); // Reruns if loggedInUserId changes
 
-    const handleInputChange = (e) => {
-        const { id, value } = e.target;
-        setFormData(prev => ({ ...prev, [id]: value }));
-    };
-
-
     const handleSaveChanges = async () => {
         try {
-            const response = await fetch(`/api/users/${formData.uid}`, {
+            const response = await fetch(`/api/users/${formData.schoolIDNumber}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData)
@@ -91,7 +85,7 @@ const AccountPage = () => {
             }
 
             const updatedUser = await response.json();
-            setSelUser(updatedUser); // Update the main user object with saved data
+            setSelUser(updatedUser); // Update the main user object with saved data  
             setIsEditMode(false);
 
         } catch (err) {
@@ -99,7 +93,7 @@ const AccountPage = () => {
         }
     };
 
-
+    
     // For Help Pane
     useEffect(() => {
         const helpPaneModal = document.getElementById('helpPane');
@@ -157,9 +151,23 @@ const AccountPage = () => {
         {/* Conditional Rendering */}
         <div className="container-fluid px-5">
             {error ? (
-                <div className="alert alert-danger">{error}</div>
-            ) : loading ? (
-                <div className="text-muted">Please wait...</div>
+                <div>
+                    <div className="card p-3 mb-3">
+                        <div className="text-center">
+                            <i className="bi bi-x-circle-fill mb-3 my-5 fs-1 text-danger"></i>
+                            <h4 className="mb-1 text-danger my-3 fw-bold">{error}</h4>
+                        </div>
+                    </div>
+                </div>
+            ): loading ? (
+                <div>
+                    <div className="card p-3 mb-3">
+                        <div className="text-center">
+                            <i className="bi bi-hourglass-split mb-3 my-5 fs-1 default_green_icon" alt="Hourglass (Split) - Waiting icon"></i>
+                            <h4 className="mb-1 my-3 fw-bold">Just a moment...</h4>
+                        </div>
+                    </div>
+                </div>
             ) : !selUser ? (
                 <div className="text-info">Cannot find this user<br></br>When this happens, it's usually because you are attempting to display a profile page of a certain non-existent user or a certain user that has already been deleted.</div>
             ) : (
@@ -169,8 +177,8 @@ const AccountPage = () => {
                         <div className="col-lg-4 col-md-4 col-sm-12">
                             <div className="card p-3 mb-3">
                                 <div className="text-center">
-                                    <img id="org-logo" src={orglogo} alt="De Lab Salle Logo" class="img-fluid mb-3 my-5 logo col-md-3"></img>
-                                    <div class="profile-pic-placeholder my-3">
+                                    <img id="org-logo" src={orglogo} alt="De Lab Salle Logo" className="img-fluid mb-3 my-5 logo col-md-3"></img>
+                                    <div className="profile-pic-placeholder my-3">
                                         <img src={formData.pfpLocation} alt="Profile" className="rounded-circle img-fluid pfp-img" />
                                     </div>
                                     {!isEditMode ? (
@@ -178,13 +186,17 @@ const AccountPage = () => {
                                             <h4 className="mb-1">{formData.fullname}</h4>
                                             <p className="text-muted mb-0">{formData.role}</p>
                                             <p className="text-muted small">{formData.bio}</p>
-                                            <button onClick={() => setIsEditMode(true)} className="btn btn-primary mx-2">Edit Profile</button>
-                                            <button id="delete-account-btn" class="btn btn-danger my-2" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">Delete Account</button>
+                                            {isOwnProfile ? (
+                                                <>
+                                                <button onClick={() => setIsEditMode(true)} className="btn btn-primary mx-2">Edit Profile</button>
+                                                <button id="delete-account-btn" className="btn btn-danger my-2" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">Delete Account</button>
+                                                </>
+                                            ) : null }
                                         </>
                                     ) : (
                                         <>
-                                            <input type="text" id="fullname" value={formData.fullname} className="h4 text-center fs-4 fw-medium form-control" />
-                                            <textarea id="bio" value={formData.bio} className="form-control mt-2 my-3"></textarea>
+                                            <input type="text" id="fullname" defaultValue={formData.fullname} className="h4 text-center fs-4 fw-medium form-control"/>
+                                            <textarea id="bio" defaultValue={formData.bio} className="mt-2 my-3 text-center text-muted small form-control"></textarea>
                                             <button onClick={handleSaveChanges} className="btn btn-primary mx-2">Save Changes</button>
                                             <button className="btn btn-outline-secondary rounded-5" data-bs-toggle="modal" data-bs-target="#cancelChangeProfileModal">Cancel</button>
                                         </>
@@ -213,11 +225,11 @@ const AccountPage = () => {
                                         <label className="form-label">Pronouns</label>
                                         {!isEditMode ? (
                                             <>
-                                                <input type="text" value={formData.pronouns} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
+                                                <input type="text" defaultValue={formData.pronouns} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
                                             </>
                                         ) : (
                                             <>
-                                            <select id="pronouns" value={formData.pronouns} className={`form-select ${!isEditMode ? 'border-0 fw-bold' : ''}`}>
+                                            <select id="pronouns" defaultValue={formData.pronouns} className={`form-select ${!isEditMode ? 'border-0 fw-bold' : ''}`}>
                                                 <option value="No preference">No preference</option>
                                                 <option value="she/her">she/her</option>
                                                 <option value="he/him">he/him</option>
@@ -231,7 +243,14 @@ const AccountPage = () => {
                                 </div>
                             </div>
                             <div className="card p-3">
-                                <h5>Lab Reservations</h5>
+                                { !isOwnProfile ? (
+                                    <h5>
+                                        {formData.fullname}
+                                        {formData.fullname.endsWith('s') ? "'" : "'s"} Lab Reservations
+                                    </h5>
+                                ) : (
+                                    <h5>Your Lab Reservations</h5>
+                                )}
                                 <div className="table-responsive">
                                     <table className="table table-bordered">
                                         <thead>
@@ -260,16 +279,19 @@ const AccountPage = () => {
                                         </tbody>
                                     </table>
                                 </div>
-                                {/* <div id="editLabReservationsNotice" class="alert alert-info alert-dismissible fade show" role="alert">
-                                    <i class="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
+                                {/* <div id="editLabReservationsNotice" className="alert alert-info alert-dismissible fade show" role="alert">
+                                    <i className="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
                                     <strong>Notice:</strong>
                                     <br></br>
                                     To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Manage lab reservations</strong>" button.
-                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" id="dismiss_editLabReservationsNotice"></button>
+                                    <button type="button" className="btn-close" data-bs-dismiss="alert" aria-label="Close" id="dismiss_editLabReservationsNotice"></button>
                                 </div> */}
-                                <div class="d-grid gap-2 p-0">
-                                    <button id="manage-lab-reservations-btn" class="btn btn-primary">Manage lab reservations</button>
-                                </div>
+                                { isOwnProfile ? (
+                                    <div className="d-grid gap-2 p-0">
+                                        <button id="manage-lab-reservations-btn" className="btn btn-primary">Manage lab reservations</button>
+                                    </div>
+                                ) : null }
+                               
                             </div>
                         </div>
                     </div>
@@ -278,23 +300,23 @@ const AccountPage = () => {
         </div>
 
         { /* Help pane */ }
-        <div class="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="true" tabindex="-1" id="helpPane" aria-labelledby="helpPaneLabel">
-            <div class="offcanvas-header">
-                <h5 class="offcanvas-title" id="helpPaneTitle">Account Page Help</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        <div className="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="true" tabIndex="-1" id="helpPane" aria-labelledby="helpPaneLabel">
+            <div className="offcanvas-header">
+                <h5 className="offcanvas-title" id="helpPaneTitle">Account Page Help</h5>
+                <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
             </div>
-            <div class="offcanvas-body" id="helpPaneBody">
+            <div className="offcanvas-body" id="helpPaneBody">
                 <p>This page allows you to view and modify your account details, modify your account profile, as well as deleting your account, and viewing your lab reservations.</p>
                 <p>Additonally, you may also view other users' profile and their lab reservations.</p>
                 <div id="accountOwnerNotices">
-                    <div class="alert alert-info" role="alert">
-                        <i class="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
+                    <div className="alert alert-info" role="alert">
+                        <i className="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
                         <strong>Notice:</strong>
                         <br></br>
                         To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Manage lab reservations</strong>" button located on the "<strong>Your Lab Reservations</strong>" pane, just right below the table containing your inital list of lab reservations.
                     </div>
-                    <div class="alert alert-warning" role="alert">
-                        <i class="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
+                    <div className="alert alert-warning" role="alert">
+                        <i className="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
                         <strong>When picking a profile picture</strong>
                         <br></br>
                         The selected or the specified image must be a square meaning that all of its dimensions (height and width) must be equal.
@@ -304,42 +326,42 @@ const AccountPage = () => {
         </div>
 
         { /* Account Deletion Confirmation */ }
-        <div class="modal fade" id="deleteAccountModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="accountDeletionModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5 text-danger" id="modalLabel">Delete Account</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div className="modal fade" id="deleteAccountModal" data-bs-backdrop="static" data-bs-keyboard="false" tabIndex="-1" aria-labelledby="accountDeletionModalLabel" aria-hidden="true">
+            <div className="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+                <div className="modal-content">
+                    <div className="modal-header">
+                        <h1 className="modal-title fs-5 text-danger" id="modalLabel">Delete Account</h1>
+                        <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <div class="modal-body">
+                    <div className="modal-body">
                         <h6><strong>Are you sure you want to delete your account?</strong></h6>
-                        Once you've deleted your account, it will be permanently deleted. <strong class="text-danger">THIS CANNOT BE UNDONE.</strong>
+                        Once you've deleted your account, it will be permanently deleted. <strong className="text-danger">THIS CANNOT BE UNDONE.</strong>
                         <br></br>
                         <br></br>
                         You will automatically log out after you have deleted your account.
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-danger rounded-5" data-bs-dismiss="modal" id="deleteAcc-button">Yes</button>
-                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">No</button>
+                    <div className="modal-footer">
+                        <button type="button" className="btn btn-danger rounded-5" data-bs-dismiss="modal" id="deleteAcc-button">Yes</button>
+                        <button type="button" className="btn btn-primary" data-bs-dismiss="modal">No</button>
                     </div>
                 </div>
             </div>
         </div>
 
         { /* Cancel account profile change confirmation */ }
-        <div class="modal fade" id="cancelChangeProfileModal" tabindex="-1" aria-labelledby="cancelChangeProfileModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="modalLabel1">Cancel Edit Profile Details</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div className="modal fade" id="cancelChangeProfileModal" tabIndex="-1" aria-labelledby="cancelChangeProfileModalLabel" aria-hidden="true">
+            <div className="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+                <div className="modal-content">
+                    <div className="modal-header">
+                        <h1 className="modal-title fs-5" id="modalLabel1">Cancel Edit Profile Details</h1>
+                        <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <div class="modal-body">
+                    <div className="modal-body">
                         Once you cancel, the changes/edits you've just made to your profile will not be saved.
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-secondary rounded-5" id="cancel-button" data-bs-dismiss="modal" onClick={() => setIsEditMode(false)}>Discard changes and cancel</button>
-                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Keep editing</button>
+                    <div className="modal-footer">
+                        <button type="button" className="btn btn-outline-secondary rounded-5" id="cancel-button" data-bs-dismiss="modal" onClick={() => setIsEditMode(false)}>Discard changes and cancel</button>
+                        <button type="button" className="btn btn-primary" data-bs-dismiss="modal">Keep editing</button>
                     </div>
                 </div>
             </div>

@@ -10,7 +10,7 @@ body, button, input, select, textarea, label {
     background-color: #E4E8E0;
 }
 
-.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6  {
+.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6, .default_green_icon {
     color: #47764D !important;
 }
 
