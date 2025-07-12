@@ -5,7 +5,7 @@ const User = require('../models/User');
 // CREATE a new user (Sign up)
 router.post('/', async (req, res) => {
   try {
-    const { email, password, role } = req.body;
+    const { email, password, role, idNumber } = req.body;
 
     console.log("[DEBUG] Sign up attempt:", email);
 

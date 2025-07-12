@@ -6,7 +6,7 @@ const userSchema = new mongoose.Schema({
   role: { type: String, enum: ['student', 'labtech'], required: true },
   name: { type: String, default: '' },
   birthday: { type: String, default: '' },
-  idNumber: { type: String, default: '' },
+  idNumber: { type: String, required: true, unique: true  },
   pronouns: { type: String, default: '' },
   bio: { type: String, default: '' }
 });
