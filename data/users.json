@@ -4,7 +4,7 @@
     "password": "marr1",
     "role": "student",
     "name": "Marr Salcedo",
-    "birthday": "1111-11-11",
+    "birthday": "2004-09-17",
     "idNumber": "12345678",
     "pronouns": "he/him", 
     "bio": "I like computers"
@@ -14,7 +14,7 @@
     "password": "meia2",
     "role": "labtech",
     "name": "Meia Go",
-    "birthday": "2222-22-22",
+    "birthday": "2002-03-02",
     "idNumber": "87654321",
     "pronouns": "she/her",
     "bio": "I like coding"
@@ -24,7 +24,7 @@
     "password": "tremayne3",
     "role": "student",
     "name": "Tremayne Dela Cruz",
-    "birthday": "3333-33-33",
+    "birthday": "2006-07-29",
     "idNumber": "1245789",
     "pronouns": "he/him", 
     "bio": "CCS!"
@@ -34,7 +34,7 @@
     "password": "joanna4",
     "role": "labtech",
     "name": "Joanna Hong",
-    "birthday": "4444-44-44",
+    "birthday": "2003-12-10",
     "idNumber": "13456789",
     "pronouns": "she/her",
     "bio": ""
