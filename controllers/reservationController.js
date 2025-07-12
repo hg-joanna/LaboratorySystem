@@ -29,6 +29,17 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET reservation for specific user
+router.get('/user/:schoolID', async (req, res) => {
+  try {
+    const reservation = await Reservation.find({ studentID: req.params.schoolID });
+    if (!reservation) return res.status(404).json({ error: 'This user has no reservations' });
+    res.json(reservation);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch reservation for this user.' });
+  }
+});
+
 // GET reservation by reservationID
 router.get('/:reservationID', async (req, res) => {
   try {

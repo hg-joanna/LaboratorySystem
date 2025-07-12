@@ -4,6 +4,7 @@ import "./styles.css";
 import "bootstrap/dist/css/bootstrap.min.css"; // Bootstrap 5
 import "bootstrap-icons/font/bootstrap-icons.css"; // Bootstrap icons
 import defaultPfp from './images/pfp.jpg';
+import orglogo from './images/logo.png';
 import './styles.css';
 
 const AccountPage = () => {    
@@ -55,10 +56,10 @@ const AccountPage = () => {
                     role: roleMap[userData.user.role] || 'Unknown role'
                 });
 
-                // Fetch reservation data for the user
-                const reservationsResponse = await fetch(`/api/reservations/${displayId}`);
-                const reservationsData = await reservationsResponse.json();
-                setUserReservations(reservationsData);
+                // Fetch reservation data from the API
+                const reservationResponse = await fetch(`/api/reservations/user/${userData.user.idNumber}`);
+                const reservationData = await reservationResponse.json();
+                setUserReservations(reservationData);
 
             } catch (err) {
                 setError(err.message);
@@ -111,8 +112,8 @@ const AccountPage = () => {
     useEffect(() => {
         const deleteAccountModal = document.getElementById('deleteAccountModal');
         if (deleteAccountModal) {
-        import('bootstrap').then(({ Offcanvas }) => {
-            Offcanvas.getOrCreateInstance(deleteAccountModal);
+        import('bootstrap').then(({ Modal }) => {
+            Modal.getOrCreateInstance(deleteAccountModal);
         });
         }
     }, []);
@@ -121,8 +122,8 @@ const AccountPage = () => {
     useEffect(() => {
         const cancelChangeProfileModal = document.getElementById('cancelChangeProfileModal');
         if (cancelChangeProfileModal) {
-        import('bootstrap').then(({ Offcanvas }) => {
-            Offcanvas.getOrCreateInstance(cancelChangeProfileModal);
+        import('bootstrap').then(({ Modal }) => {
+            Modal.getOrCreateInstance(cancelChangeProfileModal);
         });
         }
     }, []);
@@ -164,20 +165,24 @@ const AccountPage = () => {
                         <div className="col-lg-4 col-md-4 col-sm-12">
                             <div className="card p-3 mb-3">
                                 <div className="text-center">
-                                    <img src={formData.pfpLocation} alt="Profile" className="rounded-circle img-fluid pfp-img" />
+                                    <img id="org-logo" src={orglogo} alt="De Lab Salle Logo" class="img-fluid mb-3 my-5 logo col-md-3"></img>
+                                    <div class="profile-pic-placeholder my-3">
+                                        <img src={formData.pfpLocation} alt="Profile" className="rounded-circle img-fluid pfp-img" />
+                                    </div>
                                     {!isEditMode ? (
                                         <>
                                             <h4 className="mb-1">{formData.fullname}</h4>
                                             <p className="text-muted mb-0">{formData.role}</p>
                                             <p className="text-muted small">{formData.bio}</p>
-                                            <button onClick={() => setIsEditMode(true)} className="btn btn-primary mt-3">Edit Profile</button>
+                                            <button onClick={() => setIsEditMode(true)} className="btn btn-primary mx-2">Edit Profile</button>
+                                            <button id="delete-account-btn" class="btn btn-danger my-2" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">Delete Account</button>
                                         </>
                                     ) : (
                                         <>
-                                            <input type="text" id="fullname" value={formData.fullname} className="form-control mt-2" />
-                                            <textarea id="bio" value={formData.bio} className="form-control mt-2"></textarea>
-                                            <button onClick={handleSaveChanges} className="btn btn-primary mt-2">Save Changes</button>
-                                            <button onClick={() => setIsEditMode(false)} className="btn btn-secondary mt-2">Cancel</button>
+                                            <input type="text" id="fullname" value={formData.fullname} className="h4 text-center fs-4 fw-medium form-control" />
+                                            <textarea id="bio" value={formData.bio} className="form-control mt-2 my-3"></textarea>
+                                            <button onClick={handleSaveChanges} className="btn btn-primary mx-2">Save Changes</button>
+                                            <button className="btn btn-outline-secondary rounded-5" data-bs-toggle="modal" data-bs-target="#cancelChangeProfileModal">Cancel</button>
                                         </>
                                     )}
                                 </div>
@@ -227,26 +232,26 @@ const AccountPage = () => {
                                     <table className="table table-bordered">
                                         <thead>
                                             <tr>
-                                                <th>Lab</th>
-                                                <th>Seat</th>
-                                                <th>Request Details</th>
-                                                <th>Reservation Details</th>
+                                            <th>Lab</th>
+                                            <th>Seats</th>
+                                            <th>Quantity</th>
+                                            <th>Reservation Details</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             {userReservations.length > 0 ? (
                                                 userReservations.map(res => (
-                                                    <tr key={res.reservationReferenceNumber}>
-                                                        <td>{res.assignedRoomCode}</td>
-                                                        <td>{res.seatNumber}</td>
-                                                        <td>{res.requestDetails || 'N/A'}</td>
-                                                        <td>{res.date} from {res.timeStart} to {res.timeEnd}</td>
+                                                    <tr key={res.reservationID || res._id}>
+                                                        <td>{res.labNo}</td>
+                                                        <td>Seat(s) {res.selectedSeats.join(', ')}</td>
+                                                        <td>{res.qty}</td>
+                                                        <td>{res.date} at {res.timeSlot}</td>
                                                     </tr>
-                                                ))
+                                            ))
                                             ) : (
-                                                <tr>
-                                                    <td colSpan="4">No reservations found.</td>
-                                                </tr>
+                                            <tr>
+                                                <td colSpan="4">No reservations found.</td>
+                                            </tr>
                                             )}
                                         </tbody>
                                     </table>
@@ -305,9 +310,12 @@ const AccountPage = () => {
                     <div class="modal-body">
                         <h6><strong>Are you sure you want to delete your account?</strong></h6>
                         Once you've deleted your account, it will be permanently deleted. <strong class="text-danger">THIS CANNOT BE UNDONE.</strong>
+                        <br></br>
+                        <br></br>
+                        You will automatically log out after you have deleted your account.
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal" id="deleteAcc-button">Yes</button>
+                        <button type="button" class="btn btn-danger rounded-5" data-bs-dismiss="modal" id="deleteAcc-button">Yes</button>
                         <button type="button" class="btn btn-primary" data-bs-dismiss="modal">No</button>
                     </div>
                 </div>
@@ -319,16 +327,16 @@ const AccountPage = () => {
             <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="modalLabel">Cancel Edit Profile Details</h1>
+                        <h1 class="modal-title fs-5" id="modalLabel1">Cancel Edit Profile Details</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                </div>
-                <div class="modal-body">
-                    Once you cancel, the changes/edits you've just made to your profile will not be saved.
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" id="cancel-button" data-bs-dismiss="modal">Discard changes and cancel</button>
-                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Keep editing</button>
+                    <div class="modal-body">
+                        Once you cancel, the changes/edits you've just made to your profile will not be saved.
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary rounded-5" id="cancel-button" data-bs-dismiss="modal" onClick={() => setIsEditMode(false)}>Discard changes and cancel</button>
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Keep editing</button>
+                    </div>
                 </div>
             </div>
         </div>
