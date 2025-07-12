@@ -15,7 +15,7 @@ router.post('/', async (req, res) => {
       return res.status(409).json({ error: 'Email already registered.' });
     }
 
-    const newUser = new User({ email, password, role });
+    const newUser = new User({ email, password, role, idNumber });
     const savedUser = await newUser.save();
 
     console.log("[DEBUG] New user created:", savedUser.email);

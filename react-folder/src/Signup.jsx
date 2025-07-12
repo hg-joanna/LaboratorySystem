@@ -9,6 +9,7 @@ import smiskilogo from './images/smiski_login.png'
 
 const Signup = () => {
   const [email, setEmail] = useState("");
+  const [idNumber, setIdNumber] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [role, setRole] = useState("");
@@ -29,6 +30,16 @@ const Signup = () => {
       return;
     }
 
+    if (!idNumber.trim()) {
+      setError("ID Number is required.");
+      return;
+    }
+
+    if (!/^\d{8}$/.test(idNumber)) {
+      setError("ID Number must be exactly 8 digits.");
+      return;
+    }
+
     if (password !== confirmPassword) {
       setError("Passwords do not match!");
       return;
@@ -38,7 +49,7 @@ const Signup = () => {
       const response = await fetch("/api/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, role }),
+        body: JSON.stringify({ email, password, role, idNumber }),
       });
 
       const data = await response.json();
@@ -74,6 +85,20 @@ const Signup = () => {
                 placeholder="Enter Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="d-flex align-items-center justify-content-start w-75 mx-auto mb-3">
+              <span className="input-group-text icon-addon">
+                <i className="bi bi-credit-card"></i>
+              </span>
+              <input
+                type="text"
+                className="form-control border-0 border-bottom rounded-0 bg-transparent custom-input"
+                placeholder="Enter ID Number"
+                value={idNumber}
+                onChange={(e) => setIdNumber(e.target.value)}
                 required
               />
             </div>
