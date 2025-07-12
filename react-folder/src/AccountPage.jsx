@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import "./styles.css";
 import "bootstrap/dist/css/bootstrap.min.css"; // Bootstrap 5
 import "bootstrap-icons/font/bootstrap-icons.css"; // Bootstrap icons
+import "bootstrap/dist/js/bootstrap.bundle.min.js"; // Boostrap events
 import defaultPfp from './images/pfp.jpg';
 import orglogo from './images/logo.png';
 import './styles.css';
@@ -20,7 +21,7 @@ const AccountPage = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    const loggedInUserId = JSON.parse(sessionStorage.currentUser)._id;
+    const loggedInUserId = JSON.parse(sessionStorage.currentUser).idNumber;
     const { uid } = useParams();
     const displayId = uid || loggedInUserId;
 
@@ -98,6 +99,7 @@ const AccountPage = () => {
         }
     };
 
+
     // For Help Pane
     useEffect(() => {
         const helpPaneModal = document.getElementById('helpPane');
@@ -143,11 +145,13 @@ const AccountPage = () => {
                     <i className="bi bi-house-door-fill me-1" /> Home
                     </Link>
                 </li>
-                <li className="nav-item ms-auto">
-                    <button id="help-btn" className="btn btn-primary btn-sm"  data-bs-toggle="offcanvas" data-bs-target="#helpPane">
-                        <i className="bi bi-question-circle-fill me-1"></i>What's this?
-                    </button>
-                </li>
+                {!error ? (
+                    <li className="nav-item ms-auto">
+                        <button id="help-btn" className="btn btn-primary btn-sm"  data-bs-toggle="offcanvas" data-bs-target="#helpPane">
+                            <i className="bi bi-question-circle-fill me-1"></i>What's this?
+                        </button>
+                    </li>
+                ) : null}
             </ul>
         </nav>
         {/* Conditional Rendering */}
@@ -157,7 +161,7 @@ const AccountPage = () => {
             ) : loading ? (
                 <div className="text-muted">Please wait...</div>
             ) : !selUser ? (
-                <div className="text-danger">User not found.</div>
+                <div className="text-info">Cannot find this user<br></br>When this happens, it's usually because you are attempting to display a profile page of a certain non-existent user or a certain user that has already been deleted.</div>
             ) : (
                 <div className="container-fluid px-5">
                     <div className="row">
@@ -243,7 +247,7 @@ const AccountPage = () => {
                                                 userReservations.map(res => (
                                                     <tr key={res.reservationID || res._id}>
                                                         <td>{res.labNo}</td>
-                                                        <td>Seat(s) {res.selectedSeats.join(', ')}</td>
+                                                        <td>{res.selectedSeats.join(', ')}</td>
                                                         <td>{res.qty}</td>
                                                         <td>{res.date} at {res.timeSlot}</td>
                                                     </tr>
@@ -256,13 +260,13 @@ const AccountPage = () => {
                                         </tbody>
                                     </table>
                                 </div>
-                                <div id="editLabReservationsNotice" class="alert alert-info alert-dismissible fade show" role="alert">
+                                {/* <div id="editLabReservationsNotice" class="alert alert-info alert-dismissible fade show" role="alert">
                                     <i class="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
                                     <strong>Notice:</strong>
                                     <br></br>
                                     To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Manage lab reservations</strong>" button.
                                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" id="dismiss_editLabReservationsNotice"></button>
-                                </div>
+                                </div> */}
                                 <div class="d-grid gap-2 p-0">
                                     <button id="manage-lab-reservations-btn" class="btn btn-primary">Manage lab reservations</button>
                                 </div>

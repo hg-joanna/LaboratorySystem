@@ -79,10 +79,10 @@ router.get('/email/:email', async (req, res) => {
   }
 });
 
-// GET user by ID
+// GET user by school ID
 router.get('/:id', async (req, res) => {
   try {
-    const user = await User.findById(req.params.id);
+    const user = await User.findOne({ idNumber: req.params.id });
     if (!user) return res.status(404).json({ error: 'User not found' });
     res.json({ user });
   } catch (err) {
