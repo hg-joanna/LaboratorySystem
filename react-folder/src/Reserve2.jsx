@@ -1,23 +1,49 @@
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import logo from './images/logo.png'; 
 
 
 function Reserve2() {
-  const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
-  const reservationId = searchParams.get('resId'); 
+    const [searchParams] = useSearchParams();
+    const navigate = useNavigate();
+    const reservationId = searchParams.get('resId'); 
+    
+    const [selectedSeats, setSelectedSeats] = useState([]);
+    const [unavailableSeats, setUnavailableSeats] = useState([]);
+    const [selectedLab, setSelectedLab] = useState('');
+    const [selectedDate, setSelectedDate] = useState('');
+    const [selectedTime, setSelectedTime] = useState('');
+    const [qty, setQty] = useState(1);
+    const [studentID, setStudentID] = useState('');
+    const [anonymous, setAnonymous] = useState(false);
 
-  useEffect(() => {
-    if (reservationId) {
-        // Fetch reservation details using reservationId
-        fetch(`/api/reservations/${reservationId}`)
-        .then(res => res.json())
-        .then(data => {
-            // populate form with data
-        });
-    }
+    // reservation
+    useEffect(() => {
+        if (reservationId) {
+            fetch(`/api/reservations/${reservationId}`)
+            .then(res => res.json())
+            .then(data => {
+                // for checking: console.log('Reservation:', data);
+                setSelectedLab(data.labNo);
+                setSelectedDate(data.date);
+                setSelectedTime(data.timeSlot);
+                setQty(data.qty);
+                setSelectedSeats(data.selectedSeats || []);
+                
+                // fetch total booked seats for the lab, date and timeslot
+                return fetch(`/api/reservations/booked-seats?lab=${data.labNo}&date=${data.date}&time=${data.timeSlot}`);
+            })
+            .then(res => res.json())
+            .then(bookedData => {
+                console.log('Booked: ', bookedData)
+                setUnavailableSeats(bookedData.bookedSeats || []);
+            })
+            .catch(err => {
+                console.error(err);
+            });
+        }
     }, [reservationId]);
+
 
     // looping of seats
     const seat_plan = [];
@@ -32,6 +58,86 @@ function Reserve2() {
         }
         seat_plan.push(seat_row);
     }
+
+    function toggleSeat(seatNo){
+        if(unavailableSeats.includes(seatNo))
+            return;
+
+        const selected = selectedSeats.includes(seatNo);
+
+        if (selected)
+        {
+            setSelectedSeats(selectedSeats.filter(s => s !== seatNo));
+        }
+        else
+        {
+            // goes over qty selected in previous page
+            if (selectedSeats.length >= qty)
+            {
+                alert(`You can only select up to ${qty} seat(s).`);
+                return;
+            }
+            setSelectedSeats(selectedSeats.concat(seatNo));
+        }
+    }
+
+    function idNumValidation(){
+        const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+
+        if (!currentUser){
+            alert('No user logged in.');
+            return false;
+        }
+
+        if (!studentID.trim()) {
+            alert('Please enter your ID number.');
+            return false;
+        }
+
+        if (currentUser.role === 'student' && studentID !== currentUser.idNumber){
+            alert('Your student ID number does not match.');
+            return false;
+        }
+
+        return true;
+    }
+
+    const confirmReservation = async() => {
+        if(!idNumValidation())
+            return;
+
+        try{
+            const response = await fetch(`/api/reservations/${reservationId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                selectedSeats: selectedSeats,
+                studentID: studentID,
+                anonymous: anonymous ? 1 : 0
+                //status 
+                })
+            });
+
+            const result = await response.json();
+
+            if(!response.ok)
+            {
+                alert('Failed reservation');
+                return;
+            }
+
+            console.log('CHECK: ', result);
+
+            // TODO: Confirmation page
+            alert('Reservation confirmed');
+            navigate('/homepage');
+        }
+       catch (err)
+       {
+            console.error('Error confirming reservation:', err);
+            alert('Error confirming reservation.');
+       }
+    } 
 
 
     return (
@@ -78,20 +184,38 @@ function Reserve2() {
                 <div key={i + "-row"}>
                     <div className="seat_row">
                         {/* Left seats */}
-                        {row.slice(0, 5).map(seat_no => (
-                        <button key={seat_no} className="seat">
-                            {String(seat_no).padStart(2, '0')}
-                        </button>
-                        ))}
+                        {row.slice(0, 5).map(seat_no => {
+                            const isUnavailable = unavailableSeats.includes(seat_no);
+                            const isSelected = selectedSeats.includes(seat_no);
+                            return (
+                                <button
+                                key={seat_no}
+                                className={`seat ${isUnavailable ? 'booked' : ''} ${isSelected ? 'toggled' : ''}`}
+                                disabled={isUnavailable}
+                                onClick={() => toggleSeat(seat_no)}
+                                >
+                                {String(seat_no).padStart(2, '0')}
+                                </button>
+                            );
+                        })}
 
                         <div/> {/*Space*/}
 
                         {/* Right seats */}
-                        {row.slice(5).map(seat_no => (
-                        <button key={seat_no} className="seat">
-                            {String(seat_no).padStart(2, '0')}
-                        </button>
-                        ))}
+                        {row.slice(5).map(seat_no => {
+                            const isUnavailable = unavailableSeats.includes(seat_no);
+                            const isSelected = selectedSeats.includes(seat_no);
+                            return (
+                                <button
+                                key={seat_no}
+                                className={`seat ${isUnavailable ? 'booked' : ''} ${isSelected ? 'toggled' : ''}`}
+                                disabled={isUnavailable}
+                                onClick={() => toggleSeat(seat_no)}
+                                >
+                                {String(seat_no).padStart(2, '0')}
+                                </button>
+                            );
+                        })}
                     </div>
 
                     {/* Tables */}
@@ -117,51 +241,57 @@ function Reserve2() {
             </section>
 
         {/* Reservation Details */}
-            <section class="reservation-details">
-                <div id="reserve-error" class="mt-3 alert alert-danger d-none" role="alert"></div>
+            <section className="reservation-details">
+                {/* error alert
+                <div id="reserve-error" className="mt-3 alert alert-danger d-none" role="alert"></div>
+                */}
 
-                <label class="details-title">Reservation Details</label>
+                <label className="details-title">Reservation Details</label>
 
-                <div class="details-content">
-                    <div class="details-content-row">
-                        <div class ="details_selected" >LAB NO.<div class = "white_box" id = "reservation-lab" ></div></div>
+                <div className="details-content">
+                    <div className="details-content-row">
+                        <div className ="details_selected" >LAB NO.<div className = "white_box">{selectedLab}</div></div>
 
-                        <div>DATE<div class = "white_box" id = "reservation-date"></div></div>
+                        <div>DATE<div className = "white_box">{selectedDate}</div></div>
                     </div>
 
-                    <div class="details-content-row"> 
-                        <div class= "details_selected">TIME SLOT<div class = "white_box" id = "reservation-timeslot"></div></div>
+                    <div className="details-content-row"> 
+                        <div className= "details_selected">TIME SLOT<div className = "white_box">{selectedTime}</div></div>
 
-                        <div>NO. OF SEAT/S<div class = "white_box" id = "reservation-seatsQty"></div></div>  
+                        <div>NO. OF SEAT/S<div className = "white_box">{qty}</div></div>  
                     </div>
                     
-                    <div class="details-id">
+                    <div className="details-id">
                         <div>ID NUMBER:</div>
-                        <div class = "details-id-form">
+                        <div className = "details-id-form">
                             <input
                                 type="number"
                                 id="id_number_form"
                                 className="form-control"
                                 aria-describedby="id-number"
+                                value = {studentID}
+                                onChange={e => setStudentID(e.target.value)}
                                 placeholder="Enter ID Number (12xxxxxx)"
                                 required
                             />
                         </div>
                     </div>
 
-                    <div class = "details-checkbox">
-                        <div class="form-check">
+                    <div className = "details-checkbox">
+                        <div className="form-check">
                             <input
                                 type="checkbox"
                                 id="flexCheckChecked"
                                 className="form-check-input"
-                                unchecked
+                                checked={anonymous}
+                                onChange={e => setAnonymous(e.target.checked)}
                             />
                         </div>
                         Reserve anonymously
                     </div>
 
-                    <div class ="reservation-confirm"><button>CONFIRM</button></div>
+                    <div className ="reservation-confirm">
+                        <button onClick={confirmReservation}>CONFIRM</button></div>
                 </div>
             </section> 
         </main>

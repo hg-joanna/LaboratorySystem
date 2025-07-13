@@ -57,7 +57,7 @@ function Reserve1() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          lab: selectedLab,
+          labNo: selectedLab,
           date: selectedDate,
           timeSlot: selectedTime,
           qty,
