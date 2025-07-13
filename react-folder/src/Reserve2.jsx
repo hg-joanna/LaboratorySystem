@@ -185,7 +185,8 @@ function Reserve2() {
                     <div className="seat_row">
                         {/* Left seats */}
                         {row.slice(0, 5).map(seat_no => {
-                            const isUnavailable = unavailableSeats.includes(seat_no);
+                            const seatData = unavailableSeats.find(s => s.seatNo === seat_no);
+                            const isUnavailable = Boolean(seatData);
                             const isSelected = selectedSeats.includes(seat_no);
                             return (
                                 <button
@@ -193,6 +194,7 @@ function Reserve2() {
                                 className={`seat ${isUnavailable ? 'booked' : ''} ${isSelected ? 'toggled' : ''}`}
                                 disabled={isUnavailable}
                                 onClick={() => toggleSeat(seat_no)}
+                                title={isUnavailable ? `Reserved by: ${seatData.studentID}` : ''}
                                 >
                                 {String(seat_no).padStart(2, '0')}
                                 </button>
@@ -203,7 +205,8 @@ function Reserve2() {
 
                         {/* Right seats */}
                         {row.slice(5).map(seat_no => {
-                            const isUnavailable = unavailableSeats.includes(seat_no);
+                            const seatData = unavailableSeats.find(s => s.seatNo === seat_no);
+                            const isUnavailable = Boolean(seatData);
                             const isSelected = selectedSeats.includes(seat_no);
                             return (
                                 <button
@@ -211,6 +214,7 @@ function Reserve2() {
                                 className={`seat ${isUnavailable ? 'booked' : ''} ${isSelected ? 'toggled' : ''}`}
                                 disabled={isUnavailable}
                                 onClick={() => toggleSeat(seat_no)}
+                                title={isUnavailable ? `Reserved by: ${seatData.studentID}` : ''}
                                 >
                                 {String(seat_no).padStart(2, '0')}
                                 </button>

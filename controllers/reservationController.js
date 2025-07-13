@@ -40,8 +40,13 @@ router.get('/booked-seats', async (req, res) => {
   try {
     const reservations = await Reservation.find({ labNo: lab.trim(), date: date.trim(), timeSlot: time.trim() });
 
-    // Extract and flatten all booked seat numbers
-    const bookedSeats = reservations.flatMap(r => r.selectedSeats.map(Number));
+    const bookedSeats = reservations.flatMap(r =>
+      r.selectedSeats.map(seat => ({
+        seatNo: Number(seat),
+        studentID: r.studentID
+      }))
+    );
+
     res.json({ bookedSeats });
   } catch (err) {
     console.error('Error fetching booked seats:', err);
