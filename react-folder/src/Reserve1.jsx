@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+
+//Styling and image imports
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import './styles.css'; 
-
-// Image imports
 import logo from './images/logo.png';
 import g404 from './images/G404.png';
 import g302a from './images/G302A.png';
@@ -14,6 +14,7 @@ import g210 from './images/G210.png';
 
 
 function Reserve1() {
+  // State for reservation details
   const [selectedLab, setSelectedLab] = useState('');
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedTime, setSelectedTime] = useState('');
@@ -32,7 +33,7 @@ function Reserve1() {
 
   const labs = ["G404", "G302A", "G302B", "G211", "G210"];
 
-  const labImages = {
+  const labImages = { // Mapping lab names to their respective images
     G404: g404,
     G302A: g302a,
     G302B: g302b,
@@ -40,12 +41,16 @@ function Reserve1() {
     G210: g210,
   };
 
-  // HANDLES VERIFICATION BEFORE POSTING TO SERVER
+  // // Function to handle lab selection, passing to server, and going to reserve-step2
   const handleViewSeats = async () => {
-    setError('');
-    if (!selectedLab) return setError('Please select a lab.');
-    if (!selectedDate) return setError('Please choose a date.');
-    if (!selectedTime) return setError('Please choose a time slot.');
+    setError(''); // Reset error message
+    if (!selectedLab) {
+      return setError("Please select a lab.");
+    } else if (!selectedDate) {
+      return setError("Please choose a date.");
+    } else if (!selectedTime) {
+      return setError("Please choose a time slot.");
+    }
 
     const qtyInt = parseInt(qty); // Validate quantity input of seats
     if (isNaN(qtyInt) || qtyInt < 1 || qtyInt > 5) {
@@ -53,6 +58,7 @@ function Reserve1() {
     }
 
     try {
+      // Send reservation details to the server
       const resp = await fetch('/api/reservations', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -61,18 +67,18 @@ function Reserve1() {
           date: selectedDate,
           timeSlot: selectedTime,
           qty,
-          studentID: JSON.parse(sessionStorage.getItem('currentUser'))?.idNumber || '', 
+          studentID: JSON.parse(sessionStorage.getItem('currentUser'))?.idNumber || '', // Assuming studentID is stored in sessionStorage
           selectedSeats: []
         })
       });
 
-      if (!resp.ok) {
-        const { error: msg } = await resp.json();
+      if (!resp.ok) { // Error handling
+        const { error: msg } = await resp.json(); 
         return setError(msg || 'Failed to proceed.');
       }
 
-      const { reservationID } = await resp.json();
-      navigate(`/reserve-step2?resId=${reservationID}`);
+      const { reservationID } = await resp.json(); // Server returns a reservation ID
+      navigate(`/reserve-step2?resId=${reservationID}`); // Navigate to the next step with reservation ID
     } catch {
       setError("Server not responding.");
     }
@@ -80,10 +86,10 @@ function Reserve1() {
 
   //For Help Modal
   useEffect(() => {
-    const modalTrigger = document.getElementById('helpModal');
-    if (modalTrigger) {
+    const modalTrigger = document.getElementById('helpModal'); 
+    if (modalTrigger) { // Initialize bootstrap modal if it exists
       import('bootstrap').then(({ Modal }) => {
-        new Modal(modalTrigger);
+        new Modal(modalTrigger); // Initialize the modal
       });
     }
   }, []);

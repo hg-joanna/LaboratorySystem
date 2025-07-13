@@ -5,56 +5,47 @@ const User = require('../models/User');
 // CREATE a new user (Sign up)
 router.post('/', async (req, res) => {
   try {
-    const { email, password, role, idNumber } = req.body;
-
-    console.log("[DEBUG] Sign up attempt:", email);
+    // Extract user details from the request body
+    const { email, password, role, idNumber } = req.body; 
 
     const existingUser = await User.findOne({ email });
     if (existingUser) {
-      console.log("[DEBUG] Email already exists:", email);
       return res.status(409).json({ error: 'Email already registered.' });
     }
 
     const newUser = new User({ email, password, role, idNumber });
-    const savedUser = await newUser.save();
+    const savedUser = await newUser.save(); //Save to database
 
-    console.log("[DEBUG] New user created:", savedUser.email);
-    res.status(201).json({ user: savedUser });
-  } catch (err) {
-    console.error("[ERROR] Signup failed:", err);
+    res.status(201).json({ user: savedUser }); // Return the created user
+
+  } catch (err) { 
     res.status(500).json({ error: 'Failed to create user.' });
   }
 });
 
 // LOGIN user
 router.post('/login', async (req, res) => {
-  const { email, password } = req.body;
-  console.log("[DEBUG] Login attempt:", email);
+  const { email, password } = req.body; // Extract email and password from request body
 
   try {
     const users = await User.find();
 
     if (users.length === 0) {
-      console.log("[DEBUG] No users exist in the database.");
       return res.status(404).json({ message: "No users found" });
     }
 
     const user = users.find(u => u.email === email);
     if (!user) {
-      console.log("[DEBUG] Email not found:", email);
       return res.status(404).json({ message: "No users found" });
     }
 
     if (user.password !== password) {
-      console.log("[DEBUG] Incorrect password for:", email);
       return res.status(401).json({ message: "Incorrect email or password" });
     }
 
-    console.log("[DEBUG] Login successful:", email);
-    res.status(200).json({ user });
+    res.status(200).json({ user }); // Return user data on successful login
   } catch (err) {
-    console.error("[ERROR] Login failed:", err);
-    res.status(500).json({ message: "Server error during login" });
+    res.status(500).json({ message: "Server error" });
   }
 });
 
