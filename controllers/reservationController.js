@@ -29,14 +29,14 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET reservation for specific user
+// GET reservation for specific user (school ID)
 router.get('/user/:schoolID', async (req, res) => {
   try {
     const reservation = await Reservation.find({ studentID: req.params.schoolID });
-    if (!reservation) return res.status(404).json({ error: 'This user has no reservations' });
+    if (!reservation) return res.status(404).json({ error: 'The user ' + req.params.schoolID + ' has no reservations' });
     res.json(reservation);
   } catch (err) {
-    res.status(500).json({ error: 'Failed to fetch reservation for this user.' });
+    res.status(500).json({ error: 'Failed to fetch reservation for the user ' + req.params.schoolID + '.' });
   }
 });
 
@@ -74,6 +74,17 @@ router.delete('/:reservationID', async (req, res) => {
     res.json({ message: 'Reservation deleted.' });
   } catch (err) {
     res.status(500).json({ error: 'Failed to delete reservation.' });
+  }
+});
+
+// DELETE all reservations for a specific user (school ID)
+router.delete('/user/:schoolID', async (req, res) => {
+  try {
+    const deleted = await Reservation.findOneAndDelete({ studentID: req.params.schoolID });
+    if (!deleted) return res.status(404).json({ error: 'The user ' + req.params.schoolID + ' does not have any reservations.' });
+    res.json({ message: 'All reservations for user ' + req.params.schoolID + ' has been sucessfully deleted.' });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to delete reservation for user ' + req.params.schoolID + '.' });
   }
 });
 
