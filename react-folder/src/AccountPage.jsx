@@ -39,23 +39,16 @@ const AccountPage = () => {
                 const userData = await userResponse.json();
                 setSelUser(userData);
 
-                // Human readable role mappings
-                const roleMap = {
-                    student: 'Student',
-                    labtech: 'Lab Technician'
-                };
-
                 // Populate form with fetched user data
                 setFormData({
-                    uid: userData.user._id,
-                    fullname: userData.user.name || '',
+                    name: userData.user.name || '',
                     bio: userData.user.bio || '',
-                    pronouns: userData.user.pronouns || 'No preference',
-                    birthdate: userData.user.birthday ? new Date(userData.user.birthday).toISOString().split('T')[0] : '',
-                    pfpLocation: userData.user.pfpLocation || defaultPfp,
-                    schoolIDNumber: userData.user.idNumber,
+                    pronouns: userData.user.pronouns || '',
+                    birthday: userData.user.birthday ? new Date(userData.user.birthday).toISOString().split('T')[0] : '',
+                    pfpLocation: userData.user.pfpLocation || '',
+                    idNumber: userData.user.idNumber,
                     email: userData.user.email,
-                    role: roleMap[userData.user.role] || 'Unknown role'
+                    role: userData.user.role || ''
                 });
 
                 // Fetch reservation data from the API
@@ -73,9 +66,10 @@ const AccountPage = () => {
         fetchData();
     }, [loggedInUserId]); // Reruns if loggedInUserId changes
 
+    // For editing user data and Saving changes
     const handleSaveChanges = async () => {
         try {
-            const response = await fetch(`/api/users/${formData.schoolIDNumber}`, {
+            const response = await fetch(`/api/users/${formData.idNumber}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData)
@@ -86,16 +80,37 @@ const AccountPage = () => {
             }
 
             const updatedUser = await response.json();
-            setSelUser(updatedUser); // Update the main user object with saved data  
+            setSelUser(updatedUser);
             setIsEditMode(false);
-
         } catch (err) {
             setError(err.message + " DETAILS: " + err.stack);
         }
     };
 
+    // For editing the form data and sending it to the (MongoDB) database
+    const handleInputChange = (e) => {
+        const { id, value } = e.target;
+        setFormData(prev => ({
+            ...prev,
+            [id]: value
+        }));
+    };
+
+    // For resetting the form data when the user decides to cancel all their changes
+    const resetFormData = () => {
+        setFormData({
+            name: selUser.user.name || '',
+            bio: selUser.user.bio || '',
+            pronouns: selUser.user.pronouns || 'No preference',
+            birthday: selUser.user.birthday,
+            pfpLocation: selUser.user.pfpLocation || defaultPfp,
+            idNumber: selUser.user.idNumber,
+            email: selUser.user.email,
+            role: selUser.user.role
+        });
+    };
     
-    // For Help Pane
+    // For Help Pane ("Offcanvas" Bootstrap Modal)
     useEffect(() => {
         const helpPaneModal = document.getElementById('helpPane');
         if (helpPaneModal) {
@@ -209,13 +224,30 @@ const AccountPage = () => {
                                 <div className="text-center">
                                     <img id="org-logo" src={orglogo} alt="De Lab Salle Logo" className="img-fluid mb-3 my-5 logo col-md-3"></img>
                                     <div className="profile-pic-placeholder my-3">
-                                        <img src={formData.pfpLocation} alt="Profile" className="rounded-circle img-fluid pfp-img" />
+                                        { formData.pfpLocation !== "" ? (
+                                            <img src={formData.pfpLocation} alt="Profile" className="rounded-circle img-fluid pfp-img" />
+                                        ) : (
+                                            <img src={defaultPfp} alt="Profile" className="rounded-circle img-fluid pfp-img" />
+                                        )}
                                     </div>
                                     {!isEditMode ? (
                                         <>
-                                            <h4 className="mb-1">{formData.fullname}</h4>
-                                            <p className="text-muted mb-0">{formData.role}</p>
-                                            <p className="text-muted small">{formData.bio}</p>
+                                            <h4 className="mb-1">{formData.name}</h4>
+                                            { formData.role === "student" ? (
+                                                <p className="text-muted mb-0">Student</p>
+                                            ) : formData.role === "labtech" ? (
+                                                <p className="text-muted mb-0">Lab technician</p>
+                                            ) : (
+                                                <p className="text-muted mb-0">Unknown role</p>
+                                            )
+                                            }
+                                            
+                                            { formData.bio !== "" ? (
+                                                <p className="text-muted small">{formData.bio}</p>
+                                            ) : (
+                                                <p className="text-muted small"><i>No biography specified</i></p>
+                                            )}
+
                                             {isOwnProfile ? (
                                                 <>
                                                 <button onClick={() => setIsEditMode(true)} className="btn btn-primary mx-2">Edit Profile</button>
@@ -225,8 +257,8 @@ const AccountPage = () => {
                                         </>
                                     ) : (
                                         <>
-                                            <input type="text" id="fullname" defaultValue={formData.fullname} className="h4 text-center fs-4 fw-medium form-control"/>
-                                            <textarea id="bio" defaultValue={formData.bio} className="mt-2 my-3 text-center text-muted small form-control"></textarea>
+                                            <input onChange={handleInputChange} type="text" id="name" defaultValue={formData.name} className="h4 text-center fs-4 fw-medium form-control"/>
+                                            <textarea onChange={handleInputChange} id="bio" defaultValue={formData.bio} className="mt-2 my-3 text-center text-muted small form-control"></textarea>
                                             <button onClick={handleSaveChanges} className="btn btn-primary mx-2">Save Changes</button>
                                             <button className="btn btn-outline-secondary rounded-5" data-bs-toggle="modal" data-bs-target="#cancelChangeProfileModal">Cancel</button>
                                         </>
@@ -241,25 +273,25 @@ const AccountPage = () => {
                                 <div className="row">
                                     <div className="col-md-6 mb-3">
                                         <label className="form-label" hidden={isEditMode}>Email</label>
-                                        <input type="text" value={formData.email} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
+                                        <input type="text" id="email" value={formData.email} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
                                     </div>
                                     <div className="col-md-6 mb-3">
                                         <label className="form-label" hidden={isEditMode}>ID Number</label>
-                                        <input type="text" value={formData.schoolIDNumber} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
+                                        <input type="text" id="idNumber" value={formData.idNumber} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
                                     </div>
                                     <div className="col-md-6 mb-3">
                                         <label className="form-label">Birthday</label>
-                                        <input type="date" id="birthdate" value={formData.birthdate} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode} />
+                                        <input onChange={handleInputChange} type="date" id="birthday" value={formData.birthday} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode} />
                                     </div>
                                     <div className="col-md-6 mb-3">
                                         <label className="form-label">Pronouns</label>
                                         {!isEditMode ? (
                                             <>
-                                                <input type="text" defaultValue={formData.pronouns} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
+                                                <input type="text" id="pronouns" onChange={handleInputChange} defaultValue={formData.pronouns} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
                                             </>
                                         ) : (
                                             <>
-                                            <select id="pronouns" defaultValue={formData.pronouns} className={`form-select ${!isEditMode ? 'border-0 fw-bold' : ''}`}>
+                                            <select id="pronouns" onChange={handleInputChange} defaultValue={formData.pronouns} className={`form-select ${!isEditMode ? 'border-0 fw-bold' : ''}`}>
                                                 <option value="No preference">No preference</option>
                                                 <option value="she/her">she/her</option>
                                                 <option value="he/him">he/him</option>
@@ -275,8 +307,8 @@ const AccountPage = () => {
                             <div className="card p-3">
                                 { !isOwnProfile ? (
                                     <h5>
-                                        {formData.fullname}
-                                        {formData.fullname.endsWith('s') ? "'" : "'s"} Lab Reservations
+                                        {formData.name}
+                                        {formData.name.endsWith('s') ? "'" : "'s"} Lab Reservations
                                     </h5>
                                 ) : (
                                     <h5>Your Lab Reservations</h5>
@@ -390,7 +422,7 @@ const AccountPage = () => {
                         Once you cancel, the changes/edits you've just made to your profile will not be saved.
                     </div>
                     <div className="modal-footer">
-                        <button type="button" className="btn btn-outline-secondary rounded-5" id="cancel-button" data-bs-dismiss="modal" onClick={() => setIsEditMode(false)}>Discard changes and cancel</button>
+                        <button type="button" className="btn btn-outline-secondary rounded-5" id="cancel-button" data-bs-dismiss="modal" onClick={() => {resetFormData(); setIsEditMode(false);}}>Discard changes and cancel</button>
                         <button type="button" className="btn btn-primary" data-bs-dismiss="modal">Keep editing</button>
                     </div>
                 </div>
