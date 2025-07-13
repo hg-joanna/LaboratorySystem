@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from "react-router-dom";
+
+// Styling and image imports
 import "./styles.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
@@ -8,16 +9,19 @@ import logo from './images/logo.png';
 import smiskilogo from './images/smiski_login.png'
 
 const Login = () => {
+  // Login states (email, password, and error message)
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
   const navigate = useNavigate();
 
+  // Function to handle login submission (form)
   const handleLogin = async (e) => {
   e.preventDefault();
-  setLoginError("");
+  setLoginError(""); // Clear error message after submitting
 
   try {
+    // Send json data to backend -> userController.js -> /login
     const response = await fetch("/api/users/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -27,9 +31,9 @@ const Login = () => {
     const result = await response.json();
 
     if (!response.ok) {
-      // Custom messages based on backend response
+      // Errror messages based on server response
       if (result.message === "No users found") {
-        setLoginError("No users found. Please sign up first.");
+        setLoginError("No user found. Please sign up first.");
       } else if (result.message === "Incorrect email or password") {
         setLoginError("Incorrect email or password.");
       } else {
@@ -38,7 +42,7 @@ const Login = () => {
       return;
     }
 
-    // Success in logging in
+    // Success in logging in -> sends to session storage and navigates to homepage
     sessionStorage.setItem("isLoggedIn", "true");
     sessionStorage.setItem("currentUser", JSON.stringify(result.user));
     navigate("/homepage");

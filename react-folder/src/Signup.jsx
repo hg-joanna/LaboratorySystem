@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+
+// Styling and image imports
 import "./styles.css"; 
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
@@ -8,6 +9,7 @@ import logo from './images/logo.png';
 import smiskilogo from './images/smiski_login.png'
 
 const Signup = () => {
+  // Signup states (email, idNumer, password, confirmPassword, role, and error message)
   const [email, setEmail] = useState("");
   const [idNumber, setIdNumber] = useState("");
   const [password, setPassword] = useState("");
@@ -15,22 +17,23 @@ const Signup = () => {
   const [role, setRole] = useState("");
   const [error, setError] = useState("");
 
-  const navigate = useNavigate();
+  const navigate = useNavigate(); // Navigate to login page after successful signup
 
-  const handleRoleChange = (selectedRole) => {
+  const handleRoleChange = (selectedRole) => { // Function to update selected role
     setRole(selectedRole);
   };
 
+  // Function to handle signup submission (form)
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
+    setError(""); // Clear error message after submitting
 
-    if (!role) {
+    if (!role) { 
       setError("Please select your role.");
       return;
     }
 
-    if (!idNumber.trim()) {
+    if (!idNumber.trim()) { 
       setError("ID Number is required.");
       return;
     }
@@ -46,20 +49,21 @@ const Signup = () => {
     }
 
     try {
+      // Send json data to backend -> userController.js -> create a new user
       const response = await fetch("/api/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password, role, idNumber }),
       });
 
-      const data = await response.json();
+      const data = await response.json(); 
 
       if (!response.ok) {
         setError(data.error || "Signup failed.");
         return;
       }
 
-      navigate("/login"); // redirect to login page
+      navigate("/login"); // Redirect to login page
     } catch (err) {
       console.error("Signup error:", err);
       setError("Failed to sign up. Please try again.");
