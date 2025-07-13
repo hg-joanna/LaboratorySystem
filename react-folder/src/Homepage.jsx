@@ -7,13 +7,29 @@ import homepagesmiski from './images/homepage_smiski.png';
 import pfp from './images/pfp.jpg';
 
 function Homepage() {
+
+    function userView(){
+        const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+
+        if (currentUser.role === 'student')
+        {
+            return 'Student';
+        }
+           
+        else if (currentUser.role === 'labtech')
+        {
+            return 'Lab Tech';
+        }
+    }
+
+
     return(
     <div id = "homepagebg">
     <div class="homepage-container">
         <section class="homepage-header">
             <div class="homepage-header-left">
                 {/*TODO: Add "Student" or "Lab Technician" */}
-                <p id="role-view">View</p>
+                <p id="role-view"> {userView()} View</p>
                 <Link to="/login" id="logout-link">Log Out</Link>
             </div>
 
