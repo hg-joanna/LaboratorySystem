@@ -64,11 +64,12 @@ const AccountPage = () => {
                 setUserReservations(reservationData);
 
             } catch (err) {
-                setError(err.message);
+                setError(err.message + " DETAILS: " + err.stack);
             } finally {
                 setLoading(false);
             }
         };
+        
         fetchData();
     }, [loggedInUserId]); // Reruns if loggedInUserId changes
 
@@ -89,7 +90,7 @@ const AccountPage = () => {
             setIsEditMode(false);
 
         } catch (err) {
-            setError(err.message);
+            setError(err.message + " DETAILS: " + err.stack);
         }
     };
 
@@ -124,6 +125,14 @@ const AccountPage = () => {
         }
     }, []);
 
+    // Email link to send error message to site owner (my DLSU email)
+    let mailtoLink;
+    if(error && error.split(" DETAILS: ")[1] !== "") {
+        mailtoLink = `mailto:marr_salcedo@dlsu.edu.ph?subject=A/an "${error.split(" DETAILS: ")[0]}" error on the account page&body=The account page has encountered an error here is the stack trace: ${error.split(" DETAILS: ")[1]}`;
+    } else if (error) {
+        mailtoLink = `mailto:marr_salcedo@dlsu.edu.ph?subject=A/an "${error.split(" DETAILS: ")[0]}" error on the account page&body=The account page has encountered an error. Unfortunately a stack trace cannot be provided as the webpage fails or did not generate one.`;
+    }
+
     return (
     <div className="account-page-bg">
         {/* Navbar */}
@@ -154,8 +163,29 @@ const AccountPage = () => {
                 <div>
                     <div className="card p-3 mb-3">
                         <div className="text-center">
-                            <i className="bi bi-x-circle-fill mb-3 my-5 fs-1 text-danger"></i>
-                            <h4 className="mb-1 text-danger my-3 fw-bold">{error}</h4>
+                            { error.split(" DETAILS: ")[0] == "User not found." ? (
+                                <>
+                                    <i className="bi bi-person-x-fill mb-3 my-5 fs-1 default_green_icon"></i>
+                                    <h4 className="mb-1 my-3 fw-bold">Cannot find this user</h4>
+                                    <p className="mb-1 my-3 small">When this happens, it's usually because you are attempting to display a profile page of a certain non-existent user or a certain user that has already been deleted.</p>
+                                    <button onClick={() => navigate(-1)} className="btn btn-primary mx-2 my-2">Go back</button>
+                                </>
+                            ) : error.split(" DETAILS: ")[1] && error.split(" DETAILS: ")[1] !== "" ? (
+                                <>
+                                    <i className="bi bi-x-circle-fill mb-3 my-5 fs-1 text-danger"></i>
+                                    <h4 className="mb-1 text-danger my-3 fw-bold">{error.split(" DETAILS: ")[0]}</h4>
+                                    <p className="mb-1 my-3 small">Refreshing this page might help, otherwise contact the website owner, developers, and/or support person and give them the information below:</p>
+                                    <p className="mb-1">{error.split(" DETAILS: ")[1]}</p>
+                                    <button onClick={() => navigate(-1)} className="btn btn-success rounded-5 mx-2 my-2">Go back</button>
+                                    <a href={mailtoLink} className="btn btn-outline-success rounded-5 mx-2 my-2">Contact owner</a>
+                                </>                                
+                            ) : (
+                                <>
+                                    <i className="bi bi-x-circle-fill mb-3 my-5 fs-1 text-danger"></i>
+                                    <h4 className="mb-1 text-danger my-3 fw-bold">{error.split(" DETAILS: ")[0]}</h4>
+                                    <p className="mb-1 my-3 small">Refreshing this page might help, otherwise contact the website owner, developers, and/or support person.</p>
+                                </>
+                            ) }
                         </div>
                     </div>
                 </div>
@@ -288,7 +318,7 @@ const AccountPage = () => {
                                 </div> */}
                                 { isOwnProfile ? (
                                     <div className="d-grid gap-2 p-0">
-                                        <button id="manage-lab-reservations-btn" className="btn btn-primary">Manage lab reservations</button>
+                                        <Link to="/reservationlog" id="manage-lab-reservations-btn" className="btn btn-primary">Manage lab reservations</Link>
                                     </div>
                                 ) : null }
                                
@@ -315,12 +345,12 @@ const AccountPage = () => {
                         <br></br>
                         To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Manage lab reservations</strong>" button located on the "<strong>Your Lab Reservations</strong>" pane, just right below the table containing your inital list of lab reservations.
                     </div>
-                    <div className="alert alert-warning" role="alert">
+                    {/* <div className="alert alert-warning" role="alert">
                         <i className="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
                         <strong>When picking a profile picture</strong>
                         <br></br>
                         The selected or the specified image must be a square meaning that all of its dimensions (height and width) must be equal.
-                    </div>
+                    </div> */}
                 </div>
             </div>
         </div>
