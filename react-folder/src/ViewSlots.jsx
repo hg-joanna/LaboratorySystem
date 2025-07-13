@@ -9,6 +9,7 @@ function ViewSlots() {
     const [selectedLab, setSelectedLab] = useState('');
     const [selectedDate, setSelectedDate] = useState('');
     const [selectedTime, setSelectedTime] = useState('');
+    const [unavailableSeats, setUnavailableSeats] = useState([]);
     const [error, setError] = useState('');
     const navigate = useNavigate();
 
@@ -35,37 +36,32 @@ function ViewSlots() {
         seat_plan.push(seat_row);
     }
 
-  // HANDLES VERIFICATION BEFORE POSTING TO SERVER
-  const handleViewSeats = async () => {
-    setError('');
-    if (!selectedLab) return setError('Please select a lab.');
-    if (!selectedDate) return setError('Please choose a date.');
-    if (!selectedTime) return setError('Please choose a time slot.');
+    const viewAvailability = async () => {
+        setError(''); // Reset error message
+        if (!selectedLab) {
+            return setError("Please select a lab.");
+        } 
+        else if (!selectedDate) {
+            return setError("Please choose a date.");
+        } 
+        else if (!selectedTime) {
+            return setError("Please choose a time slot.");
+        }
 
+        try {
+            const res = await fetch(`/api/reservations/booked-seats?lab=${selectedLab}&date=${selectedDate}&time=${selectedTime}`)
+            const bookedData = await res.json();
+            setUnavailableSeats(bookedData.bookedSeats);
 
-    try {
-      const resp = await fetch('/api/reservations', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          lab: selectedLab,
-          date: selectedDate,
-          timeSlot: selectedTime,
-          studentID: JSON.parse(sessionStorage.getItem('currentUser'))?.idNumber || '', 
-          selectedSeats: []
-        })
-      });
+            if (bookedData.bookedSeats.length === 0) {
+                alert('All seats are available!');
+            }
+        
+        } catch (err) {
+            console.log(err);
+            alert("Error fetching seats");
+        }
 
-      if (!resp.ok) {
-        const { error: msg } = await resp.json();
-        return setError(msg || 'Failed to proceed.');
-      }
-
-      const { reservationID } = await resp.json();
-      navigate(`/reserve-step2?resId=${reservationID}`);
-    } catch {
-      setError("Server not responding.");
-    }
   };
 
   //For Help Modal
@@ -137,7 +133,7 @@ function ViewSlots() {
                         </div>
                     </div>
 
-                    <div class="enter"><button type="button" class ="enter_button">Enter</button></div>
+                    <div class="enter"><button type="button" class ="enter_button" onClick={viewAvailability}>Enter</button></div>
 
                     {/*TODO: Error control*/}
 
@@ -154,20 +150,38 @@ function ViewSlots() {
                             <div key={i + "-row"}>
                                 <div className="seat_row">
                                     {/* Left seats */}
-                                    {row.slice(0, 5).map(seat_no => (
-                                    <button key={seat_no} className="seat">
-                                        {String(seat_no).padStart(2, '0')}
-                                    </button>
-                                    ))}
+                                    {row.slice(0, 5).map(seat_no => {
+                                        const seatData = unavailableSeats.find(s => s.seatNo === seat_no);
+                                        const isUnavailable = Boolean(seatData);
+                                        return (
+                                            <button
+                                            key={seat_no}
+                                            className={`seat ${isUnavailable ? 'booked' : ''}`}
+                                            disabled
+                                            title={isUnavailable ? `Reserved by: ${seatData.studentID}` : 'Available'}
+                                            >
+                                            {String(seat_no).padStart(2, '0')}
+                                            </button>
+                                        );
+                                    })}
 
                                     <div/> {/*Space*/}
 
                                     {/* Right seats */}
-                                    {row.slice(5).map(seat_no => (
-                                    <button key={seat_no} className="seat">
-                                        {String(seat_no).padStart(2, '0')}
-                                    </button>
-                                    ))}
+                                    {row.slice(5).map(seat_no => {
+                                        const seatData = unavailableSeats.find(s => s.seatNo === seat_no);
+                                        const isUnavailable = Boolean(seatData);
+                                        return (
+                                            <button
+                                            key={seat_no}
+                                            className={`seat ${isUnavailable ? 'booked' : ''}`}
+                                            disabled
+                                            title={isUnavailable ? `Reserved by: ${seatData.studentID}` : 'Available'}
+                                            >
+                                            {String(seat_no).padStart(2, '0')}
+                                            </button>
+                                        );
+                                    })}
                                 </div>
 
                                 {/* Tables */}
