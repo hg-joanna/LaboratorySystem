@@ -114,7 +114,7 @@ function Reserve2() {
         if (!idNumValidation()) return;
 
         const pending = JSON.parse(sessionStorage.getItem('pendingReservation'));
-        const isEditing = pending?.isEditing === true;
+        const isEditing = (pending && pending.isEditing === true);
 
         let method;
         let endpoint;
@@ -151,8 +151,23 @@ function Reserve2() {
             }
 
             sessionStorage.removeItem('pendingReservation');
-            alert('Reservation confirmed');
-            navigate('/homepage');
+
+            // confirmation modal
+            const confirmationModal = document.getElementById('confirmationModal');
+            if (confirmationModal){
+                    import('bootstrap').then(({ Modal }) => {
+                        const modal = new Modal(confirmationModal);
+                        modal.show();
+
+                        confirmationModal.addEventListener('hidden.bs.modal', () => {
+                            navigate('/homepage');
+                        }, {once: true});
+                    });
+            } else {
+                navigate('/homepage');
+            }
+            
+            
         } catch (err) {
             console.error('Error confirming reservation:', err);
             alert('Error confirming reservation.');
@@ -337,6 +352,30 @@ function Reserve2() {
           </div>
         </div>
       </div>
+
+      {/* Confirmation Details Modal */}
+        <div className="modal fade" id="confirmationModal" tabIndex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true">
+            <div className="modal-dialog modal-dialog-scrollable">
+            <div className="modal-content">
+                <div className="modal-header">
+                <h1 className="modal-title fs-5" id="helpModalLabel">Reservation Details</h1>
+                <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div className="modal-body">
+                <strong>Student ID: </strong> {studentID} <br />
+                <strong>Lab No: </strong> {selectedLab} <br />
+                <strong>Date: </strong> {selectedDate} <br />
+                <strong>Timeslot: </strong> {selectedTime} <br />
+                <strong>Qty: </strong> {qty} <br />
+                <strong>Selected Seats: </strong> {selectedSeats.join(', ')} <br /><br />
+                <i>Please arrive on time for your scheduled reservation. Late arrivals may result to cancellation of slots.</i>
+                </div>
+                <div className="modal-footer">
+                <button type="button" className="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
+            </div>
+        </div>
 
 
     </div> 
