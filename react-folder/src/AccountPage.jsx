@@ -513,7 +513,7 @@ const AccountPage = () => {
                                         To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Manage lab reservations</strong>" button.
                                         <button type="button" className="btn-close" data-bs-dismiss="alert" aria-label="Close" id="dismiss_editLabReservationsNotice"></button>
                                     </div> */}
-                                    { isOwnProfile ? ( // "/reservationlog" should be able to manage your (current user, regardless of role) reservations
+                                    { isOwnProfile ? ( // "/reservationlog" should be able to manage your own (current user, regardless of role) reservations
                                         <div className="d-grid gap-2 p-0">
                                             <Link to="/reservationlog" id="manage-lab-reservations-btn" className="btn btn-primary">Manage lab reservations</Link>
                                         </div>
