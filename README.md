@@ -43,7 +43,7 @@ Ensure **MongoDB Community & Compass** and **Node.js** are installed on your dev
 3.  **Create Collections**: Within the `CCAPDEV` database, create two new collections: `users` and `reservations`.
 4.  **Import Data**: Import the corresponding **.json** data files found in your `/models` folder into their respective collections (`users.json` into `users` and `reservations.json` into `reservations`).
 
-
+![MongoDB Compass Screenshot](mongodb.png)
 
 #### Alternatively, Verify with `mongosh`
 
@@ -54,6 +54,7 @@ You can also verify your database setup using the `mongosh` command-line interfa
 3.  Type `show dbs` to see your databases.
 4.  Type `use CCAPDEV` to switch to your database.
 
+![Setup Screenshot](setup.png)
 
 ### Step 3: Start the Server
 
