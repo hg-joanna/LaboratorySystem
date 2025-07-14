@@ -77,15 +77,28 @@ function ViewSlots() {
     }, []);
 
     //For Popover
-    useEffect(() => {
+   useEffect(() => {
         const popoverTrigger = document.querySelectorAll('[data-bs-toggle="popover"]');
-        if (popoverTrigger.length > 0){
+
+        if (popoverTrigger.length > 0) {
             import('bootstrap').then(({ Popover }) => {
-                popoverTrigger.forEach(e => new Popover(e));
-            })
+            popoverTrigger.forEach(e => {
+                const account = e.getAttribute('data-popover-html');
+
+                const popover = new Popover(e, {
+                    html: true,
+                    content: account
+                });
+
+                e.addEventListener('shown.bs.popover', () => {
+                setTimeout(() => {
+                    popover.hide();
+                }, 2000);
+                });
+            });
+            });
         }
     }, [unavailableSeats]);
-
 
   return (
     <div>
@@ -154,6 +167,7 @@ function ViewSlots() {
 
 
                 <section> 
+                    
                     <div className="view-seats">
                         <div className="seats-front">FRONT</div>
 
@@ -174,7 +188,7 @@ function ViewSlots() {
                                             if(seatData.anonymous){
                                                 reservationDetails = 'Reserved by: ANONYMOUS';
                                             }else{
-                                                reservationDetails = `Reserved by: ${seatData.studentID} VIEW PROFILE`;
+                                                reservationDetails = `Reserved by: ${seatData.studentID} <br/><a href="/account/${seatData.studentID}">View Profile</a>`;
                                             }
                                         }
 
@@ -184,7 +198,8 @@ function ViewSlots() {
                                             className= {`seat ${isUnavailable ? 'booked' : ''}`}
                                             data-bs-toggle="popover"
                                             data-bs-placement="right"
-                                            data-bs-content={ reservationDetails }
+                                            title="Reservation Status"
+                                            data-popover-html={ reservationDetails }
                                             >
                                             {String(seat_no).padStart(2, '0')}
                                             </button>
@@ -205,7 +220,7 @@ function ViewSlots() {
                                             {
                                                 reservationDetails = 'Reserved by: ANONYMOUS';
                                             }else{
-                                                reservationDetails = `Reserved by: ${seatData.studentID} VIEW PROFILE`;
+                                                reservationDetails = `Reserved by: ${seatData.studentID} <br/><a href="/account/${seatData.studentID}">View Profile</a>`;
                                             }
                                         }
 
@@ -216,7 +231,8 @@ function ViewSlots() {
                                             className= {`seat ${isUnavailable ? 'booked' : ''}`}
                                             data-bs-toggle="popover"
                                             data-bs-placement="right"
-                                            data-bs-content={ reservationDetails }
+                                            title="Reservation Status"
+                                            data-popover-html={ reservationDetails }
                                             >
                                             {String(seat_no).padStart(2, '0')}
                                             </button>
