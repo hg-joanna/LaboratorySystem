@@ -41,11 +41,8 @@ function Reserve2() {
             .then(data => {
                 const seats = data.bookedSeats;
                 // Make sure previously selected seats are still available to select again
-                const filtered = seats.filter(seat => {
-                    // Only keep seats not in the current reservation's selectedSeats
-                    return !pending.selectedSeats.includes(seat.seatNo);
-                });
-                setUnavailableSeats(filtered.map(seat => seat.seatNo));
+                const filtered = seats.filter(seat => !pending.selectedSeats.includes(seat.seatNo)); // Only keep seats not in the current reservation's selectedSeats
+                setUnavailableSeats(filtered);
             })
             .catch(err => console.error('Error loading booked seats:', err));
     }, []);
