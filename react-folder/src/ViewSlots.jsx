@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import './styles.css'; 
 import logo from './images/logo.png';
 
@@ -51,6 +52,7 @@ function ViewSlots() {
         try {
             const res = await fetch(`/api/reservations/booked-seats?lab=${selectedLab}&date=${selectedDate}&time=${selectedTime}`)
             const bookedData = await res.json();
+            console.log(bookedData);
             setUnavailableSeats(bookedData.bookedSeats);
 
             if (bookedData.bookedSeats.length === 0) {
@@ -59,20 +61,31 @@ function ViewSlots() {
         
         } catch (err) {
             console.log(err);
-            alert("Error fetching seats");
+            setError("Error fetching seats");
         }
 
   };
 
-  //For Help Modal
-  useEffect(() => {
-    const modalTrigger = document.getElementById('helpModal');
-    if (modalTrigger) {
-      import('bootstrap').then(({ Modal }) => {
-        new Modal(modalTrigger);
-      });
-    }
-  }, []);
+    //For Help Modal
+    useEffect(() => {
+        const modalTrigger = document.getElementById('helpModal');
+        if (modalTrigger) {
+        import('bootstrap').then(({ Modal }) => {
+            new Modal(modalTrigger);
+        });
+        }
+    }, []);
+
+    //For Popover
+    useEffect(() => {
+        const popoverTrigger = document.querySelectorAll('[data-bs-toggle="popover"]');
+        if (popoverTrigger.length > 0){
+            import('bootstrap').then(({ Popover }) => {
+                popoverTrigger.forEach(e => new Popover(e));
+            })
+        }
+    }, [unavailableSeats]);
+
 
   return (
     <div>
@@ -123,9 +136,9 @@ function ViewSlots() {
                         </div>
                     </div>
 
-                    <div class="slct-lab mb-3">
-                        <label htmlFor="lab-select" class="form-label text-white rounded px-2 py-1 small text-center">SELECT A LAB</label>
-                        <div class="slct-wrapper">
+                    <div className="slct-lab mb-3">
+                        <label htmlFor="lab-select" className="form-label text-white rounded px-2 py-1 small text-center">SELECT A LAB</label>
+                        <div className="slct-wrapper">
                         <select id = "lab-select" className="form-select border-0 shadow-none" value={selectedLab} onChange={e => setSelectedLab(e.target.value)}>
                             <option value="">Select Lab</option>
                             {labs.map((t, idx) => <option key={idx} value={t}>{t}</option>)}
@@ -133,9 +146,9 @@ function ViewSlots() {
                         </div>
                     </div>
 
-                    <div class="enter"><button type="button" class ="enter_button" onClick={viewAvailability}>Enter</button></div>
+                    <div className="enter"><button type="button" className ="enter_button" onClick={viewAvailability}>Enter</button></div>
 
-                    {/*TODO: Error control*/}
+                    {error && <div className="mt-3 alert alert-danger">{error}</div>}
 
                 </section>
 
@@ -153,12 +166,25 @@ function ViewSlots() {
                                     {row.slice(0, 5).map(seat_no => {
                                         const seatData = unavailableSeats.find(s => s.seatNo === seat_no);
                                         const isUnavailable = Boolean(seatData);
+                                        
+                                        // popover 
+                                        let reservationDetails = 'Available';
+                                        if (seatData)
+                                        {
+                                            if(seatData.anonymous){
+                                                reservationDetails = 'Reserved by: ANONYMOUS';
+                                            }else{
+                                                reservationDetails = `Reserved by: ${seatData.studentID} VIEW PROFILE`;
+                                            }
+                                        }
+
                                         return (
                                             <button
                                             key={seat_no}
-                                            className={`seat ${isUnavailable ? 'booked' : ''}`}
-                                            disabled
-                                            title={isUnavailable ? `Reserved by: ${seatData.studentID}` : 'Available'}
+                                            className= {`seat ${isUnavailable ? 'booked' : ''}`}
+                                            data-bs-toggle="popover"
+                                            data-bs-placement="right"
+                                            data-bs-content={ reservationDetails }
                                             >
                                             {String(seat_no).padStart(2, '0')}
                                             </button>
@@ -171,12 +197,26 @@ function ViewSlots() {
                                     {row.slice(5).map(seat_no => {
                                         const seatData = unavailableSeats.find(s => s.seatNo === seat_no);
                                         const isUnavailable = Boolean(seatData);
+
+                                        let reservationDetails = 'Available';
+                                        if (seatData)
+                                        {
+                                            if(seatData.anonymous)
+                                            {
+                                                reservationDetails = 'Reserved by: ANONYMOUS';
+                                            }else{
+                                                reservationDetails = `Reserved by: ${seatData.studentID} VIEW PROFILE`;
+                                            }
+                                        }
+
+                                        console.log(`Seat ${seat_no} popover content: ${reservationDetails}`);
                                         return (
                                             <button
                                             key={seat_no}
-                                            className={`seat ${isUnavailable ? 'booked' : ''}`}
-                                            disabled
-                                            title={isUnavailable ? `Reserved by: ${seatData.studentID}` : 'Available'}
+                                            className= {`seat ${isUnavailable ? 'booked' : ''}`}
+                                            data-bs-toggle="popover"
+                                            data-bs-placement="right"
+                                            data-bs-content={ reservationDetails }
                                             >
                                             {String(seat_no).padStart(2, '0')}
                                             </button>

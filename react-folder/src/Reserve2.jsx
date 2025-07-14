@@ -1,4 +1,4 @@
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useSearchParams} from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import logo from './images/logo.png'; 
 
@@ -15,6 +15,11 @@ function Reserve2() {
     const [studentID, setStudentID] = useState('');
     const [anonymous, setAnonymous] = useState(false);
 
+    const [searchParams] = useSearchParams();
+    const editingResId = searchParams.get('resId'); 
+
+    const [error, setError] = useState('');
+
     // reservation
     useEffect(() => {
         const pending = JSON.parse(sessionStorage.getItem('pendingReservation'));
@@ -28,18 +33,21 @@ function Reserve2() {
         setSelectedDate(pending.date);
         setSelectedTime(pending.timeSlot);
         setQty(pending.qty);
+        setSelectedSeats(pending.selectedSeats || []); 
 
         // Fetch booked seats
         fetch(`/api/reservations/booked-seats?lab=${pending.labNo}&date=${pending.date}&time=${pending.timeSlot}`)
             .then(res => res.json())
             .then(data => {
-            setUnavailableSeats(data.bookedSeats || []);
-
-        })
+                const seats = data.bookedSeats;
+                // Make sure previously selected seats are still available to select again
+                const filtered = seats.filter(seat => {
+                    return !pending.selectedSeats.includes(seat.seatNo);
+                });
+                setUnavailableSeats(filtered);
+            })
             .catch(err => console.error('Error loading booked seats:', err));
     }, []);
-
-
 
     // looping of seats
     const seat_plan = [];
@@ -63,14 +71,13 @@ function Reserve2() {
 
         if (selected)
         {
-            setSelectedSeats(selectedSeats.filter(s => s !== seatNo));
+            setSelectedSeats(prev => prev.filter(s => s !== seatNo));
         }
         else
         {
             // goes over qty selected in previous page
-            if (selectedSeats.length >= qty)
-            {
-                alert(`You can only select up to ${qty} seat(s).`);
+            if (selectedSeats.length >= qty && !selectedSeats.includes(seatNo)) {
+                setError(`You can only select up to ${qty} seat(s).`);
                 return;
             }
             setSelectedSeats(selectedSeats.concat(seatNo));
@@ -86,12 +93,12 @@ function Reserve2() {
         }
 
         if (!studentID.trim()) {
-            alert('Please enter your ID number.');
+            setError('Please enter your ID number.');
             return false;
         }
 
         if (currentUser.role === 'student' && studentID !== currentUser.idNumber){
-            alert('Your student ID number does not match.');
+            setError('Your student ID number does not match.');
             return false;
         }
 
@@ -99,33 +106,53 @@ function Reserve2() {
     }
 
     const confirmReservation = async () => {
+
+        if(selectedSeats.length < qty)
+        {
+            setError(`Please select ${qty} seats.`);
+            return;
+        }
+
         if (!idNumValidation()) return;
 
+        const pending = JSON.parse(sessionStorage.getItem('pendingReservation'));
+        const isEditing = pending?.isEditing === true;
+
+        let method;
+        let endpoint;
+
+        if (isEditing) {
+            method = 'PUT';
+            endpoint = `/api/reservations/${pending.reservationID}`;
+        } else {
+            method = 'POST';
+            endpoint = `/api/reservations`;
+        }
+
         try {
-            const response = await fetch(`/api/reservations`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                labNo: selectedLab,
-                date: selectedDate,
-                timeSlot: selectedTime,
-                qty: qty,
-                studentID: studentID,
-                selectedSeats: selectedSeats,
-                anonymous: anonymous ? 1 : 0,
-                reservationID: `RSV${Date.now()}`
-            })
+            const response = await fetch(endpoint, {
+                method: method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    reservationID: pending.reservationID || `RSV${Date.now()}`,
+                    labNo: selectedLab,
+                    date: selectedDate,
+                    timeSlot: selectedTime,
+                    qty: qty,
+                    studentID: studentID,
+                    selectedSeats: selectedSeats,
+                    anonymous: anonymous ? 1 : 0
+                })
             });
 
             const result = await response.json();
 
             if (!response.ok) {
-                alert('Failed reservation');
+                alert('Failed reservation no');
                 return;
             }
 
             sessionStorage.removeItem('pendingReservation');
-            // TODO: Confirmation page
             alert('Reservation confirmed');
             navigate('/homepage');
         } catch (err) {
@@ -133,6 +160,7 @@ function Reserve2() {
             alert('Error confirming reservation.');
         }
     };
+
 
     return (
     <div>
@@ -240,9 +268,7 @@ function Reserve2() {
 
         {/* Reservation Details */}
             <section className="reservation-details">
-                {/* error alert
-                <div id="reserve-error" className="mt-3 alert alert-danger d-none" role="alert"></div>
-                */}
+
 
                 <label className="details-title">Reservation Details</label>
 
@@ -291,6 +317,7 @@ function Reserve2() {
                     <div className ="reservation-confirm">
                         <button onClick={confirmReservation}>CONFIRM</button></div>
                 </div>
+                {error && <div className="mt-3 alert alert-danger">{error}</div>}
             </section> 
         </main>
         </div>

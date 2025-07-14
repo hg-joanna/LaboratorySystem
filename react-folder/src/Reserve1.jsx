@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
 //Styling and image imports
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -22,6 +22,10 @@ function Reserve1() {
   const [qty, setQty] = useState(1);
   const [error, setError] = useState('');
   const navigate = useNavigate();
+
+  // For editing existing reservations
+  const [searchParams] = useSearchParams();
+  const editingResId = searchParams.get('edit');
 
   const times = [
     "08:00 AM - 08:30 AM", "08:30 AM - 09:00 AM", "09:00 AM - 09:30 AM", "09:30 AM - 10:00 AM",
@@ -69,29 +73,59 @@ function Reserve1() {
     //Save data to sessionStorage instead of directly to server
     const currentUser = JSON.parse(sessionStorage.getItem('currentUser')) || {};
     const pendingData = {
+      reservationID: editingResId || `RSV${Date.now()}`,
       labNo: selectedLab,
       date: selectedDate,
       timeSlot: selectedTime,
       qty: qtyInt,
       studentID: currentUser.idNumber || '',
-      selectedSeats: [], // will be chosen in step 2
-      anonymous: group ? 1 : 0
+      selectedSeats: [],
+      isEditing: !!editingResId
     };
 
+
     sessionStorage.setItem("pendingReservation", JSON.stringify(pendingData));
-    navigate(`/reserve-step2`);
+    if (editingResId) {
+      navigate(`/reserve-step2?resId=${editingResId}`);
+    } else {
+      navigate(`/reserve-step2`);
+    }
+
 
   };
 
   //For Help Modal
   useEffect(() => {
-    const modalTrigger = document.getElementById('helpModal'); 
-    if (modalTrigger) { // Initialize bootstrap modal if it exists
-      import('bootstrap').then(({ Modal }) => {
-        new Modal(modalTrigger); // Initialize the modal
+  if (editingResId) {
+    fetch(`/api/reservations/${editingResId}`)
+      .then(res => res.json())
+      .then(data => {
+        setSelectedLab(data.labNo);
+        setSelectedDate(data.date);
+        setSelectedTime(data.timeSlot);
+        setQty(data.qty);
+
+        const currentUser = JSON.parse(sessionStorage.getItem('currentUser')) || {};
+        const pendingData = {
+          reservationID: data.reservationID,
+          labNo: data.labNo,
+          date: data.date,
+          timeSlot: data.timeSlot,
+          qty: data.qty,
+          studentID: currentUser.idNumber || '',
+          selectedSeats: data.selectedSeats || [],
+          isEditing: !!editingResId
+        };
+
+        sessionStorage.setItem('pendingReservation', JSON.stringify(pendingData));
+      })
+      .catch(err => {
+        console.error('Error loading reservation for editing:', err);
+        setError('Failed to load reservation. Try again.');
       });
-    }
-  }, []);
+  }
+}, [editingResId]);
+
 
   return (
     <div className="reserve1-container">

@@ -25,57 +25,57 @@ function Homepage() {
 
     return(
     <div id = "homepagebg">
-    <div class="homepage-container">
-        <section class="homepage-header">
-            <div class="homepage-header-left">
+    <div className="homepage-container">
+        <section className="homepage-header">
+            <div className="homepage-header-left">
                 {/*TODO: Add "Student" or "Lab Technician" */}
                 <p id="role-view"> {userView()} View</p>
                 <Link to="/login" id="logout-link">Log Out</Link>
             </div>
 
             <div>
-                <img src={logo} id = "homepage-logo" />
+                <img src={logo} id = "homepage-logo" alt = "Homepage"/>
             </div>
 
-            <div class="homepage-header-right">
+            <div className="homepage-header-right">
                 <Link to= "/account">
-                    <img src={pfp} id = "homepage-account" />
+                    <img src={pfp} id = "homepage-account" alt = "Account"/>
                 </Link>
             </div>
         </section>
 
-        <main class = "homepage-main">
+        <main className = "homepage-main">
 
-            <section class="homepage-design">
-                <img src={homepagesmiski} />
+            <section className="homepage-design">
+                <img src={homepagesmiski} alt = "Homepage Smiski" />
             </section>
 
-            <section class="homepage-buttons">
+            <section className="homepage-buttons">
      
                 <Link to= "/reserve-step1">
                     <button>
-                        <i class="bi bi-laptop"></i>
+                        <i className="bi bi-laptop"></i>
                         <span>Reserve A Lab Slot</span>
                     </button>
                 </Link>
 
                 <Link to= "/viewslots">
                     <button> 
-                        <i class="bi bi-eye"></i>
+                        <i className="bi bi-eye"></i>
                         <span>Slot Availability</span>  
                     </button>
                 </Link>
 
                 <Link to= "/searchusers">
                     <button> 
-                        <i class="bi bi-search"></i>
+                        <i className="bi bi-search"></i>
                         <span>Search Users</span> 
                     </button>
                 </Link>
                 
                 <Link to= "/reservationlog">
                     <button> 
-                        <i class="bi bi-archive"></i>
+                        <i className="bi bi-archive"></i>
                         <span>Reservation Log</span> 
                     </button>
                 </Link>

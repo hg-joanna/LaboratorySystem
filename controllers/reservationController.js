@@ -43,7 +43,8 @@ router.get('/booked-seats', async (req, res) => {
     const bookedSeats = reservations.flatMap(r =>
       r.selectedSeats.map(seat => ({
         seatNo: Number(seat),
-        studentID: r.studentID
+        studentID: r.studentID,
+        anonymous: r.anonymous
       }))
     );
 
