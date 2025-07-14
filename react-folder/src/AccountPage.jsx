@@ -105,7 +105,7 @@ const AccountPage = () => {
         }
 
         if (newPassword !== confirmPassword) {
-            setPwdError("Your passwords do not match.");
+            setPwdError("Your new passwords do not match.");
             setNewPassword("");
             setConfirmPassword("");
             return;
