@@ -8,7 +8,7 @@ router.post('/', async (req, res) => {
     // Generate reservationId based on date filed
     const reservationData = {
       ...req.body,
-      reservationID: req.body.reservationID || `RES-${Date.now()}`
+      reservationID: req.body.reservationID || `RSV${Date.now()}`
     };
 
     const newReservation = new Reservation(reservationData);

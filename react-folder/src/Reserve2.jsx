@@ -1,12 +1,10 @@
-import { useSearchParams, useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import logo from './images/logo.png'; 
 
 
 function Reserve2() {
-    const [searchParams] = useSearchParams();
     const navigate = useNavigate();
-    const reservationId = searchParams.get('resId'); 
     
     const [selectedSeats, setSelectedSeats] = useState([]);
     const [unavailableSeats, setUnavailableSeats] = useState([]);
@@ -19,30 +17,28 @@ function Reserve2() {
 
     // reservation
     useEffect(() => {
-        if (reservationId) {
-            fetch(`/api/reservations/${reservationId}`)
+        const pending = JSON.parse(sessionStorage.getItem('pendingReservation'));
+        if (!pending) {
+            alert("No reservation details found. Please start again.");
+            navigate('/reserve-step1'); 
+            return;
+        }
+
+        setSelectedLab(pending.labNo);
+        setSelectedDate(pending.date);
+        setSelectedTime(pending.timeSlot);
+        setQty(pending.qty);
+
+        // Fetch booked seats
+        fetch(`/api/reservations/booked-seats?lab=${pending.labNo}&date=${pending.date}&time=${pending.timeSlot}`)
             .then(res => res.json())
             .then(data => {
-                // for checking: console.log('Reservation:', data);
-                setSelectedLab(data.labNo);
-                setSelectedDate(data.date);
-                setSelectedTime(data.timeSlot);
-                setQty(data.qty);
-                setSelectedSeats(data.selectedSeats || []);
-                
-                // fetch total booked seats for the lab, date and timeslot
-                return fetch(`/api/reservations/booked-seats?lab=${data.labNo}&date=${data.date}&time=${data.timeSlot}`);
-            })
-            .then(res => res.json())
-            .then(bookedData => {
-                console.log('Booked: ', bookedData)
-                setUnavailableSeats(bookedData.bookedSeats || []);
-            })
-            .catch(err => {
-                console.error(err);
-            });
-        }
-    }, [reservationId]);
+            setUnavailableSeats(data.bookedSeats || []);
+
+        })
+            .catch(err => console.error('Error loading booked seats:', err));
+    }, []);
+
 
 
     // looping of seats
@@ -102,43 +98,41 @@ function Reserve2() {
         return true;
     }
 
-    const confirmReservation = async() => {
-        if(!idNumValidation())
-            return;
+    const confirmReservation = async () => {
+        if (!idNumValidation()) return;
 
-        try{
-            const response = await fetch(`/api/reservations/${reservationId}`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                selectedSeats: selectedSeats,
+        try {
+            const response = await fetch(`/api/reservations`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                labNo: selectedLab,
+                date: selectedDate,
+                timeSlot: selectedTime,
+                qty: qty,
                 studentID: studentID,
-                anonymous: anonymous ? 1 : 0
-                //status 
-                })
+                selectedSeats: selectedSeats,
+                anonymous: anonymous ? 1 : 0,
+                reservationID: `RSV${Date.now()}`
+            })
             });
 
             const result = await response.json();
 
-            if(!response.ok)
-            {
+            if (!response.ok) {
                 alert('Failed reservation');
                 return;
             }
 
-            console.log('CHECK: ', result);
-
+            sessionStorage.removeItem('pendingReservation');
             // TODO: Confirmation page
             alert('Reservation confirmed');
             navigate('/homepage');
-        }
-       catch (err)
-       {
+        } catch (err) {
             console.error('Error confirming reservation:', err);
             alert('Error confirming reservation.');
-       }
-    } 
-
+        }
+    };
 
     return (
     <div>

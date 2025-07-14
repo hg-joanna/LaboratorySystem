@@ -66,31 +66,21 @@ function Reserve1() {
       return setError('Quantity must be between 1 and 5.');
     }
 
-    try {
-      // Send reservation details to the server
-      const resp = await fetch('/api/reservations', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          labNo: selectedLab,
-          date: selectedDate,
-          timeSlot: selectedTime,
-          qty,
-          studentID: JSON.parse(sessionStorage.getItem('currentUser'))?.idNumber || '', // Assuming studentID is stored in sessionStorage
-          selectedSeats: []
-        })
-      });
+    //Save data to sessionStorage instead of directly to server
+    const currentUser = JSON.parse(sessionStorage.getItem('currentUser')) || {};
+    const pendingData = {
+      labNo: selectedLab,
+      date: selectedDate,
+      timeSlot: selectedTime,
+      qty: qtyInt,
+      studentID: currentUser.idNumber || '',
+      selectedSeats: [], // will be chosen in step 2
+      anonymous: group ? 1 : 0
+    };
 
-      if (!resp.ok) { // Error handling
-        const { error: msg } = await resp.json(); 
-        return setError(msg || 'Failed to proceed.');
-      }
+    sessionStorage.setItem("pendingReservation", JSON.stringify(pendingData));
+    navigate(`/reserve-step2`);
 
-      const { reservationID } = await resp.json(); // Server returns a reservation ID
-      navigate(`/reserve-step2?resId=${reservationID}`); // Navigate to the next step with reservation ID
-    } catch {
-      setError("Server not responding.");
-    }
   };
 
   //For Help Modal
