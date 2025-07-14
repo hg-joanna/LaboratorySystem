@@ -1,0 +1,130 @@
+import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+
+import "./styles.css";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
+import pfp from './images/pfp.jpg';
+import logo from './images/logo.png';
+
+function SearchUsers() {
+  const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
+  const navigate = useNavigate();
+
+  const [allUsers, setAllUsers] = useState([]);
+  const [searchInput, setSearchInput] = useState("");
+
+  useEffect(() => {
+    fetch("/api/users")
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to fetch users");
+        return res.json();
+      })
+      .then((data) => {
+        const filtered = data.users
+          .filter(user => user.idNumber !== currentUser.idNumber)
+          .map(user => ({
+            ...user,
+            profile: `/users/${encodeURIComponent(user.email)}`
+          }));
+        setAllUsers(filtered);
+      })
+      .catch((err) => {
+        console.error("Error fetching users:", err);
+      });
+  }, [currentUser]);
+
+  return (
+    <div className="search-users-container">
+      {/* NAVBAR */}
+      <nav className="navbar px-5 py-5">
+        <ul className="navbar-nav w-100 d-flex flex-row gap-2">
+          <li className="nav-item">
+            <button className="btn btn-primary btn-sm" onClick={() => navigate(-1)}>
+              <i className="bi bi-arrow-left-circle me-1"></i> Return
+            </button>
+          </li>
+          <li className="nav-item">
+            <Link to="/homepage" className="btn btn-primary btn-sm">
+              <i className="bi bi-house-door-fill me-1" /> Home
+            </Link>
+          </li>
+          <li className="position-absolute start-50 translate-middle-x">
+            <img src={logo} alt="de LAB Salle" className="nav-logo mx-auto d-block" />
+          </li>
+          <li className="nav-item ms-auto">
+            <a href="account_page.html">
+              <img src={pfp} id="search-users-account" alt="Profile" />
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      {/* SEARCH BAR */}
+      <div className="container-fluid d-flex justify-content-center align-items-center w-100">
+        <div className="d-flex gap-2">
+          <input
+            type="search"
+            id="search-input"
+            className="txt-fld-wrapper px-2 py-2"
+            placeholder="Enter search keyword..."
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+          />
+          
+        </div>
+      </div>
+
+      {/* USERS TABLE */}
+      <div className="container-fluid py-4">
+        <h1 className="mb-0">All Users</h1>
+        <main className="row r1-main gx-6 d-flex justify-content-center">
+          <table className="table table-spacing fixed-table" data-user-data-container="true">
+            <thead>
+              <tr className="table-headers">
+                <th className="fixed-col text-center">NAME</th>
+                <th className="fixed-col text-center">ROLE</th>
+                <th className="fixed-col text-center">ID NUMBER</th>
+                <th className="fixed-col text-center">PROFILE LINK</th>
+              </tr>
+            </thead>
+            <tbody>
+              {allUsers
+                .filter(user =>
+                  user.name.toLowerCase().includes(searchInput.toLowerCase()) ||
+                  user.role.toLowerCase().includes(searchInput.toLowerCase()) ||
+                  user.idNumber.includes(searchInput)
+                )
+                .map((user, index) => (
+                  <tr key={index} className="table-data">
+                    <td className="text-center name">{user.name}</td>
+                    <td className="text-center role">{user.role}</td>
+                    <td className="text-center id-number">{user.idNumber}</td>
+                    <td className="text-center profile-link">
+                      <a href={user.profile}>
+                        <i className="bi bi-link text-black"></i>
+                      </a>
+                    </td>
+                  </tr>
+                ))
+              }
+
+              {allUsers.length > 0 &&
+                allUsers.filter(user =>
+                  user.name.toLowerCase().includes(searchInput.toLowerCase()) ||
+                  user.role.toLowerCase().includes(searchInput.toLowerCase()) ||
+                  user.idNumber.includes(searchInput)
+                ).length === 0 && (
+                  <tr>
+                    <td colSpan="4" className="text-center">No users found.</td>
+                  </tr>
+              )}
+            </tbody>
+          </table>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default SearchUsers;

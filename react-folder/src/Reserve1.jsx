@@ -104,6 +104,7 @@ function Reserve1() {
         setSelectedDate(data.date);
         setSelectedTime(data.timeSlot);
         setQty(data.qty);
+        setGroup(data.qty > 1);
 
         const currentUser = JSON.parse(sessionStorage.getItem('currentUser')) || {};
         const pendingData = {
