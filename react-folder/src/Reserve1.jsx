@@ -52,6 +52,15 @@ function Reserve1() {
       return setError("Please choose a time slot.");
     }
 
+    const selected = new Date(selectedDate);
+    const today = new Date();
+    const diffInDays = (selected - today) / (1000 * 60 * 60 * 24); //1 sec * mins * hr * day
+
+    if (diffInDays < 0 || diffInDays > 7) {
+      return setError("Please select a date within 7 days from today.");
+    }
+
+
     const qtyInt = parseInt(qty); // Validate quantity input of seats
     if (isNaN(qtyInt) || qtyInt < 1 || qtyInt > 5) {
       return setError('Quantity must be between 1 and 5.');
