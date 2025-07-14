@@ -6,6 +6,7 @@ import Homepage from "./Homepage.jsx"
 import Reserve1 from "./Reserve1.jsx";
 import Reserve2 from "./Reserve2.jsx";
 import ViewSlots from "./ViewSlots.jsx";
+import Account from "./AccountPage.jsx";
 import "./styles.css";
 
 function App() {
@@ -19,11 +20,13 @@ function App() {
         <Route path="/reserve-step1" element={<Reserve1 />} />
         <Route path="/reserve-step2" element={<Reserve2 />} />
         <Route path="/viewslots" element={<ViewSlots />} />
+        <Route path="/account" element={<Account />} />
+        <Route path="/account/:uid?" element={<Account />} />
+        <Route path="/account/:email?" element={<Account />} />
 
         {/*
         <Route path="/searchusers" element={<SearchUsers />} />
         <Route path="/reservationlog" element={<ReservationLog />} />
-        <Route path="/account" element={<Account />} />
         
         {/* add more routes/pages here 
         not sure with what i added yet*/}

@@ -68,7 +68,9 @@ router.get('/', async (req, res) => {
 router.get('/email/:email', async (req, res) => {
   try {
     const user = await User.findOne({ email: req.params.email });
-    if (!user) return res.status(404).json({ error: 'User not found' });
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
     res.json({ user });
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch user.' });
@@ -78,11 +80,30 @@ router.get('/email/:email', async (req, res) => {
 // GET user by ID
 router.get('/:id', async (req, res) => {
   try {
-    const user = await User.findById(req.params.id);
-    if (!user) return res.status(404).json({ error: 'User not found' });
+    const user = await User.findOne({ idNumber: req.params.id });
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
     res.json({ user });
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch user by ID.' });
+  }
+});
+
+// UPDATE user by school ID
+router.put('/:id', async (req, res) => {
+  try {
+    const updatedUser = await User.findOneAndUpdate(
+      { idNumber: req.params.id },
+      req.body,
+      { new: true }
+    );
+    if (!updatedUser) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    res.json({ user: updatedUser });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to update user.' });
   }
 });
 
@@ -94,7 +115,9 @@ router.put('/email/:email', async (req, res) => {
       req.body,
       { new: true }
     );
-    if (!updatedUser) return res.status(404).json({ error: 'User not found' });
+    if (!updatedUser) {
+      return res.status(404).json({ error: 'User not found' });
+    }
     res.json({ user: updatedUser });
   } catch (err) {
     res.status(500).json({ error: 'Failed to update user.' });
@@ -105,11 +128,27 @@ router.put('/email/:email', async (req, res) => {
 router.delete('/email/:email', async (req, res) => {
   try {
     const deletedUser = await User.findOneAndDelete({ email: req.params.email });
-    if (!deletedUser) return res.status(404).json({ error: 'User not found' });
+    if (!deletedUser) {
+      return res.status(404).json({ error: 'User not found' });
+    }
     res.json({ message: 'User deleted.' });
   } catch (err) {
     res.status(500).json({ error: 'Failed to delete user.' });
   }
 });
+
+// DELETE user by school ID
+router.delete('/:id', async (req, res) => {
+  try {
+    const deletedUser = await User.findOneAndDelete({ idNumber: req.params.id });
+    if (!deletedUser) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    res.json({ message: 'User deleted.' });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to delete user.' });
+  }
+});
+
 
 module.exports = router;

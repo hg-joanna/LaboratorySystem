@@ -54,12 +54,26 @@ router.get('/booked-seats', async (req, res) => {
   }
 });
 
+// GET reservation for specific user (school ID)
+router.get('/user/:schoolID', async (req, res) => {
+  try {
+    const reservation = await Reservation.find({ studentID: req.params.schoolID });
+    if (!reservation) {
+      return res.status(404).json({ error: 'The user ' + req.params.schoolID + ' has no reservations' });
+    }
+     res.json(reservation);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch reservation for the user ' + req.params.schoolID + '.' });
+  }
+});
 
 // GET reservation by reservationID
 router.get('/:reservationID', async (req, res) => {
   try {
     const reservation = await Reservation.findOne({ reservationID: req.params.reservationID });
-    if (!reservation) return res.status(404).json({ error: 'Reservation not found' });
+    if (!reservation) {
+      return res.status(404).json({ error: 'Reservation not found' });
+    }
     res.json(reservation);
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch reservation.' });
@@ -74,7 +88,9 @@ router.put('/:reservationID', async (req, res) => {
       req.body,
       { new: true }
     );
-    if (!updated) return res.status(404).json({ error: 'Reservation not found' });
+    if (!updated) {
+      return res.status(404).json({ error: 'Reservation not found' });
+    }
     res.json(updated);
   } catch (err) {
     res.status(500).json({ error: 'Failed to update reservation.' });
@@ -85,13 +101,27 @@ router.put('/:reservationID', async (req, res) => {
 router.delete('/:reservationID', async (req, res) => {
   try {
     const deleted = await Reservation.findOneAndDelete({ reservationID: req.params.reservationID });
-    if (!deleted) return res.status(404).json({ error: 'Reservation not found' });
+    if (!deleted) {
+      return res.status(404).json({ error: 'Reservation not found' });
+    }
     res.json({ message: 'Reservation deleted.' });
   } catch (err) {
     res.status(500).json({ error: 'Failed to delete reservation.' });
   }
 });
 
+// DELETE all reservations associated to a specific user (school ID)
+router.delete('/user/:schoolID', async (req, res) => {
+  try {
+    const deleted = await Reservation.deleteMany({ studentID: req.params.schoolID });
+    if (!deleted) {
+      return res.status(404).json({ error: 'The user ' + req.params.schoolID + ' does not have any reservations.' });
+    }
+    res.json({ message: 'All reservations for user ' + req.params.schoolID + ' has been sucessfully deleted.' });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to delete reservation for user ' + req.params.schoolID + '.' });
+  }
+});
 
 
 module.exports = router;
