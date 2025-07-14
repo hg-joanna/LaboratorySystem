@@ -21,6 +21,9 @@ const AccountPage = () => {
     // State for form data, separate from the main user object
     const [formData, setFormData] = useState([]);
 
+    // State for current user role
+    const [currentUserRole, loadCurrentUserRole] = useState([]);
+
     // State for loading and error status
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -46,6 +49,16 @@ const AccountPage = () => {
                 }
                 const userData = await userResponse.json();
                 setSelUser(userData);
+
+                // Fetch currently logged in user data from the API and populate the currently logged in user's role
+                const userRoleResponse = await fetch(`/api/users/${loggedInUserId}`);
+                if (!userRoleResponse.ok) {
+                    throw new Error('User not found.');
+                }
+                const userRoleData = await userRoleResponse.json();
+                loadCurrentUserRole({
+                    role: userRoleData.user.role
+                });
 
                 // Populate form with fetched user data
                 setFormData({
@@ -500,9 +513,13 @@ const AccountPage = () => {
                                         To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Manage lab reservations</strong>" button.
                                         <button type="button" className="btn-close" data-bs-dismiss="alert" aria-label="Close" id="dismiss_editLabReservationsNotice"></button>
                                     </div> */}
-                                    { isOwnProfile ? (
+                                    { isOwnProfile ? ( // "/reservationlog" should be able to manage your (current user, regardless of role) reservations
                                         <div className="d-grid gap-2 p-0">
                                             <Link to="/reservationlog" id="manage-lab-reservations-btn" className="btn btn-primary">Manage lab reservations</Link>
+                                        </div>
+                                    ) : currentUserRole.role === "labtech" ? ( // "/reservationlog/<school ID number of other user's reservation to manage>" should be able to manage other user's reservations (if you're a lab technician)
+                                        <div className="d-grid gap-2 p-0"> 
+                                            <Link to={`/reservationlog/${formData.idNumber}`} id="manage-lab-reservations-btn" className="btn btn-primary">Manage this user's lab reservations</Link>
                                         </div>
                                     ) : null }
                                 
