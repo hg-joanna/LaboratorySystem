@@ -25,7 +25,7 @@ function SearchUsers() {
           .filter(user => user.idNumber !== currentUser.idNumber)
           .map(user => ({
             ...user,
-            profile: `/users/${encodeURIComponent(user.email)}`
+            profile: `/account/${encodeURIComponent(user.idNumber)}`
           }));
         setAllUsers(filtered);
       })
@@ -53,9 +53,9 @@ function SearchUsers() {
             <img src={logo} alt="de LAB Salle" className="nav-logo mx-auto d-block" />
           </li>
           <li className="nav-item ms-auto">
-            <a href="account_page.html">
+            <Link to="/account">
               <img src={pfp} id="search-users-account" alt="Profile" />
-            </a>
+            </Link>
           </li>
         </ul>
       </nav>
