@@ -12,6 +12,7 @@ const AccountPage = () => {
     const [selUser, setSelUser] = useState([]);
     const [userReservations, setUserReservations] = useState([]);
     const [isEditMode, setIsEditMode] = useState(false);
+    const [isAccountDeleted, setIsAccountDeleted] = useState(false);
     const navigate = useNavigate();
 
     // State for form data, separate from the main user object
@@ -96,6 +97,21 @@ const AccountPage = () => {
         }));
     };
 
+    // For deleting the account
+    const handleDeleteAccount = async () => {
+        try {
+            const responseDeleteAssocReservations = await fetch(`/api/reservations/user/${formData.idNumber}`, { method: "DELETE" });
+            if (!responseDeleteAssocReservations.ok) throw new Error("Failed to delete reservations associated to the account that's about to get deleted.");
+
+            const responseDeleteAccount = await fetch(`/api/users/${formData.idNumber}`, { method: "DELETE" });
+            if (!responseDeleteAccount.ok) throw new Error("Failed to delete account.");
+
+            setIsAccountDeleted(true);
+        } catch (err) {
+            setError(err.message + " DETAILS: " + err.stack);
+        }
+    };
+
     // For resetting the form data when the user decides to cancel all their changes
     const resetFormData = () => {
         setFormData({
@@ -140,12 +156,38 @@ const AccountPage = () => {
         }
     }, []);
 
+    // For deleting the account
+    useEffect(() => {
+        if (isAccountDeleted) {
+            const timer = setTimeout(() => {
+                navigate("/login");
+            }, 5000);
+            return () => clearTimeout(timer);
+        }
+    }, [isAccountDeleted, navigate]);
+
     // Email link to send error message to site owner (my DLSU email)
     let mailtoLink;
     if(error && error.split(" DETAILS: ")[1] !== "") {
         mailtoLink = `mailto:marr_salcedo@dlsu.edu.ph?subject=A/an "${error.split(" DETAILS: ")[0]}" error on the account page&body=The account page has encountered an error here is the stack trace: ${error.split(" DETAILS: ")[1]}`;
     } else if (error) {
         mailtoLink = `mailto:marr_salcedo@dlsu.edu.ph?subject=A/an "${error.split(" DETAILS: ")[0]}" error on the account page&body=The account page has encountered an error. Unfortunately a stack trace cannot be provided as the webpage fails or did not generate one.`;
+    }
+
+    if (isAccountDeleted) {
+        return (
+            <div className="account-page-bg container-fluid px-5 py-5">
+                <div className="card p-3 mb-3">
+                    <div className="text-center">
+                        <img id="org-logo" src={orglogo} alt="De Lab Salle Logo" className="img-fluid my-3 logo col-md-1"></img>
+                        <h3 className="mb-2 fw-bold">Farewell, {formData.name}</h3>
+                        <p className="mb-2 lead">We extend our deepest gratitude for allowing De Lab Salle to be part of your journey<br></br>in reserving you a lab for your academic needs.</p>
+                        <p className="mb-1">Your account has been successfully deleted, but your memories with us remain.</p>
+                        <p className="small text-muted">You will be redirected to the login page shortly. We hope to see you again soon!</p>
+                    </div>
+                </div>
+            </div>
+        );
     }
 
     return (
@@ -396,14 +438,14 @@ const AccountPage = () => {
                         <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div className="modal-body">
-                        <h6><strong>Are you sure you want to delete your account?</strong></h6>
-                        Once you've deleted your account, it will be permanently deleted. <strong className="text-danger">THIS CANNOT BE UNDONE.</strong>
+                        <h6 className="text-danger"><strong>Are you sure you want to delete your account?</strong></h6>
+                        Once you've deleted your account and its associated reservations, it will be permanently deleted. <strong className="text-danger">THIS CANNOT BE UNDONE.</strong>
                         <br></br>
                         <br></br>
                         You will automatically log out after you have deleted your account.
                     </div>
                     <div className="modal-footer">
-                        <button type="button" className="btn btn-danger rounded-5" data-bs-dismiss="modal" id="deleteAcc-button">Yes</button>
+                        <button type="button" className="btn btn-danger rounded-5" data-bs-dismiss="modal" id="deleteAcc-button" onClick={() => handleDeleteAccount()}>Yes</button>
                         <button type="button" className="btn btn-primary" data-bs-dismiss="modal">No</button>
                     </div>
                 </div>

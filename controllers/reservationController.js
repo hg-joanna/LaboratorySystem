@@ -77,10 +77,10 @@ router.delete('/:reservationID', async (req, res) => {
   }
 });
 
-// DELETE all reservations for a specific user (school ID)
+// DELETE all reservations associated to a specific user (school ID)
 router.delete('/user/:schoolID', async (req, res) => {
   try {
-    const deleted = await Reservation.findOneAndDelete({ studentID: req.params.schoolID });
+    const deleted = await Reservation.deleteMany({ studentID: req.params.schoolID });
     if (!deleted) return res.status(404).json({ error: 'The user ' + req.params.schoolID + ' does not have any reservations.' });
     res.json({ message: 'All reservations for user ' + req.params.schoolID + ' has been sucessfully deleted.' });
   } catch (err) {
