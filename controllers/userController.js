@@ -13,6 +13,11 @@ router.post('/', async (req, res) => {
       return res.status(409).json({ error: 'Email already registered.' });
     }
 
+    const existingIdNumber = await User.findOne({ idNumber });
+    if (existingIdNumber) {
+      return res.status(409).json({ error: 'ID number already registered.' }); 
+    }
+
     const newUser = new User({ email, password, role, idNumber });
     const savedUser = await newUser.save(); //Save to database
 
