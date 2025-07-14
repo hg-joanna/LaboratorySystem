@@ -56,7 +56,13 @@ function ViewSlots() {
             setUnavailableSeats(bookedData.bookedSeats);
 
             if (bookedData.bookedSeats.length === 0) {
-                alert('All seats are available!');
+                const availableSeatsModal = document.getElementById('availabilityModal');
+                if (availableSeatsModal){
+                    import('bootstrap').then(({ Modal }) => {
+                        const modal = new Modal(availableSeatsModal);
+                        modal.show();
+                    });
+                }
             }
         
         } catch (err) {
@@ -99,6 +105,16 @@ function ViewSlots() {
             });
         }
     }, [unavailableSeats]);
+
+    //For seat a
+    useEffect(() => {
+        const modalTrigger = document.getElementById('helpModal');
+        if (modalTrigger) {
+        import('bootstrap').then(({ Modal }) => {
+            new Modal(modalTrigger);
+        });
+        }
+    }, []);
 
   return (
     <div>
@@ -274,6 +290,24 @@ function ViewSlots() {
                 </div>
                 <div className="modal-body">
                 This page allows you to view the seating availability of a specific lab, given a date an time.
+                </div>
+                <div className="modal-footer">
+                <button type="button" className="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        {/* All seats available Modal */}
+        <div className="modal fade" id="availabilityModal" tabIndex="-1" aria-labelledby="availabilityModalLabel" aria-hidden="true">
+            <div className="modal-dialog modal-dialog-scrollable">
+            <div className="modal-content">
+                <div className="modal-header">
+                <h1 className="modal-title fs-5" id="helpModalLabel">View Slots Announcement</h1>
+                <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div className="modal-body">
+                All seats are currently available for this time slot.
                 </div>
                 <div className="modal-footer">
                 <button type="button" className="btn btn-primary" data-bs-dismiss="modal">OK</button>
