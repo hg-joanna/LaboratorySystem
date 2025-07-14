@@ -8,6 +8,7 @@ import Reserve2 from "./Reserve2.jsx";
 import ViewSlots from "./ViewSlots.jsx";
 import Account from "./AccountPage.jsx";
 import SearchUsers from "./SearchUsers.jsx";
+import ReservationLog from "./ReservationLog.jsx";
 import "./styles.css";
 
 function App() {
@@ -24,7 +25,7 @@ function App() {
         <Route path="/account" element={<Account />} />
         <Route path="/account/:uid?" element={<Account />} />
         <Route path="/account/:email?" element={<Account />} />
-        
+        <Route path="/reservationLog" element={<ReservationLog />} />
         <Route path="/searchusers" element={<SearchUsers />} />
 
       </Routes>
