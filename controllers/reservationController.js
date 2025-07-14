@@ -5,10 +5,9 @@ const Reservation = require('../models/Reservation');
 // CREATE a reservation
 router.post('/', async (req, res) => {
   try {
-    // Generate reservationId based on date filed
     const reservationData = {
       ...req.body,
-      reservationID: req.body.reservationID || `RSV${Date.now()}`
+      reservationID: req.body.reservationID || `RSV-${Date.now()}`
     };
 
     const newReservation = new Reservation(reservationData);
@@ -18,6 +17,7 @@ router.post('/', async (req, res) => {
     res.status(500).json({ error: 'Failed to create reservation.' });
   }
 });
+
 
 // GET all reservations
 router.get('/', async (req, res) => {
