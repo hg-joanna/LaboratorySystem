@@ -88,5 +88,115 @@
     "qty": 2,
     "selectedSeats": ["31", "32"],
     "anonymous": 0
+  },
+  {
+    "reservationID": "RSV1752969600000",
+    "studentID": "12345678",
+    "labNo": "G404",
+    "date": "2025-07-17",
+    "timeSlot": "08:00 AM - 08:30 AM",
+    "qty": 1,
+    "selectedSeats": ["1"],
+    "anonymous": 0
+  },
+  {
+    "reservationID": "RSV1752969600000",
+    "studentID": "12241350",
+    "labNo": "G404",
+    "date": "2025-07-24",
+    "timeSlot": "09:00 AM - 09:30 AM",
+    "qty": 2,
+    "selectedSeats": ["33", "34"],
+    "anonymous": 0
+  },
+  {
+    "reservationID": "RSV1753056000001",
+    "studentID": "23456789",
+    "labNo": "G302A",
+    "date": "2025-07-18",
+    "timeSlot": "10:00 AM - 10:30 AM",
+    "qty": 2,
+    "selectedSeats": ["5", "6"],
+    "anonymous": 1
+  },
+  {
+    "reservationID": "RSV1753228800003",
+    "studentID": "45678901",
+    "labNo": "G211",
+    "date": "2025-07-20",
+    "timeSlot": "03:00 PM - 03:30 PM",
+    "qty": 3,
+    "selectedSeats": ["20", "21", "22"],
+    "anonymous": 0
+  },
+  {
+    "reservationID": "RSV1753488000006",
+    "studentID": "78901234",
+    "labNo": "G302A",
+    "date": "2025-07-23",
+    "timeSlot": "02:30 PM - 03:00 PM",
+    "qty": 2,
+    "selectedSeats": ["25", "26"],
+    "anonymous": 0
+  },
+  {
+    "reservationID": "RSV1753401600005",
+    "studentID": "67890123",
+    "labNo": "G404",
+    "date": "2025-07-22",
+    "timeSlot": "11:00 AM - 11:30 AM",
+    "qty": 1,
+    "selectedSeats": ["15"],
+    "anonymous": 1
+  },
+  {
+    "reservationID": "RSV1753660800008",
+    "studentID": "90123456",
+    "labNo": "G211",
+    "date": "2025-07-23",
+    "timeSlot": "12:00 PM - 12:30 PM",
+    "qty": 2,
+    "selectedSeats": ["10", "11"],
+    "anonymous": 1
+  },
+  {
+    "reservationID": "RSV1753747200009",
+    "studentID": "90123456",
+    "labNo": "G210",
+    "date": "2025-07-23",
+    "timeSlot": "04:00 PM - 04:30 PM",
+    "qty": 1,
+    "selectedSeats": ["23"],
+    "anonymous": 0
+  },
+  {
+    "reservationID": "RSV1753833600010",
+    "studentID": "1245789",
+    "labNo": "G404",
+    "date": "2025-07-24",
+    "timeSlot": "01:30 PM - 02:00 PM",
+    "qty": 3,
+    "selectedSeats": ["35", "36", "37"],
+    "anonymous": 0
+  },
+  {
+    "reservationID": "RSV1754006400012",
+    "studentID": "1245789",
+    "labNo": "G302B",
+    "date": "2025-07-21",
+    "timeSlot": "05:00 PM - 05:30 PM",
+    "qty": 2,
+    "selectedSeats": ["28", "29"],
+    "anonymous": 0
+  },
+  {
+    "reservationID": "RSV1754092800013",
+    "studentID": "12345678",
+    "labNo": "G211",
+    "date": "2025-07-17",
+    "timeSlot": "11:30 AM - 12:00 PM",
+    "qty": 1,
+    "selectedSeats": ["8"],
+    "anonymous": 0
   }
 ]
