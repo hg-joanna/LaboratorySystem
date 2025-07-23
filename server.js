@@ -1,14 +1,11 @@
 const express = require('express');
 const mongoose = require('mongoose');
-const path = require('path');
 const cors = require('cors');
 const app = express();
 
 // middleware
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public'))); // Serve static frontend from "public" folder
-
 // Routes
 const userController = require('./controllers/userController');
 app.use('/api/users', userController);
