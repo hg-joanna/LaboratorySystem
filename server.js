@@ -19,7 +19,7 @@ app.use(session({
   cookie: {
     maxAge: 0,           // Default (will be conditionally set in login)
     httpOnly: true,
-    sameSite: 'lax'      // Or 'none' if you're using HTTPS and cross-site cookies
+    sameSite: 'lax'
   }
 }));
 
