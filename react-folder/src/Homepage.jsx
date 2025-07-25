@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./styles.css"; // your custom CSS
 import "bootstrap/dist/css/bootstrap.min.css"; // Bootstrap 5
 import "bootstrap-icons/font/bootstrap-icons.css"; // Bootstrap icons
@@ -7,6 +7,8 @@ import homepagesmiski from './images/homepage_smiski.png';
 import pfp from './images/pfp.jpg';
 
 function Homepage() {
+
+    const navigate = useNavigate();
 
     function userView(){
         const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
@@ -22,6 +24,22 @@ function Homepage() {
         }
     }
 
+    //handle logouts (session cookie removal)
+    const handleLogout = async () => {
+        try {
+            await fetch("/api/users/logout", {
+                method: "POST",
+                credentials: "include",
+            });
+
+            sessionStorage.removeItem("isLoggedIn");
+            sessionStorage.removeItem("currentUser");
+            navigate("/login");
+        } catch (error) {
+            console.error("Logout failed:", error);
+        }
+    };
+
 
     return(
     <div id = "homepagebg">
@@ -30,7 +48,8 @@ function Homepage() {
             <div className="homepage-header-left">
                 {/*TODO: Add "Student" or "Lab Technician" */}
                 <p id="role-view"> {userView()} View</p>
-                <Link to="/login" id="logout-link">Log Out</Link>
+                {/*TODO: fix style sori*/}
+                <button onClick={handleLogout} id="logout-link" className="btn btn-link p-0">Log Out</button>
             </div>
 
             <div>

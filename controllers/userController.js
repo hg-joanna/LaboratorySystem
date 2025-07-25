@@ -30,7 +30,7 @@ router.post('/', async (req, res) => {
 
 // LOGIN user
 router.post('/login', async (req, res) => {
-  const { email, password } = req.body; // Extract email and password from request body
+  const { email, password, rememberMe } = req.body;
 
   try {
     const users = await User.find();
@@ -48,11 +48,56 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ message: "Incorrect email or password" });
     }
 
-    res.status(200).json({ user }); // Return user data on successful login
+    // Set session user data
+    req.session.user = {
+      id: user._id,
+      email: user.email,
+      role: user.role,
+    };
+
+    if (rememberMe) {
+    // User chose to be remembered — set new 3-week session
+    req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 21; // 3 weeks
+    req.session.remembered = true;
+    req.session.emailToRemember = email;
+  } else {
+    // User did not check rememberMe — but still keep the long session if one exists
+    if (req.session.emailToRemember) {
+      req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 21; // continue the original 3-week duration
+      req.session.remembered = true;
+    } else {
+      // No remembered session — regular temporary session
+      req.session.cookie.expires = false;
+      req.session.remembered = false;
+    }
+  }
+
+    res.status(200).json({ user });
+
   } catch (err) {
     res.status(500).json({ message: "Server error" });
   }
 });
+
+// CHECK if session exists (for "Remember Me" auto-login)
+router.get('/session', (req, res) => {
+  if (req.session.user) {
+    return res.status(200).json({ loggedIn: true, user: req.session.user });
+  } else {
+    return res.status(200).json({ loggedIn: false });
+  }
+});
+
+
+// LOGOUT user - without removing cookie
+router.post('/logout', (req, res) => {
+  req.session.destroy(err => {
+    if (err) 
+      return res.status(500).json({ message: "Logout failed" });
+    res.status(200).json({ message: "Logged out" });
+  });
+});
+
 
 // GET all users
 router.get('/', async (req, res) => {

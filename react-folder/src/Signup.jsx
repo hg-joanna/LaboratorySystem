@@ -65,7 +65,6 @@ const Signup = () => {
 
       navigate("/login"); // Redirect to login page
     } catch (err) {
-      console.error("Signup error:", err);
       setError("Failed to sign up. Please try again.");
     }
   };
@@ -147,18 +146,6 @@ const Signup = () => {
               />
               <label htmlFor="isstudent" className="me-3">
                 Student
-              </label>
-
-              <input
-                type="radio"
-                id="islabtech"
-                name="role"
-                value="labtech"
-                checked={role === "labtech"}
-                onChange={() => handleRoleChange("labtech")}
-              />
-              <label htmlFor="islabtech" className="mb-0">
-                Lab Technician
               </label>
             </div>
 

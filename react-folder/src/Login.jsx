@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 // Styling and image imports
@@ -13,7 +13,20 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
+
   const navigate = useNavigate();
+  
+  // Check session on page load (pre-fill data if it exists)
+  useEffect(() => {
+  const storedEmail = localStorage.getItem("rememberedEmail");
+
+  if (storedEmail) {
+    setEmail(storedEmail);
+    setRememberMe(true); // show checkbox as checked
+  }
+}, []);
+
 
   // Function to handle login submission (form)
   const handleLogin = async (e) => {
@@ -23,9 +36,10 @@ const Login = () => {
   try {
     // Send json data to backend -> userController.js -> /login
     const response = await fetch("/api/users/login", {
-      method: "POST",
+      method: "POST", 
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
+      credentials: 'include', //store session cookie
+      body: JSON.stringify({ email, password, rememberMe }),
     });
 
     const result = await response.json();
@@ -45,6 +59,14 @@ const Login = () => {
     // Success in logging in -> sends to session storage and navigates to homepage
     sessionStorage.setItem("isLoggedIn", "true");
     sessionStorage.setItem("currentUser", JSON.stringify(result.user));
+
+      //store email information to be prefilled next time -> password still inputted
+    if (rememberMe) {
+      localStorage.setItem("rememberedEmail", email);
+    } else {
+      //do nothing if not checked
+    }
+
     navigate("/homepage");
   } catch (err) {
     setLoginError("Login failed. Please try again.");
@@ -95,7 +117,14 @@ const Login = () => {
 
             {/* Remember Me */}
             <div className="d-flex align-items-center w-75 mx-auto pb-1 medium text-muted mb-3">
-              <input type="checkbox" id="remember" className="me-2 custom-checkbox" />
+              <input
+                type="checkbox"
+                id="remember"
+                className="me-2 custom-checkbox"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+              />
+
               <label htmlFor="remember" className="mb-0">Remember Me</label>
             </div>
 
