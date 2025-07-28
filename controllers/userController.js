@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const User = require('../models/User');
+const bcrypt = require('bcrypt');
 
 // CREATE a new user (Sign up)
 router.post('/', async (req, res) => {
@@ -39,12 +40,15 @@ router.post('/login', async (req, res) => {
       return res.status(404).json({ message: "No users found" });
     }
 
-    const user = users.find(u => u.email === email);
+    const user = await User.findOne({ email });
     if (!user) {
       return res.status(404).json({ message: "No users found" });
     }
 
-    if (user.password !== password) {
+    //Compare stored hash password and input password
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (!isMatch) {
       return res.status(401).json({ message: "Incorrect email or password" });
     }
 
@@ -56,20 +60,20 @@ router.post('/login', async (req, res) => {
     };
 
     if (rememberMe) {
-    // User chose to be remembered — set new 3-week session
-    req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 21; // 3 weeks
-    req.session.remembered = true;
-    req.session.emailToRemember = email;
-  } else {
-    // User did not check rememberMe — but still keep the long session if one exists
-    if (req.session.emailToRemember) {
-      req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 21; // continue the original 3-week duration
+    // Chose to be remembered: Start 3 week timer countdown
+      req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 21; // 3 weeks
       req.session.remembered = true;
-    } else {
-      // No remembered session — regular temporary session
-      req.session.cookie.expires = false;
-      req.session.remembered = false;
-    }
+      req.session.emailToRemember = email;
+  } else {
+      // Didn't choose to be remembered: Let existing countdown continue
+      if (req.session.emailToRemember) {
+        // continue the original 3 week countdown: maxAge is already set previously
+        req.session.remembered = true;
+      } else {
+        // No remembered session so regular session
+        req.session.cookie.expires = false;
+        req.session.remembered = false;
+      }
   }
 
     res.status(200).json({ user });
@@ -79,9 +83,9 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// CHECK if session exists (for "Remember Me" auto-login)
+// CHECK if session exists (for "Remember Me" pre-fill of user email)
 router.get('/session', (req, res) => {
-  if (req.session.user) {
+  if (req.session.user) { 
     return res.status(200).json({ loggedIn: true, user: req.session.user });
   } else {
     return res.status(200).json({ loggedIn: false });
