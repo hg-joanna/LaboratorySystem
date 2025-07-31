@@ -43,16 +43,31 @@ function Reserve2() {
         if (currentUser.role === 'student')
             setStudentID(currentUser.idNumber);
 
-        // Fetch booked seats
-        fetch(`/api/reservations/booked-seats?lab=${pending.labNo}&date=${pending.date}&time=${pending.timeSlot}`)
-            .then(res => res.json())
-            .then(data => {
-                const seats = data.bookedSeats;
-                // Make sure previously selected seats are still available to select again
-                const filtered = seats.filter(seat => !pending.selectedSeats.includes(seat.seatNo)); // Only keep seats not in the current reservation's selectedSeats
+
+        const viewAvailability = async () => {
+
+            try{
+                // Fetch booked seats
+                const res = await fetch(`/api/reservations/booked-seats?lab=${pending.labNo}&date=${pending.date}&time=${pending.timeSlot}`)
+                const bookedData = await res.json(); 
+                const seats = bookedData.bookedSeats;
+                const filtered = seats.filter(seat => !pending.selectedSeats.includes(seat.seatNo));
                 setUnavailableSeats(filtered);
-            })
-            .catch(err => console.error('Error loading booked seats:', err));
+
+            }
+            catch (err) {
+                console.log(err);
+                setError("Error fetching seats");
+            }
+
+        };
+
+        viewAvailability();
+
+        // refresh periodically
+        const refreshTime = setInterval(viewAvailability, 3000); // 3 secs
+        return () => clearInterval(refreshTime);
+
     }, [navigate]);
 
     // looping of seats for the html
