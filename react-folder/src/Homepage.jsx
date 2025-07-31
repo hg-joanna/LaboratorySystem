@@ -22,6 +22,11 @@ function Homepage() {
         {
             return 'Lab Tech';
         }
+
+        else if (currentUser.role === 'admin')
+        {
+            return 'Admin';
+        }
     }
 
     //handle logouts (session cookie removal)

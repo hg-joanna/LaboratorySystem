@@ -38,6 +38,16 @@ function ViewSlots() {
     }
 
     const viewAvailability = async () => {
+
+        const selected = new Date(selectedDate);
+        const today = new Date();
+        const diffInDays = (selected - today) / (1000 * 60 * 60 * 24); //1 sec * mins * hr * day
+
+        if (diffInDays < 0 || diffInDays > 7) {
+            return setError("Please select a date within 7 days from today.");
+        }
+
+
         setError(''); // Reset error message
         if (!selectedLab) {
             return setError("Please select a lab.");
@@ -48,6 +58,8 @@ function ViewSlots() {
         else if (!selectedTime) {
             return setError("Please choose a time slot.");
         }
+ 
+
 
         try {
             const res = await fetch(`/api/reservations/booked-seats?lab=${selectedLab}&date=${selectedDate}&time=${selectedTime}`)

@@ -24,7 +24,7 @@ function Reserve2() {
     // reservation - get details and then store in session
     useEffect(() => {
         const pending = JSON.parse(sessionStorage.getItem('pendingReservation'));
-        const user = JSON.parse(sessionStorage.getItem('currentUser'));
+        const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
 
         if (!pending) {
             alert("No reservation details found. Please start again.");
@@ -37,10 +37,11 @@ function Reserve2() {
         setSelectedTime(pending.timeSlot);
         setQty(pending.qty);
         setSelectedSeats(pending.selectedSeats || []); 
-        setCurrentUser(user);
+        setCurrentUser(currentUser);
 
-        if (user.role === 'student')
-            setStudentID(user.idNumber);
+        // to save in confirmation modal
+        if (currentUser.role === 'student')
+            setStudentID(currentUser.idNumber);
 
         // Fetch booked seats
         fetch(`/api/reservations/booked-seats?lab=${pending.labNo}&date=${pending.date}&time=${pending.timeSlot}`)
@@ -97,7 +98,7 @@ function Reserve2() {
             return false;
         }
 
-        if (currentUser.role === 'labtech' && studentID === null){
+        if ((currentUser.role === 'labtech' || currentUser.role === 'admin') && studentID === null){
             setError("Enter the student's ID Number.");
             return false;
         }
@@ -181,7 +182,7 @@ function Reserve2() {
     // student id form box for the lab tech
     let labtechStudentID = null;
 
-    if (currentUser.role === 'labtech')
+    if (currentUser.role === 'labtech' || currentUser.role === 'admin')
     {
         labtechStudentID = (
             <div className="details-id">
