@@ -31,58 +31,72 @@ function ViewSlots() {
 
         for(let j = 0; j < 10; j++)
         {
-            const seat_no = i * 10 + j;
+            const seat_no = i * 10 + j + 1;
             seat_row.push(seat_no);
         }
         seat_plan.push(seat_row);
     }
 
-    const viewAvailability = async () => {
+    useEffect(() => {
 
         const selected = new Date(selectedDate);
         const today = new Date();
         const diffInDays = (selected - today) / (1000 * 60 * 60 * 24); //1 sec * mins * hr * day
 
         if (diffInDays < 0 || diffInDays > 7) {
-            return setError("Please select a date within 7 days from today.");
+            setError("Please select a date within 7 days from today.");
+            return;
         }
 
-
-        setError(''); // Reset error message
-        if (!selectedLab) {
-            return setError("Please select a lab.");
-        } 
-        else if (!selectedDate) {
-            return setError("Please choose a date.");
+        if (!selectedDate) {
+            setError("Please choose a date.");
+            return;
         } 
         else if (!selectedTime) {
-            return setError("Please choose a time slot.");
+            setError("Please choose a time slot.");
+            return;
         }
- 
+        else if (!selectedLab) {
+            setError("Please select a lab.");
+            return;
+        } 
+
+        setError(''); // Reset error message
 
 
-        try {
-            const res = await fetch(`/api/reservations/booked-seats?lab=${selectedLab}&date=${selectedDate}&time=${selectedTime}`)
-            const bookedData = await res.json();
-            console.log(bookedData);
-            setUnavailableSeats(bookedData.bookedSeats);
+        const viewAvailability = async () => {
 
-            if (bookedData.bookedSeats.length === 0) {
-                const availableSeatsModal = document.getElementById('availabilityModal');
-                if (availableSeatsModal){
-                    import('bootstrap').then(({ Modal }) => {
-                        const modal = new Modal(availableSeatsModal);
-                        modal.show();
-                    });
-                }
+            try {
+                const res = await fetch(`/api/reservations/booked-seats?lab=${selectedLab}&date=${selectedDate}&time=${selectedTime}`)
+                const bookedData = await res.json();
+                console.log(bookedData);
+                setUnavailableSeats(bookedData.bookedSeats);
+
+                // if (bookedData.bookedSeats.length === 0) {
+                //     const availableSeatsModal = document.getElementById('availabilityModal');
+                //     if (availableSeatsModal){
+                //         import('bootstrap').then(({ Modal }) => {
+                //             const modal = new Modal(availableSeatsModal);
+                //             modal.show();
+                //         });
+                //     }
+                // }
+            
+            } catch (err) {
+                console.log(err);
+                setError("Error fetching seats");
             }
-        
-        } catch (err) {
-            console.log(err);
-            setError("Error fetching seats");
-        }
 
-  };
+        };
+
+        viewAvailability();
+
+        // refresh periodically
+        const refreshTime = setInterval(viewAvailability, 3000); // 3 secs
+        return () => clearInterval(refreshTime);
+
+    }, [selectedDate, selectedTime, selectedLab]);
+
 
     //For Help Modal
     useEffect(() => {
@@ -187,7 +201,6 @@ function ViewSlots() {
                         </div>
                     </div>
 
-                    <div className="enter"><button type="button" className ="enter_button" onClick={viewAvailability}>Enter</button></div>
 
                     {error && <div className="mt-3 alert alert-danger">{error}</div>}
 
@@ -310,7 +323,7 @@ function ViewSlots() {
             </div>
         </div>
 
-        {/* All seats available Modal */}
+        {/* All seats available Modal 
         <div className="modal fade" id="availabilityModal" tabIndex="-1" aria-labelledby="availabilityModalLabel" aria-hidden="true">
             <div className="modal-dialog modal-dialog-scrollable">
             <div className="modal-content">
@@ -327,6 +340,7 @@ function ViewSlots() {
             </div>
             </div>
         </div>
+        */}
     
     </div>
   );

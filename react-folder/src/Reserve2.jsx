@@ -63,7 +63,7 @@ function Reserve2() {
 
         for(let j = 0; j < 10; j++)
         {
-            const seat_no = i * 10 + j;
+            const seat_no = i * 10 + j + 1;
             seat_row.push(seat_no);
         }
         seat_plan.push(seat_row);
@@ -98,7 +98,7 @@ function Reserve2() {
             return false;
         }
 
-        if ((currentUser.role === 'labtech' || currentUser.role === 'admin') && studentID === null){
+        if ((currentUser.role === 'labtech' || currentUser.role === 'admin') && !studentID){
             setError("Enter the student's ID Number.");
             return false;
         }
@@ -392,7 +392,7 @@ function Reserve2() {
                 <strong>Date: </strong> {selectedDate} <br />
                 <strong>Timeslot: </strong> {selectedTime} <br />
                 <strong>Qty: </strong> {qty} <br />
-                <strong>Selected Seats: </strong> {selectedSeats.join(', ')} <br /><br />
+                <strong>Selected Seats: </strong> {selectedSeats.map(seat => seat.toString().padStart(2, '0')).join(', ')} <br /><br />
                 <i>Please arrive on time for your scheduled reservation. Late arrivals may result to cancellation of slots.</i>
                 </div>
                 <div className="modal-footer">
