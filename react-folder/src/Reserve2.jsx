@@ -1,4 +1,4 @@
-import { useNavigate, Link, useSearchParams} from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import logo from './images/logo.png'; 
 
@@ -14,15 +14,18 @@ function Reserve2() {
     const [qty, setQty] = useState(1);
     const [studentID, setStudentID] = useState('');
     const [anonymous, setAnonymous] = useState(false);
+    const [currentUser, setCurrentUser] = useState('');
 
-    const [searchParams] = useSearchParams();
-    const editingResId = searchParams.get('resId'); 
+    //const [searchParams] = useSearchParams();
+    //const editingResId = searchParams.get('resId'); 
 
     const [error, setError] = useState('');
 
-    // reservation
+    // reservation - get details and then store in session
     useEffect(() => {
         const pending = JSON.parse(sessionStorage.getItem('pendingReservation'));
+        const user = JSON.parse(sessionStorage.getItem('currentUser'));
+
         if (!pending) {
             alert("No reservation details found. Please start again.");
             navigate('/reserve-step1'); 
@@ -34,6 +37,10 @@ function Reserve2() {
         setSelectedTime(pending.timeSlot);
         setQty(pending.qty);
         setSelectedSeats(pending.selectedSeats || []); 
+        setCurrentUser(user);
+
+        if (user.role === 'student')
+            setStudentID(user.idNumber);
 
         // Fetch booked seats
         fetch(`/api/reservations/booked-seats?lab=${pending.labNo}&date=${pending.date}&time=${pending.timeSlot}`)
@@ -45,9 +52,9 @@ function Reserve2() {
                 setUnavailableSeats(filtered);
             })
             .catch(err => console.error('Error loading booked seats:', err));
-    }, []);
+    }, [navigate]);
 
-    // looping of seats
+    // looping of seats for the html
     const seat_plan = [];
     for(let i = 0; i < 4; i++)
     {
@@ -90,13 +97,8 @@ function Reserve2() {
             return false;
         }
 
-        if (!studentID.trim()) {
-            setError('Please enter your ID number.');
-            return false;
-        }
-
-        if (currentUser.role === 'student' && studentID !== currentUser.idNumber){
-            setError('Your student ID number does not match.');
+        if (currentUser.role === 'labtech' && studentID === null){
+            setError("Enter the student's ID Number.");
             return false;
         }
 
@@ -175,6 +177,41 @@ function Reserve2() {
     };
 
 
+
+    // student id form box for the lab tech
+    let labtechStudentID = null;
+
+    if (currentUser.role === 'labtech')
+    {
+        labtechStudentID = (
+            <div className="details-id">
+                <div>ID NUMBER:</div>
+                <div className = "details-id-form">
+                    <input
+                        type="number"
+                        id="id_number_form"
+                        className="form-control"
+                        aria-describedby="id-number"
+                        value = {studentID}
+                        onChange={e => setStudentID(e.target.value)}
+                        placeholder="Enter ID Number (12xxxxxx)"
+                        required
+                    />
+                </div>
+            </div>
+        );
+    }
+    else 
+    {
+        labtechStudentID = (
+            
+            <div className="details-id">
+
+            </div>
+        );
+    }
+    
+            
     return (
     <div>
         <div className="reserve1-container">
@@ -298,21 +335,8 @@ function Reserve2() {
                         <div>NO. OF SEAT/S<div className = "white_box">{qty}</div></div>  
                     </div>
                     
-                    <div className="details-id">
-                        <div>ID NUMBER:</div>
-                        <div className = "details-id-form">
-                            <input
-                                type="number"
-                                id="id_number_form"
-                                className="form-control"
-                                aria-describedby="id-number"
-                                value = {studentID}
-                                onChange={e => setStudentID(e.target.value)}
-                                placeholder="Enter ID Number (12xxxxxx)"
-                                required
-                            />
-                        </div>
-                    </div>
+
+                    {labtechStudentID}
 
                     <div className = "details-checkbox">
                         <div className="form-check">
