@@ -21,9 +21,6 @@ const AccountPage = () => {
     // State for form data, separate from the main user object
     const [formData, setFormData] = useState([]);
 
-    // State for current user role
-    const [currentUserRole, loadCurrentUserRole] = useState([]);
-
     // State for loading and error status
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -50,16 +47,6 @@ const AccountPage = () => {
                 const userData = await userResponse.json();
                 setSelUser(userData);
 
-                // Fetch currently logged in user data from the API and populate the currently logged in user's role
-                const userRoleResponse = await fetch(`/api/users/${loggedInUserId}`);
-                if (!userRoleResponse.ok) {
-                    throw new Error('User not found.');
-                }
-                const userRoleData = await userRoleResponse.json();
-                loadCurrentUserRole({
-                    role: userRoleData.user.role
-                });
-
                 // Populate form with fetched user data
                 setFormData({
                     name: userData.user.name || '',
@@ -85,7 +72,7 @@ const AccountPage = () => {
         };
         
         fetchData();
-    }, [loggedInUserId]); // Reruns if loggedInUserId changes
+    }, [loggedInUserId, displayId]); // Reruns if loggedInUserId changes
 
     // For fetching password - THIS METHOD IS NOT SECURE PLEASE CHANGE IT ON FUTURE MCOs.
     const getPassword = async () => {
@@ -297,7 +284,7 @@ const AccountPage = () => {
                 <div>
                     <div className="card p-3 mb-3">
                         <div className="text-center">
-                            { error.split(" DETAILS: ")[0] == "User not found." ? (
+                            { error.split(" DETAILS: ")[0] === "User not found." ? (
                                 <>
                                     <i className="bi bi-person-x-fill mb-3 my-5 fs-1 default_green_icon"></i>
                                     <h4 className="mb-1 my-3 fw-bold">Cannot find this user</h4>
@@ -467,16 +454,13 @@ const AccountPage = () => {
                                     </div>
                                 </div>
                                 </>
-                            ) : (
+                            ) : isOwnProfile ? (
                                 <div className="card p-3">
-                                    { !isOwnProfile ? (
-                                        <h5>
-                                            {formData.name}
-                                            {formData.name.endsWith('s') ? "'" : "'s"} Lab Reservations
-                                        </h5>
-                                    ) : (
+                                    { formData.role === "labtech" ? (
+                                        <h5>Manage Lab Reservations</h5>
+                                    ) : formData.role === "student" && isOwnProfile ? (
                                         <h5>My Lab Reservations</h5>
-                                    )}
+                                    ) : null}
                                     {/* Lab reservations table */}
                                     <div className="table-responsive">
                                         <table className="table table-bordered">
@@ -506,25 +490,13 @@ const AccountPage = () => {
                                             </tbody>
                                         </table>
                                     </div>
-                                    {/* <div id="editLabReservationsNotice" className="alert alert-info alert-dismissible fade show" role="alert">
-                                        <i className="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
-                                        <strong>Notice:</strong>
-                                        <br></br>
-                                        To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Manage lab reservations</strong>" button.
-                                        <button type="button" className="btn-close" data-bs-dismiss="alert" aria-label="Close" id="dismiss_editLabReservationsNotice"></button>
-                                    </div> */}
                                     { isOwnProfile ? ( // "/reservationlog" should be able to manage your own (current user, regardless of role) reservations
                                         <div className="d-grid gap-2 p-0">
-                                            <Link to="/reservationlog" id="manage-lab-reservations-btn" className="btn btn-primary">Manage lab reservations</Link>
-                                        </div>
-                                    ) : currentUserRole.role === "labtech" ? ( // "/reservationlog/<school ID number of other user's reservation to manage>" should be able to manage other user's reservations (if you're a lab technician)
-                                        <div className="d-grid gap-2 p-0"> 
-                                            <Link to={`/reservationlog/${formData.idNumber}`} id="manage-lab-reservations-btn" className="btn btn-primary">Manage this user's lab reservations</Link>
+                                            <Link to="/reservationlog" id="manage-lab-reservations-btn" className="btn btn-primary">Edit lab reservations</Link>
                                         </div>
                                     ) : null }
-                                
                                 </div>
-                            )}
+                            ) : null}
                         </div>
                     </div>
                 </div>
@@ -539,23 +511,20 @@ const AccountPage = () => {
             </div>
             <div className="offcanvas-body" id="helpPaneBody">
                 <p>This page allows you to view and modify your account details, modify your account profile, as well as deleting your account, and viewing your lab reservations.</p>
-                <p>Additonally, you may also view other users' profile and their lab reservations.</p>
-                <div id="accountOwnerNotices">
-                    <div className="alert alert-info" role="alert">
-                        <i className="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
-                        <strong>Notice:</strong>
-                        <br></br>
-                        To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Manage lab reservations</strong>" button located on the "<strong>Your Lab Reservations</strong>" pane, just right below the table containing your inital list of lab reservations.
-                    </div>
-                    {/* Might uncomment and fully implement this feature based on the profile picutre having the same dimensions rule on MCO3/MCO - phase 3
-                    
-                        <div className="alert alert-warning" role="alert">
-                        <i className="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
-                        <strong>When picking a profile picture</strong>
-                        <br></br>
-                        The selected or the specified image must be a square meaning that all of its dimensions (height and width) must be equal.
-                    </div> */}
-                </div>
+                <p>Additionally, you may also view the account details of other user accounts.</p>
+                { isOwnProfile ? (
+                    <div id="accountOwnerNotices">
+                        <div className="alert alert-info" role="alert">
+                            <i className="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
+                            <strong>Notice:</strong>
+                            { formData.role === "labtech" ? (
+                                <p className='my-0'>To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Edit lab reservations</strong>" button located on the "<strong>Manage Lab Reservations</strong>" pane, just right below the table containing your inital list of lab reservations.</p>
+                            ) : formData.role === "student" && isOwnProfile ? (
+                                <p className='my-0'>To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Edit lab reservations</strong>" button located on the "<strong>My Lab Reservations</strong>" pane, just right below the table containing your inital list of lab reservations.</p>
+                            ) : null}
+                        </div>
+                    </div>                    
+                ) : null}
             </div>
         </div>
 
