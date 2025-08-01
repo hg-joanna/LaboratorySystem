@@ -22,7 +22,7 @@ function SearchUsers() {
       })
       .then((data) => {
         const filtered = data.users
-          .filter(user => user.idNumber !== currentUser.idNumber)
+          .filter(user => user.idNumber !== currentUser.idNumber && user.idNumber !== "adminDLSU00") // "Hard block" any user from seeing the admin user account and its details
           .map(user => ({
             ...user,
             profile: `/account/${encodeURIComponent(user.idNumber)}`

@@ -47,8 +47,14 @@ function AccountPage() {
                     throw new Error('User not found.');
                 }
                 const userData = await userResponse.json();
-                setSelUser(userData);
 
+                // "Hard block" any user from accessing the admin user details
+                if(userData.user.idNumber === "adminDLSU00") {
+                    throw new Error('User not found.');
+                } else {
+                    setSelUser(userData);
+                }
+                
                 // Populate form with fetched user data
                 setFormData({
                     name: userData.user.name || '',
