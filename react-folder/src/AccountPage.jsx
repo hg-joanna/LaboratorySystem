@@ -7,7 +7,7 @@ import defaultPfp from './images/pfp.jpg'; // Default profile picture (if no pro
 import orglogo from './images/logo.png'; // Website logo
 import './styles.css'; // Centralized Website Stylesheet
 
-const AccountPage = () => {    
+function AccountPage() {    
     // State for loading the currently logged in user/other user (if the school ID is specified) information,
     // edit user detail modes, user associated reservations, and account deletion status
     const [selUser, setSelUser] = useState([]);
