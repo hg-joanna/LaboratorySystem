@@ -1,6 +1,6 @@
 
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import PrivateRoutes from "./PrivateRoutes.js";
+import ProtectedRoutes from "./ProtectedRoutes.js";
 import Login from "./Login.jsx";
 import Signup from "./Signup.jsx";
 import Homepage from "./Homepage.jsx"
@@ -16,7 +16,10 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route element={<PrivateRoutes/>}>
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+
+        <Route element={<ProtectedRoutes/>}>
           <Route path="/" element={<Homepage />} />
           <Route path="/homepage" element={<Homepage />} />
           <Route path="/reserve-step1" element={<Reserve1 />} />
@@ -28,10 +31,6 @@ function App() {
           <Route path="/reservationLog" element={<ReservationLog />} />
           <Route path="/searchusers" element={<SearchUsers />} />
         </Route>
-
-        <Route path="/" element={<Login />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
       </Routes>
     </Router>
   );

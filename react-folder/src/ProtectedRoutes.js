@@ -1,10 +1,10 @@
 import { Outlet, Navigate } from "react-router-dom";
 
-const PrivateRoutes = () => {
+const ProtectedRoutes = () => {
     let auth = { token: sessionStorage.getItem("isLoggedIn") === "true" }
     return(
         auth.token ? <Outlet/> : <Navigate to="/login"/>
     )
 };
 
-export default PrivateRoutes
+export default ProtectedRoutes
