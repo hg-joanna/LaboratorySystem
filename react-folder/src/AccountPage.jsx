@@ -49,7 +49,7 @@ function AccountPage() {
                 const userData = await userResponse.json();
 
                 // "Hard block" any user from accessing the admin user details
-                if(userData.user.idNumber === "adminDLSU00") {
+                if(userData.user.role === "admin") {
                     throw new Error('User not found.');
                 } else {
                     setSelUser(userData);
