@@ -19,13 +19,13 @@ const Login = () => {
   
   // Check session on page load (pre-fill data if it exists)
   useEffect(() => {
-  const storedEmail = localStorage.getItem("rememberedEmail");
+    const storedEmail = localStorage.getItem("rememberedEmail");
 
-  if (storedEmail) {
-    setEmail(storedEmail);
-    setRememberMe(true); // show checkbox as checked
-  }
-}, []);
+    if (storedEmail) {
+      setEmail(storedEmail);
+      setRememberMe(true); // show checkbox as checked
+    }
+  }, []);
 
 
   // Function to handle login submission (form)
@@ -60,11 +60,11 @@ const Login = () => {
     sessionStorage.setItem("isLoggedIn", "true");
     sessionStorage.setItem("currentUser", JSON.stringify(result.user));
 
-      //store email information to be prefilled next time -> password still inputted
+      //Store email information to be prefilled next time -> password still inputted
     if (rememberMe) {
       localStorage.setItem("rememberedEmail", email);
     } else {
-      //do nothing if not checked
+      //Do nothing if not checked
     }
 
     navigate("/homepage");

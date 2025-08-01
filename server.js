@@ -6,20 +6,20 @@ const app = express();
 
 // Middleware
 app.use(cors({
-  origin: 'http://localhost:3000', // Adjust to your frontend origin
-  credentials: true                // Enable sending cookies with requests
+  origin: 'http://localhost:3000', // To frontend
+  credentials: true                // Sending cookies with requests
 }));
 app.use(express.json());
 
 // Session configuration
 app.use(session({
-  secret: 'cookieAPDEV', // environment variable in production
+  secret: 'cookieAPDEV',
   resave: false,
   saveUninitialized: false,
   cookie: {
-    maxAge: 0,           // Default (will be conditionally set in login)
+    maxAge: 0,           // Default (Set in login)
     httpOnly: true,
-    sameSite: 'lax'
+    sameSite: 'lax' //double check if need this
   }
 }));
 

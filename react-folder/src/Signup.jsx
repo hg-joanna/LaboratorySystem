@@ -33,13 +33,23 @@ const Signup = () => {
       return;
     }
 
-    if (!idNumber.trim()) { 
+    if (!idNumber.trim()) {  //DOuble check if IdNumber is already in use (userController.js)
       setError("ID Number is required.");
       return;
     }
 
-    if (!/^\d{8}$/.test(idNumber)) {
+    if (!/^\d{8}$/.test(idNumber)) { // Need to add error message if already in use
       setError("ID Number must be exactly 8 digits.");
+      return;
+    }
+
+    if (!/[0-9]/.test(password)) {
+      setError("Password must include at least one number.");
+      return;
+    }
+
+    if (!/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(password)) {
+      setError("Password must include at least one special character.");
       return;
     }
 
@@ -59,7 +69,7 @@ const Signup = () => {
       const data = await response.json(); 
 
       if (!response.ok) {
-        setError(data.error || "Signup failed.");
+        setError(data.error || "Signup failed. Email or Id Number may already be in use.");
         return;
       }
 

@@ -91,7 +91,6 @@ function Reserve1() {
       navigate(`/reserve-step2`);
     }
 
-
   };
 
   //For Help Modal
