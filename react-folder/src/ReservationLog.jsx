@@ -86,8 +86,8 @@ function ReservationLog() {
 
           {/* Profile Picture */}
           <li className="nav-item ms-auto">
-            <Link to="/account">
-                <img src={pfp} id="search-users-account" alt="Profile" />
+            <Link to="/account">  
+                <img src={pfp} id="search-users-account" className="float-end w-50" alt="Profile" />
             </Link>
           </li>
         </ul>
@@ -97,50 +97,46 @@ function ReservationLog() {
       <div className="container-fluid d-flex justify-content-center align-items-center">
         <div className="d-flex gap-2 align-items-center">
           {/* Lab Filter */}
+          <h5 className="mb-0">Filters:</h5>
           <select className="form-select custom-select-style" id="lab-filter" value={selectedLab} onChange={(e) => setSelectedLab(e.target.value)}>
-            <option value="" disabled hidden>LAB NO.</option>
-            <option value="G404">G404</option>
-            <option value="G302A">G302A</option>
-            <option value="G302B">G302B</option>
-            <option value="G211">G211</option>
-            <option value="G210">G210</option>
+            <option value="" disabled hidden>&lt;Select Lab no.&gt;</option>
+            {allReservations.length > 0 ? (
+              allReservations
+                .filter((res, index, self) => 
+                  index === self.findIndex(r => r.labNo === res.labNo)
+                )
+                .map(res => (
+                  <option value={res.labNo}>{res.labNo}</option>
+              ))
+            ) : null}
           </select>
 
           {/* Date Filter */}
           <select className="form-select custom-select-style" id="date-filter" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)}>
-            <option value="" disabled hidden>DATE</option>
-            <option value="2025-07-01">2025-07-01</option>
-            <option value="2025-07-02">2025-07-02</option>
-            <option value="2025-07-03">2025-07-03</option>
-            <option value="2025-07-04">2025-07-04</option>
-            <option value="2025-07-05">2025-07-05</option>
-            <option value="2025-07-06">2025-07-06</option>
-            <option value="2025-07-07">2025-07-07</option>
+            <option value="" disabled hidden>&lt;Select Date&gt;</option>
+            {allReservations.length > 0 ? (
+              allReservations
+                .filter((res, index, self) => 
+                  index === self.findIndex(r => r.date === res.date)
+                )
+                .map(res => (
+                  <option value={res.date}>{res.date}</option>
+              ))
+            ) : null}
           </select>
 
           {/* Time Slot Filter */}
           <select className="form-select custom-select-style" id="time-filter" value={selectedTime} onChange={(e) => setSelectedTime(e.target.value)}>
-            <option value="" disabled hidden>TIME SLOT</option>
-            <option value="08:00 AM - 08:30 AM">08:00 AM - 08:30 AM</option>
-            <option value="08:30 AM - 09:00 AM">08:30 AM - 09:00 AM</option>
-            <option value="09:00 AM - 09:30 AM">09:00 AM - 09:30 AM</option>
-            <option value="09:30 AM - 10:00 AM">09:30 AM - 10:00 AM</option>
-            <option value="10:00 AM - 10:30 AM">10:00 AM - 10:30 AM</option>
-            <option value="10:30 AM - 11:00 AM">10:30 AM - 11:00 AM</option>
-            <option value="11:00 AM - 11:30 AM">11:00 AM - 11:30 AM</option>
-            <option value="11:30 AM - 12:00 PM">11:30 AM - 12:00 PM</option>
-            <option value="12:00 PM - 12:30 PM">12:00 PM - 12:30 PM</option>
-            <option value="12:30 PM - 01:00 PM">12:30 PM - 01:00 PM</option>
-            <option value="01:00 PM - 01:30 PM">01:00 PM - 01:30 PM</option>
-            <option value="01:30 PM - 02:00 PM">01:30 PM - 02:00 PM</option>
-            <option value="02:00 PM - 02:30 PM">02:00 PM - 02:30 PM</option>
-            <option value="02:30 PM - 03:00 PM">02:30 PM - 03:00 PM</option>
-            <option value="03:00 PM - 03:30 PM">03:00 PM - 03:30 PM</option>
-            <option value="03:30 PM - 04:00 PM">03:30 PM - 04:00 PM</option>
-            <option value="04:00 PM - 04:30 PM">04:00 PM - 04:30 PM</option>
-            <option value="04:30 PM - 05:00 PM">04:30 PM - 05:00 PM</option>
-            <option value="05:00 PM - 05:30 PM">05:00 PM - 05:30 PM</option>
-            <option value="05:30 PM - 06:00 PM">05:30 PM - 06:00 PM</option>
+            <option value="" disabled hidden>&lt;Select Time Slot&gt;</option>
+            {allReservations.length > 0 ? (
+              allReservations
+              .filter((res, index, self) =>
+                index === self.findIndex(r => r.timeSlot === res.timeSlot)
+              )
+              .map(res => (
+                <option value={res.timeSlot}>{res.timeSlot}</option>
+              ))
+            ) : null}
           </select>
 
           {/* Clear Button */}
@@ -152,7 +148,7 @@ function ReservationLog() {
             setSelectedDate("");
             setSelectedTime("");
         }}>
-        Clear
+        Clear Filters
         </button>
         </div>
       </div>
@@ -160,8 +156,18 @@ function ReservationLog() {
       {/* Main Content */}
       <div className="container-fluid py-4">
         <div className="d-flex align-items-center gap-3">
-            <h1 className="mb-0">Reservations</h1>
-            <h6 className="mb-0">{currentUser.role}</h6>
+            { currentUser.role === "student" ? (
+                <>
+                <h1 className="mb-0">My Reservations</h1>
+                <h6 className="mb-0">Student</h6>
+                </>
+            ) : currentUser.role === "labtech" ? (
+                <>
+                <h1 className="mb-0">Manage Reservations</h1>
+                <h6 className="mb-0">Lab Technician</h6>
+                </>
+            ) : null
+            }
         </div>
         <main className="row r1-main gx-6 d-flex justify-content-center">
           <table className="table table-spacing fixed-table" data-reservation-data-container="true">
@@ -172,7 +178,7 @@ function ReservationLog() {
                 <th className="fixed-col text-center">RESERVATION DATE</th>
                 <th className="fixed-col text-center">TIME SLOT</th>
                 <th className="fixed-col text-center">REFERENCE NO.</th>
-                <th className="fixed-col text-center"></th>
+                <th className="fixed-col text-center">EDIT RESERVATION (<i className="bi bi-pencil-square"></i>)</th>
               </tr>
             </thead>
             {/* Placeholder for dynamic reservation data */}
