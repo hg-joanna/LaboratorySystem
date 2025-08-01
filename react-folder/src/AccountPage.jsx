@@ -1,11 +1,13 @@
-import { useState, useEffect } from 'react'; // React's page tracker and updater and React's 'side effects' for fetching data from a database or from other source and browser API interaction
-import { Link, useNavigate, useParams } from "react-router-dom"; // For route navigation using React's Router DOM
-import "bootstrap/dist/css/bootstrap.min.css"; // Bootstrap 5
-import "bootstrap-icons/font/bootstrap-icons.css"; // Bootstrap icons
-import "bootstrap/dist/js/bootstrap.bundle.min.js"; // Boostrap events
-import defaultPfp from './images/pfp.jpg'; // Default profile picture (if no profile was set by the user [future functionality])
-import orglogo from './images/logo.png'; // Website logo
-import './styles.css'; // Centralized Website Stylesheet
+import { useState, useEffect } from 'react'; 
+import { Link, useNavigate, useParams } from "react-router-dom";
+
+// Webpage styling, image, and other asset imports
+import "bootstrap/dist/css/bootstrap.min.css"; 
+import "bootstrap-icons/font/bootstrap-icons.css"; 
+import "bootstrap/dist/js/bootstrap.bundle.min.js";
+import defaultPfp from './images/pfp.jpg'; 
+import orglogo from './images/logo.png'; 
+import './styles.css';
 
 function AccountPage() {    
     // State for loading the currently logged in user/other user (if the school ID is specified) information,
@@ -94,20 +96,30 @@ function AccountPage() {
         if(pwdError) {
             setPwdError(false);
         }
+        if(pwdSuccess) {
+            setPwdSuccess(false);
+        }
         const storedPassword = await getPassword();
-        if (typedInPassword === "") {
-            setPwdError("Please put in a password");    
+        if (typedInPassword === "" || typedInPassword.length === 0 || typedInPassword == null) {
+            setPwdError("Please put in your current password");    
             return;
-        } else if (typedInPassword !== storedPassword) {
+        } 
+        
+        if (typedInPassword !== storedPassword) {
             setPwdError("The password you've put in is incorrect.");
-            setTypedInPassword("");
+            // setTypedInPassword("");
             return;
         }
 
         if (newPassword !== confirmPassword) {
             setPwdError("Your new passwords do not match.");
-            setNewPassword("");
-            setConfirmPassword("");
+            // setNewPassword("");
+            // setConfirmPassword("");
+            return;
+        }
+
+        if (newPassword === "" || newPassword.length === 0 || newPassword == null) {
+            setPwdError("Your new passwords cannot be empty.");
             return;
         }
         try {
