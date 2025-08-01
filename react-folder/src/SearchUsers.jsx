@@ -54,7 +54,7 @@ function SearchUsers() {
           </li>
           <li className="nav-item ms-auto">
             <Link to="/account">
-              <img src={pfp} id="search-users-account" alt="Profile" />
+              <img src={pfp} id="search-users-account" className="float-end w-50" alt="Profile" />
             </Link>
           </li>
         </ul>
@@ -62,22 +62,24 @@ function SearchUsers() {
 
       {/* SEARCH BAR */}
       <div className="container-fluid d-flex justify-content-center align-items-center w-100">
-        <div className="d-flex gap-2">
+        <div className="mb-0 gap-2 col-md-9">
           <input
             type="search"
             id="search-input"
-            className="txt-fld-wrapper px-2 py-2"
-            placeholder="Enter search keyword..."
+            className="txt-fld-wrapper px-2 py-2 w-100 form-control-lg"
+            placeholder="Type in the user you want to search..."
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
           />
-          
+          <small id="searchBoxHelpBlock" class="form-text text-muted">
+            Type in any name of any user on the search box. As you type, the results on the table below will automatically refresh based on what you've already typed.
+          </small>
         </div>
       </div>
 
       {/* USERS TABLE */}
       <div className="container-fluid py-4">
-        <h1 className="mb-0">All Users</h1>
+        <h1 className="mb-0">Search Users</h1>
         <main className="row r1-main gx-6 d-flex justify-content-center">
           <table className="table table-spacing fixed-table" data-user-data-container="true">
             <thead>
@@ -85,7 +87,7 @@ function SearchUsers() {
                 <th className="fixed-col text-center">NAME</th>
                 <th className="fixed-col text-center">ROLE</th>
                 <th className="fixed-col text-center">ID NUMBER</th>
-                <th className="fixed-col text-center">PROFILE LINK</th>
+                <th className="fixed-col text-center">PROFILE LINK (<i className="bi bi-link"></i>)</th>
               </tr>
             </thead>
             <tbody>
