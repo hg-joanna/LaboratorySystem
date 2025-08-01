@@ -1,5 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import ProtectedRoutes from "./ProtectedRoutes.js";
+import { BrowserRouter as Router, Routes, Route, Outlet, Navigate } from "react-router-dom";
 import Login from "./Login.jsx";
 import Signup from "./Signup.jsx";
 import Homepage from "./Homepage.jsx"
@@ -11,13 +10,20 @@ import SearchUsers from "./SearchUsers.jsx";
 import ReservationLog from "./ReservationLog.jsx";
 import "./styles.css";
 
+const PublicRoute = ({ element }) => {
+  const isLoggedIn = sessionStorage.getItem("isLoggedIn") === "true";
+  return isLoggedIn ? <Navigate to="/homepage" /> : element;
+};
+
+const ProtectedRoutes = () => {
+  const isLoggedIn = sessionStorage.getItem("isLoggedIn") === "true";
+  return isLoggedIn ? <Outlet/> : <Navigate to="/login" />;
+};
+
 function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-
         <Route element={<ProtectedRoutes/>}>
           <Route path="/" element={<Homepage />} />
           <Route path="/homepage" element={<Homepage />} />
@@ -30,6 +36,8 @@ function App() {
           <Route path="/reservationLog" element={<ReservationLog />} />
           <Route path="/searchusers" element={<SearchUsers />} />
         </Route>
+        <Route path="/login" element={<PublicRoute element={<Login />} />} />
+        <Route path="/signup" element={<PublicRoute element={<Signup />} />} />
       </Routes>
     </Router>
   );
