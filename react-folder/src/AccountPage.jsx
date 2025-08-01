@@ -145,6 +145,7 @@ function AccountPage() {
 
             const updatedUser = await response.json();
             setSelUser(updatedUser);
+            sessionStorage.setItem("currentUser", JSON.stringify(formData));
             setIsEditMode(false);
         } catch (err) {
             setError(err.message + " DETAILS: " + err.stack);
@@ -223,6 +224,13 @@ function AccountPage() {
     useEffect(() => {
         if (isAccountDeleted) {
             const timer = setTimeout(() => {
+                fetch("/api/users/logout", {
+                    method: "POST",
+                    credentials: "include",
+                });
+
+                sessionStorage.removeItem("isLoggedIn");
+                sessionStorage.removeItem("currentUser");
                 navigate("/login");
             }, 5000);
             return () => clearTimeout(timer);
