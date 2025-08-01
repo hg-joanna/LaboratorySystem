@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const User = require('../models/User');
 const bcrypt = require('bcrypt');
+const errorLogger = require('../errorLogger');
 
 // CREATE a new user (Sign up)
 router.post('/', async (req, res) => {
@@ -25,7 +26,14 @@ router.post('/', async (req, res) => {
     res.status(201).json({ user: savedUser }); // Return the created user
 
   } catch (err) { 
-    res.status(500).json({ error: 'Failed to create user.' });
+      await errorLogger({
+        page: 'signup',
+        error: err,
+        userId: req.body.idNumber || 'new acc', // Use 'new acc' since it's a new account they might've not entered the form
+        remarks: 'Server error during user creation.'
+      });
+    
+    res.status(500).json({ error: 'Server error during user creation. Try Again.' });
   }
 });
 
@@ -79,7 +87,13 @@ router.post('/login', async (req, res) => {
     res.status(200).json({ user });
 
   } catch (err) {
-    res.status(500).json({ message: "Server error" });
+    await errorLogger({
+        page: 'login',
+        error: err,
+        userId: req.body.idNumber,
+        remarks: 'Server error during login.'
+    });
+    res.status(500).json({ error: "Server error. Try again" });
   }
 });
 
@@ -109,6 +123,7 @@ router.get('/', async (req, res) => {
     const users = await User.find();
     res.json({ users });
   } catch (err) {
+
     res.status(500).json({ error: 'Failed to fetch users.' });
   }
 });
@@ -152,6 +167,13 @@ router.put('/:id', async (req, res) => {
     }
     res.json({ user: updatedUser });
   } catch (err) {
+
+    await errorLogger({
+        page: 'updateBySchoolID',
+        error: err,
+        userId: req.body.idNumber || '',
+        remarks: 'Server error while updating user.'
+    });
     res.status(500).json({ error: 'Failed to update user.' });
   }
 });
