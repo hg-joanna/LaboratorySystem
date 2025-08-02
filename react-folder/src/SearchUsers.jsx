@@ -22,7 +22,7 @@ function SearchUsers() {
       })
       .then((data) => {
         const filtered = data.users
-          .filter(user => user.idNumber !== currentUser.idNumber)
+          .filter(user => user.idNumber !== currentUser.idNumber && user.role !== "admin") // "Hard block" any user from seeing the admin user account and its details
           .map(user => ({
             ...user,
             profile: `/account/${encodeURIComponent(user.idNumber)}`
@@ -62,17 +62,17 @@ function SearchUsers() {
 
       {/* SEARCH BAR */}
       <div className="container-fluid d-flex justify-content-center align-items-center w-100">
-        <div className="mb-0 gap-2 col-md-9">
+        <div className="mb-0 gap-2 col-md-10">
           <input
             type="search"
             id="search-input"
             className="txt-fld-wrapper px-2 py-2 w-100 form-control-lg"
-            placeholder="Type in the user you want to search..."
+            placeholder="Type in the user or user role you want to search..."
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
           />
           <small id="searchBoxHelpBlock" class="form-text text-muted">
-            Type in any name of any user on the search box. As you type, the results on the table below will automatically refresh based on what you've already typed.
+            Type in any name of any user or their roles on the search box. As you type, the results on the table below will automatically refresh based on what you've already typed.
           </small>
         </div>
       </div>
