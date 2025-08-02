@@ -157,17 +157,36 @@ router.get('/:id', async (req, res) => {
 // UPDATE user by school ID
 router.put('/:id', async (req, res) => {
   try {
+    const { currentPassword, newPassword, confirmNewPassword, ...updateData } = req.body;
+
+    const enumUser2Update = await User.findOne({ idNumber: req.params.id });
+    if (!enumUser2Update) {
+      return res.status(404).json({ error: 'Cannot find the specified user.' });
+    }
+
+    if (newPassword) {
+      if (!currentPassword) {
+        return res.status(400).json({ error: 'Please put in your current password first.' });
+      }
+
+      const isMatch = await bcrypt.compare(currentPassword, enumUser2Update.password);
+      if (!isMatch) {
+        return res.status(401).json({ error: `The current password you've put in is incorrect.` });
+      }
+    }
+
+    updateData.password = newPassword;
+
     const updatedUser = await User.findOneAndUpdate(
       { idNumber: req.params.id },
-      req.body,
+      updateData,
       { new: true }
     );
     if (!updatedUser) {
-      return res.status(404).json({ error: 'User not found' });
+      return res.status(404).json({ error: 'Cannot find the specified user.' });
     }
     res.json({ user: updatedUser });
   } catch (err) {
-
     await errorLogger({
         page: 'updateBySchoolID',
         error: err,
@@ -175,36 +194,6 @@ router.put('/:id', async (req, res) => {
         remarks: 'Server error while updating user.'
     });
     res.status(500).json({ error: 'Failed to update user.' });
-  }
-});
-
-// UPDATE user by email
-router.put('/email/:email', async (req, res) => {
-  try {
-    const updatedUser = await User.findOneAndUpdate(
-      { email: req.params.email },
-      req.body,
-      { new: true }
-    );
-    if (!updatedUser) {
-      return res.status(404).json({ error: 'User not found' });
-    }
-    res.json({ user: updatedUser });
-  } catch (err) {
-    res.status(500).json({ error: 'Failed to update user.' });
-  }
-});
-
-// DELETE user by email
-router.delete('/email/:email', async (req, res) => {
-  try {
-    const deletedUser = await User.findOneAndDelete({ email: req.params.email });
-    if (!deletedUser) {
-      return res.status(404).json({ error: 'User not found' });
-    }
-    res.json({ message: 'User deleted.' });
-  } catch (err) {
-    res.status(500).json({ error: 'Failed to delete user.' });
   }
 });
 
