@@ -68,7 +68,7 @@ function AccountPage() {
                 });
 
                 // Fetch reservation data from the API
-                if(formData.role  === "student" && isOwnProfile) {
+                if(userData.user.role === "student") {
                     const reservationResponse = await fetch(`/api/reservations/user/${userData.user.idNumber}`);
                     const reservationData = await reservationResponse.json();
                     setUserReservations(reservationData);
