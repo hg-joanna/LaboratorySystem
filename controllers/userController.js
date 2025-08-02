@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const User = require('../models/User');
 const bcrypt = require('bcrypt');
-const errorLogger = require('../errorLogger');
+const errorLogger = require('../models/Errors');
 
 // CREATE a new user (Sign up)
 router.post('/', async (req, res) => {
@@ -93,7 +93,7 @@ router.post('/login', async (req, res) => {
         userId: req.body.idNumber,
         remarks: 'Server error during login.'
     });
-    res.status(500).json({ error: "Server error. Try again" });
+    res.status(500).json({ error: "Server error. Try again." });
   }
 });
 
@@ -123,8 +123,13 @@ router.get('/', async (req, res) => {
     const users = await User.find();
     res.json({ users });
   } catch (err) {
-
-    res.status(500).json({ error: 'Failed to fetch users.' });
+    await errorLogger({
+        page: 'getAllUsers',
+        error: err,
+        userId: req.body.idNumber|| '',
+        remarks: 'Server error while fetching all users.'
+    });
+    res.status(500).json({ error: 'Server error. Failed to fetch users. Try Again.' });
   }
 });
 
@@ -137,7 +142,13 @@ router.get('/email/:email', async (req, res) => {
     }
     res.json({ user });
   } catch (err) {
-    res.status(500).json({ error: 'Failed to fetch user.' });
+    await errorLogger({
+        page: 'getUserByEmail',
+        error: err,
+        userId: req.body.idNumber|| '',
+        remarks: 'Server error while fetching user by email.'
+    });
+    res.status(500).json({ error: 'Server error. Failed to fetch user. Try Again.' });
   }
 });
 
@@ -150,7 +161,13 @@ router.get('/:id', async (req, res) => {
     }
     res.json({ user });
   } catch (err) {
-    res.status(500).json({ error: 'Failed to fetch user by ID.' });
+    await errorLogger({
+        page: 'getUserByID',
+        error: err,
+        userId: req.body.idNumber|| '',
+        remarks: 'Server error while fetching user by ID.'
+    });
+    res.status(500).json({ error: 'Server error. Failed to fetch user by ID. Try Again.' });
   }
 });
 
@@ -193,7 +210,7 @@ router.put('/:id', async (req, res) => {
         userId: req.body.idNumber || '',
         remarks: 'Server error while updating user.'
     });
-    res.status(500).json({ error: 'Failed to update user.' });
+    res.status(500).json({ error: 'Server error. Failed to update user. Try Again.' });
   }
 });
 
@@ -206,7 +223,13 @@ router.delete('/:id', async (req, res) => {
     }
     res.json({ message: 'User deleted.' });
   } catch (err) {
-    res.status(500).json({ error: 'Failed to delete user.' });
+    await errorLogger({
+        page: 'deletebySchoolID',
+        error: err,
+        userId: req.body.idNumber|| '',
+        remarks: 'Server error during user deletion.'
+    });
+    res.status(500).json({ error: 'Server error. Failed to delete user. Try Again.' });
   }
 });
 
