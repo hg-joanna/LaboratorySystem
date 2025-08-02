@@ -8,4 +8,21 @@ const errorsSchema = new mongoose.Schema({
   remarks: { type: String, default: '' }         // Remarks of the error
 });
 
-module.exports = mongoose.model('Errors', errorsSchema);
+const ErrorLog = mongoose.model('Error', errorsSchema);
+
+const errorLogger = async ({ page, error, userId, remarks }) => {
+  try {
+    await ErrorLog.create({
+      page,
+      error: error.toString(),
+      idNumber: userId || 'unknown user',
+      remarks: remarks || '',
+      date: new Date()
+    });
+
+  } catch (err) {
+    console.error("Failed to log error:", err);
+  }
+};
+
+module.exports = errorLogger;
