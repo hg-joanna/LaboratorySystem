@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const Reservation = require('../models/Reservation');
+const errorLogger = require('../models/Errors');
 
 // CREATE a reservation
 router.post('/', async (req, res) => {
@@ -14,6 +15,12 @@ router.post('/', async (req, res) => {
     const savedReservation = await newReservation.save();
     res.status(201).json(savedReservation);
   } catch (err) {
+    await errorLogger({
+            page: 'reserve1-create',
+            error: err,
+            userId: req.body.idNumber|| '',
+            remarks: 'Server error while creating reservation.'
+     });
     res.status(500).json({ error: 'Failed to create reservation.' });
   }
 });
@@ -25,6 +32,12 @@ router.get('/', async (req, res) => {
     const reservations = await Reservation.find();
     res.json(reservations);
   } catch (err) {
+    await errorLogger({
+            page: 'getAllReservations',
+            error: err,
+            userId: req.body.idNumber|| '',
+            remarks: 'Server error while fetching reservation.'
+     });
     res.status(500).json({ error: 'Failed to fetch reservations.' });
   }
 });
@@ -51,6 +64,12 @@ router.get('/booked-seats', async (req, res) => {
     res.json({ bookedSeats });
   } catch (err) {
     console.error('Error fetching booked seats:', err);
+    await errorLogger({
+            page: 'getbookedSeats',
+            error: err,
+            userId: req.body.idNumber|| '',
+            remarks: 'Server error while fetching booked Seats.'
+    });
     res.status(500).json({ error: 'Failed to fetch booked seats.' });
   }
 });
@@ -64,6 +83,12 @@ router.get('/user/:schoolID', async (req, res) => {
     }
      res.json(reservation);
   } catch (err) {
+    await errorLogger({
+            page: 'getReservationforAUserbyID',
+            error: err,
+            userId: req.body.idNumber|| '',
+            remarks: 'Server error while fetching reservation for user.'
+     });
     res.status(500).json({ error: 'Failed to fetch reservation for the user ' + req.params.schoolID + '.' });
   }
 });
@@ -77,6 +102,12 @@ router.get('/:reservationID', async (req, res) => {
     }
     res.json(reservation);
   } catch (err) {
+    await errorLogger({
+            page: 'getReservationByResID',
+            error: err,
+            userId: req.body.idNumber|| '',
+            remarks: 'Server error while fetching reservation by ResID.'
+     });
     res.status(500).json({ error: 'Failed to fetch reservation.' });
   }
 });
@@ -94,6 +125,12 @@ router.put('/:reservationID', async (req, res) => {
     }
     res.json(updated);
   } catch (err) {
+    await errorLogger({
+            page: 'updateReservationByResID',
+            error: err,
+            userId: req.body.idNumber|| '',
+            remarks: 'Server error while updating reservation.'
+     });
     res.status(500).json({ error: 'Failed to update reservation.' });
   }
 });
@@ -107,6 +144,12 @@ router.delete('/:reservationID', async (req, res) => {
     }
     res.json({ message: 'Reservation deleted.' });
   } catch (err) {
+    await errorLogger({
+            page: 'deletelReservationbyResID',
+            error: err,
+            userId: req.body.idNumber|| '',
+            remarks: 'Server error while deleting reservation by ResID.'
+     });
     res.status(500).json({ error: 'Failed to delete reservation.' });
   }
 });
@@ -120,6 +163,12 @@ router.delete('/user/:schoolID', async (req, res) => {
     }
     res.json({ message: 'All reservations for user ' + req.params.schoolID + ' has been sucessfully deleted.' });
   } catch (err) {
+    await errorLogger({
+            page: 'deleteAllReservationsforUserbyID',
+            error: err,
+            userId: req.body.idNumber|| '',
+            remarks: 'Server error while deleting reservation for a specific user.'
+     });
     res.status(500).json({ error: 'Failed to delete reservation for user ' + req.params.schoolID + '.' });
   }
 });
