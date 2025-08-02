@@ -100,43 +100,51 @@ function ReservationLog() {
           <h5 className="mb-0">Filters:</h5>
           <select className="form-select custom-select-style" id="lab-filter" value={selectedLab} onChange={(e) => setSelectedLab(e.target.value)}>
             <option value="" disabled hidden>&lt;Select Lab no.&gt;</option>
-            {allReservations.length > 0 ? (
-              allReservations
-                .filter((res, index, self) => 
-                  index === self.findIndex(r => r.labNo === res.labNo)
-                )
-                .map(res => (
-                  <option value={res.labNo}>{res.labNo}</option>
-              ))
-            ) : null}
+            <option value="G404">G404</option>
+            <option value="G302A">G302A</option>
+            <option value="G302B">G302B</option>
+            <option value="G211">G211</option>
+            <option value="G210">G210</option>
           </select>
 
           {/* Date Filter */}
           <select className="form-select custom-select-style" id="date-filter" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)}>
             <option value="" disabled hidden>&lt;Select Date&gt;</option>
-            {allReservations.length > 0 ? (
-              allReservations
-                .filter((res, index, self) => 
-                  index === self.findIndex(r => r.date === res.date)
-                )
-                .map(res => (
-                  <option value={res.date}>{res.date}</option>
-              ))
-            ) : null}
+            {Array.from({ length: 7 }, (_, i) => {
+              const date = new Date();
+              date.setDate(date.getDate() + i);
+              const formattedDate = date.toISOString().split("T")[0]; // YYYY-MM-DD
+              return (
+                <option key={formattedDate} value={formattedDate}>
+                  {formattedDate}
+                </option>
+              );
+            })}
           </select>
 
           {/* Time Slot Filter */}
           <select className="form-select custom-select-style" id="time-filter" value={selectedTime} onChange={(e) => setSelectedTime(e.target.value)}>
             <option value="" disabled hidden>&lt;Select Time Slot&gt;</option>
-            {allReservations.length > 0 ? (
-              allReservations
-              .filter((res, index, self) =>
-                index === self.findIndex(r => r.timeSlot === res.timeSlot)
-              )
-              .map(res => (
-                <option value={res.timeSlot}>{res.timeSlot}</option>
-              ))
-            ) : null}
+            <option value="08:00 AM - 08:30 AM">08:00 AM - 08:30 AM</option>
+            <option value="08:30 AM - 09:00 AM">08:30 AM - 09:00 AM</option>
+            <option value="09:00 AM - 09:30 AM">09:00 AM - 09:30 AM</option>
+            <option value="09:30 AM - 10:00 AM">09:30 AM - 10:00 AM</option>
+            <option value="10:00 AM - 10:30 AM">10:00 AM - 10:30 AM</option>
+            <option value="10:30 AM - 11:00 AM">10:30 AM - 11:00 AM</option>
+            <option value="11:00 AM - 11:30 AM">11:00 AM - 11:30 AM</option>
+            <option value="11:30 AM - 12:00 PM">11:30 AM - 12:00 PM</option>
+            <option value="12:00 PM - 12:30 PM">12:00 PM - 12:30 PM</option>
+            <option value="12:30 PM - 01:00 PM">12:30 PM - 01:00 PM</option>
+            <option value="01:00 PM - 01:30 PM">01:00 PM - 01:30 PM</option>
+            <option value="01:30 PM - 02:00 PM">01:30 PM - 02:00 PM</option>
+            <option value="02:00 PM - 02:30 PM">02:00 PM - 02:30 PM</option>
+            <option value="02:30 PM - 03:00 PM">02:30 PM - 03:00 PM</option>
+            <option value="03:00 PM - 03:30 PM">03:00 PM - 03:30 PM</option>
+            <option value="03:30 PM - 04:00 PM">03:30 PM - 04:00 PM</option>
+            <option value="04:00 PM - 04:30 PM">04:00 PM - 04:30 PM</option>
+            <option value="04:30 PM - 05:00 PM">04:30 PM - 05:00 PM</option>
+            <option value="05:00 PM - 05:30 PM">05:00 PM - 05:30 PM</option>
+            <option value="05:30 PM - 06:00 PM">05:30 PM - 06:00 PM</option>
           </select>
 
           {/* Clear Button */}
