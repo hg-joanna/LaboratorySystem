@@ -118,7 +118,7 @@ function AccountPage() {
                     currentPassword: typedInPassword,
                     newPassword: password,
                     confirmNewPassword: confirmPassword
-            })
+                })
             });
 
             if (!response.ok) {
