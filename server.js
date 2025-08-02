@@ -15,11 +15,10 @@ app.use(express.json());
 app.use(session({
   secret: 'cookieAPDEV',
   resave: false,
-  saveUninitialized: false,
+  saveUninitialized: false, // Don't save session if uninitialized
   cookie: {
-    maxAge: 0,           // Default (Set in login)
+    maxAge: 0,           // Set in login
     httpOnly: true,
-    sameSite: 'lax' //double check if need this
   }
 }));
 
