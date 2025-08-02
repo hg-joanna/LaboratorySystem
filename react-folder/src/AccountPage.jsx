@@ -389,7 +389,9 @@ function AccountPage() {
                                             {isOwnProfile ? (
                                                 <>
                                                 <button onClick={() => setIsEditMode(true)} className="btn btn-primary mx-2">Edit Profile</button>
-                                                <button id="delete-account-btn" className="btn btn-danger my-2" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">Delete Account</button>
+                                                { isOwnProfile & formData.role === "student" ? (
+                                                    <button id="delete-account-btn" className="btn btn-danger my-2" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">Delete Account</button>
+                                                ) : null }
                                                 </>
                                             ) : null }
                                         </>
@@ -564,7 +566,7 @@ function AccountPage() {
                     </div>
                     <div className="modal-body">
                         <h6 className="text-danger"><strong>Are you sure you want to delete your account?</strong></h6>
-                        Once you've deleted your account and its associated reservations, it will be permanently deleted. <strong className="text-danger">THIS CANNOT BE UNDONE.</strong>
+                        Once you've deleted your account, it will be permanently deleted. All your reservations will be permanently deleted as well. <strong className="text-danger">THIS CANNOT BE UNDONE.</strong>
                         <br></br>
                         <br></br>
                         You will automatically log out after you have deleted your account.
