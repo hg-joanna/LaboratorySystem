@@ -65,7 +65,7 @@ function Reserve1() {
     }
 
 
-    const qtyInt = parseInt(qty); // Validate quantity input of seats
+    const qtyInt = parseInt(qty); // Validate quantity input of seats before continuing
     if (isNaN(qtyInt) || qtyInt < 1 || qtyInt > 5) {
       return setError('Quantity must be between 1 and 5.');
     }
@@ -83,9 +83,9 @@ function Reserve1() {
       isEditing: !!editingResId
     };
 
-
     sessionStorage.setItem("pendingReservation", JSON.stringify(pendingData));
-    if (editingResId) {
+
+    if (editingResId) { // pass the current session reservation ID fr next step
       navigate(`/reserve-step2?resId=${editingResId}`);
     } else {
       navigate(`/reserve-step2`);

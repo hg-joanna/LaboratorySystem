@@ -19,9 +19,10 @@ const Login = () => {
   
   // Check session on page load (pre-fill data if it exists)
   useEffect(() => {
+
     const storedEmail = localStorage.getItem("rememberedEmail");
 
-    if (storedEmail) {
+    if (storedEmail) { // if there is stored session email
       setEmail(storedEmail);
       setRememberMe(true); // show checkbox as checked
     }
@@ -69,7 +70,7 @@ const Login = () => {
 
     navigate("/homepage");
   } catch (err) {
-    setLoginError("Login failed. Please try again.");
+    setLoginError("Login failed. Please check the information and try again.");
   }
 };
 

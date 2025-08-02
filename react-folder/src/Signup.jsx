@@ -33,12 +33,12 @@ const Signup = () => {
       return;
     }
 
-    if (!idNumber.trim()) {  //DOuble check if IdNumber is already in use (userController.js)
+    if (!idNumber.trim()) {
       setError("ID Number is required.");
       return;
     }
 
-    if (!/^\d{8}$/.test(idNumber)) { // Need to add error message if already in use
+    if (!/^\d{8}$/.test(idNumber)) {
       setError("ID Number must be exactly 8 digits.");
       return;
     }
@@ -69,13 +69,13 @@ const Signup = () => {
       const data = await response.json(); 
 
       if (!response.ok) {
-        setError(data.error || "Signup failed. Email or Id Number may already be in use.");
+        setError(data.error || "Signup failed. Email or Id Number may already be in use. Please check and try again.");
         return;
       }
 
-      navigate("/login"); // Redirect to login page
+      navigate("/login"); // Redirects to login page
     } catch (err) {
-      setError("Failed to sign up. Please try again.");
+      setError("Failed to sign up. Please check the information and try again.");
     }
   };
 
