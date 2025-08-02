@@ -95,7 +95,7 @@ function AccountPage() {
             setPwdSuccess(false);
         }
 
-        if (typedInPassword === "" || typedInPassword.length === 0 || typedInPassword == null) {
+        if (!typedInPassword?.trim()) {
             setPwdError("Please put in your current password");
             return;
         }
@@ -149,7 +149,6 @@ function AccountPage() {
             if (!response.ok) {
                 throw new Error('Failed to save changes.');
             }
-
             const updatedUser = await response.json();
             setSelUser(updatedUser);
             sessionStorage.setItem("currentUser", JSON.stringify(formData));
@@ -409,13 +408,13 @@ function AccountPage() {
                                     </>
                                 )}
                                 <div className="row">
-                                    <div className="col-md-6 mb-3">
-                                        <label className="form-label" hidden={isEditMode}>Email</label>
-                                        <input type="text" id="email" value={formData.email} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
+                                    <div className={`${!isEditMode ? 'col-md-6 mb-3' : 'mb-3'}`}>
+                                        <label className="form-label">Email</label>
+                                        <input onChange={handleInputChange} type="text" id="email" value={formData.email} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode}/>
                                     </div>
-                                    <div className="col-md-6 mb-3">
+                                    <div className={`${!isEditMode ? 'col-md-6 mb-3' : null}`}>
                                         <label className="form-label" hidden={isEditMode}>ID Number</label>
-                                        <input type="text" id="idNumber" value={formData.idNumber} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
+                                        <input type="text" id="idNumber" value={formData.idNumber} className="form-control border-0 fw-bold" hidden={isEditMode} readOnly={!isEditMode}/>
                                     </div>
                                     <div className="col-md-6 mb-3">
                                         <label className="form-label">Birthday</label>
@@ -425,12 +424,12 @@ function AccountPage() {
                                         <label className="form-label">Pronouns</label>
                                         {!isEditMode ? (
                                             <>
-                                                <input type="text" id="pronouns" onChange={handleInputChange} defaultValue={formData.pronouns} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
+                                                <input type="text" id="pronouns" onChange={handleInputChange} defaultValue={formData.pronouns?.trim() ? formData.pronouns : "No preference"} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
                                             </>
                                         ) : (
                                             <>
-                                            <select id="pronouns" onChange={handleInputChange} defaultValue={formData.pronouns} className={`form-select ${!isEditMode ? 'border-0 fw-bold' : ''}`}>
-                                                <option value="No preference">No preference</option>
+                                            <select id="pronouns" onChange={handleInputChange} defaultValue={formData.pronouns?.trim() ? formData.pronouns : "No preference"} className={`form-select ${!isEditMode ? 'border-0 fw-bold' : ''}`}>
+                                                <option value="">No preference</option>
                                                 <option value="she/her">she/her</option>
                                                 <option value="he/him">he/him</option>
                                                 <option value="she/her">she/they</option>
@@ -477,9 +476,9 @@ function AccountPage() {
                             ) : isOwnProfile ? (
                                 <div className="card p-3">
                                     { formData.role === "labtech" ? (
-                                        <h5>Manage Lab Reservations</h5>
+                                        <h5>Manage Reservations</h5>
                                     ) : formData.role === "student" && isOwnProfile ? (
-                                        <h5>My Lab Reservations</h5>
+                                        <h5>My Reservations</h5>
                                     ) : null}
                                     {/* Lab reservations table */}
                                     { formData.role === "student" && isOwnProfile ? (
