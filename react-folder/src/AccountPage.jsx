@@ -14,7 +14,7 @@ function AccountPage() {
     // edit user detail modes, user associated reservations, and account deletion status
     const [selUser, setSelUser] = useState([]);
     const [typedInPassword, setTypedInPassword] = useState([]);
-    const [newPassword, setNewPassword] = useState([]);
+    const [password, setPassword] = useState([]);
     const [confirmPassword, setConfirmPassword] = useState([]);
     const [userReservations, setUserReservations] = useState([]);
     const [isEditMode, setIsEditMode] = useState(false);
@@ -68,9 +68,12 @@ function AccountPage() {
                 });
 
                 // Fetch reservation data from the API
-                const reservationResponse = await fetch(`/api/reservations/user/${userData.user.idNumber}`);
-                const reservationData = await reservationResponse.json();
-                setUserReservations(reservationData);
+                if(formData.role  === "student" && isOwnProfile) {
+                    const reservationResponse = await fetch(`/api/reservations/user/${userData.user.idNumber}`);
+                    const reservationData = await reservationResponse.json();
+                    setUserReservations(reservationData);
+                }
+                
 
             } catch (err) {
                 setError(err.message + " DETAILS: " + err.stack);
@@ -82,71 +85,57 @@ function AccountPage() {
         fetchData();
     }, [loggedInUserId, displayId]); // Reruns if loggedInUserId changes
 
-    // For fetching password - THIS METHOD IS NOT SECURE PLEASE CHANGE IT ON FUTURE MCOs.
-    const getPassword = async () => {
-        try {
-            const userResponse = await fetch(`/api/users/${displayId}`);
-            if (!userResponse.ok) {
-                throw new Error('User not found.');
-            }
-            const userPswd = await userResponse.json();
-            
-            return userPswd.user.password;
-        } catch (err) {
-            setError(err.message + " DETAILS: " + err.stack);
-        }
-    };
-
-    // For checking and changing passwords - THIS METHOD IS NOT SECURE PLEASE CHANGE IT ON FUTURE MCOs.
-    const handleChangePswd = async () => {
-        if(pwdError) {
+    // For checking and changing passwords
+    const handleChangePswd = async (e) => {
+        e.preventDefault();
+        if (pwdError) {
             setPwdError(false);
         }
-        if(pwdSuccess) {
+        if (pwdSuccess) {
             setPwdSuccess(false);
         }
-        const storedPassword = await getPassword();
+
         if (typedInPassword === "" || typedInPassword.length === 0 || typedInPassword == null) {
-            setPwdError("Please put in your current password");    
-            return;
-        } 
-        
-        if (typedInPassword !== storedPassword) {
-            setPwdError("The password you've put in is incorrect.");
-            // setTypedInPassword("");
+            setPwdError("Please put in your current password");
             return;
         }
 
-        if (newPassword !== confirmPassword) {
+        if (password !== confirmPassword) {
             setPwdError("Your new passwords do not match.");
-            // setNewPassword("");
-            // setConfirmPassword("");
             return;
         }
 
-        if (newPassword === "" || newPassword.length === 0 || newPassword == null) {
+        if (password === "" || password.length === 0 || password == null) {
             setPwdError("Your new passwords cannot be empty.");
             return;
         }
+
         try {
             const response = await fetch(`/api/users/${formData.idNumber}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ password: newPassword })
+                body: JSON.stringify({
+                    currentPassword: typedInPassword,
+                    newPassword: password,
+                    confirmNewPassword: confirmPassword
+            })
             });
 
             if (!response.ok) {
-                throw new Error('Failed to update password.');
+                const err_message = await response.json();
+                setPwdError(err_message.error);
+                return;
             }
 
             setTypedInPassword("");
-            setNewPassword("");
+            setPassword("");
             setConfirmPassword("");
             setPwdSuccess("Your password has been changed successfully.");
         } catch (err) {
-            setError(err.message + " DETAILS: " + err.stack);
+            setPwdError(err.message + " DETAILS: " + err.stack);
         }
     };
+
 
     // For editing user data and Saving changes to the (MongoDB) database
     const handleSaveChanges = async () => {
@@ -457,29 +446,32 @@ function AccountPage() {
                                 <>
                                 <div className="card p-3">
                                     <h5>Change Password</h5>
-                                    <div class="row">
-                                        <div className="mb-3">
-                                            <label className="form-label" >Current Password</label>
-                                            <input type="password" onChange={(e) => setTypedInPassword(e.target.value)} defaultValue="" id="current-pswd" className="form-control fw-bold"/>
+                                    <form onSubmit={handleChangePswd} id="change-pswd-form">
+                                        <div class="row">
+                                            <div className="mb-3">
+                                                <label className="form-label" >Current Password</label>
+                                                <input type="password" onChange={(e) => setTypedInPassword(e.target.value)} defaultValue="" id="current-pswd" className="form-control fw-bold" required/>
+                                            </div>
+                                            <div className="col-md-6 mb-3">
+                                                <label className="form-label">New Password</label>
+                                                <input type="password" onChange={(e) => setPassword(e.target.value)} value={password} id="password" className="form-control fw-bold" required/>
+                                            </div>
+                                            <div className="col-md-6 mb-3">
+                                                <label className="form-label">Confirm New Password</label>
+                                                <input type="password" onChange={(e) => setConfirmPassword(e.target.value)} value={confirmPassword} id="confirm-new-pswd" className="form-control fw-bold" required/>
+                                            </div>
+                                            <div className="d-grid gap-2">
+                                                { pwdError ? (
+                                                    <p id="pswd-err-msg" className="text-danger m-1"><strong>{pwdError}</strong></p>
+                                                ) : null }
+                                                { pwdSuccess ? (
+                                                    <p id="pswd-err-msg" className="text-success m-1"><strong>{pwdSuccess}</strong></p>
+                                                ) : null }
+                                                <button type="submit" id="chg-pswd-btn" className="btn btn-primary">Change Password</button>
+                                            </div>
                                         </div>
-                                        <div className="col-md-6 mb-3">
-                                            <label className="form-label">New Password</label>
-                                            <input type="password" onChange={(e) => setNewPassword(e.target.value)} defaultValue="" id="password" className="form-control fw-bold"/>
-                                        </div>
-                                        <div className="col-md-6 mb-3">
-                                            <label className="form-label">Confirm New Password</label>
-                                            <input type="password" onChange={(e) => setConfirmPassword(e.target.value)} defaultValue="" id="confirm-new-pswd" className="form-control fw-bold"/>
-                                        </div>
-                                        <div className="d-grid gap-2">
-                                            { pwdError ? (
-                                                <p id="pswd-err-msg" className="text-danger m-1"><strong>{pwdError}</strong></p>
-                                            ) : null }
-                                            { pwdSuccess ? (
-                                                <p id="pswd-err-msg" className="text-success m-1"><strong>{pwdSuccess}</strong></p>
-                                            ) : null }
-                                            <button onClick={handleChangePswd} id="chg-pswd-btn" className="btn btn-primary">Change Password</button>
-                                        </div>
-                                    </div>
+                                    </form>
+
                                 </div>
                                 </>
                             ) : isOwnProfile ? (
@@ -490,34 +482,40 @@ function AccountPage() {
                                         <h5>My Lab Reservations</h5>
                                     ) : null}
                                     {/* Lab reservations table */}
-                                    <div className="table-responsive">
-                                        <table className="table table-bordered">
-                                            <thead>
-                                                <tr>
-                                                <th>Lab</th>
-                                                <th>Seats</th>
-                                                <th>Quantity</th>
-                                                <th>Reservation Details</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                {userReservations.length > 0 ? (
-                                                    userReservations.map(res => (
-                                                        <tr key={res.reservationID || res._id}>
-                                                            <td>{res.labNo}</td>
-                                                            <td>{res.selectedSeats.join(', ')}</td>
-                                                            <td>{res.qty}</td>
-                                                            <td>{res.date} at {res.timeSlot}</td>
+                                    { formData.role === "student" && isOwnProfile ? (
+                                        <>
+                                            <div className="table-responsive">
+                                                <table className="table table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                        <th>Lab</th>
+                                                        <th>Seats</th>
+                                                        <th>Quantity</th>
+                                                        <th>Reservation Details</th>
                                                         </tr>
-                                                ))
-                                                ) : (
-                                                <tr>
-                                                    <td colSpan="4">No reservations found.</td>
-                                                </tr>
-                                                )}
-                                            </tbody>
-                                        </table>
-                                    </div>
+                                                    </thead>
+                                                    <tbody>
+                                                        {userReservations.length > 0 ? (
+                                                            userReservations.map(res => (
+                                                                <tr key={res.reservationID || res._id}>
+                                                                    <td>{res.labNo}</td>
+                                                                    <td>{res.selectedSeats.join(', ')}</td>
+                                                                    <td>{res.qty}</td>
+                                                                    <td>{res.date} at {res.timeSlot}</td>
+                                                                </tr>
+                                                        ))
+                                                        ) : (
+                                                        <tr>
+                                                            <td colSpan="4">No reservations found.</td>
+                                                        </tr>
+                                                        )}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </>
+                                    ) : (
+                                        <p>Click the "Edit lab reservations" button below to make changes to existing lab reservations.</p>
+                                    ) }
                                     { isOwnProfile ? ( // "/reservationlog" should be able to manage your own (current user, regardless of role) reservations
                                         <div className="d-grid gap-2 p-0">
                                             <Link to="/reservationlog" id="manage-lab-reservations-btn" className="btn btn-primary">Edit lab reservations</Link>
@@ -546,9 +544,9 @@ function AccountPage() {
                             <i className="bi bi-info-circle-fill flex-shrink-0 me-2" aria-label="Info:"></i>
                             <strong>Notice:</strong>
                             { formData.role === "labtech" ? (
-                                <p className='my-0'>To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Edit lab reservations</strong>" button located on the "<strong>Manage Lab Reservations</strong>" pane, just right below the table containing your inital list of lab reservations.</p>
+                                <p className='my-0'>To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Edit lab reservations</strong>" button located on the "<strong>Manage Lab Reservations</strong>" pane.</p>
                             ) : formData.role === "student" && isOwnProfile ? (
-                                <p className='my-0'>To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Edit lab reservations</strong>" button located on the "<strong>My Lab Reservations</strong>" pane, just right below the table containing your inital list of lab reservations.</p>
+                                <p className='my-0'>To view more lab reservations as well as add, remove, and modify existing lab reservations, click the "<strong>Edit lab reservations</strong>" button located on the "<strong>My Lab Reservations</strong>" pane.</p>
                             ) : null}
                         </div>
                     </div>                    
