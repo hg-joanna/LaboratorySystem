@@ -14,6 +14,8 @@ function ViewSlots() {
     const [error, setError] = useState('');
     const navigate = useNavigate();
 
+    const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+
     const times = [
         "08:00 AM - 08:30 AM", "08:30 AM - 09:00 AM", "09:00 AM - 09:30 AM", "09:30 AM - 10:00 AM",
         "10:00 AM - 10:30 AM", "10:30 AM - 11:00 AM", "11:00 AM - 11:30 AM", "11:30 AM - 12:00 PM",
@@ -72,7 +74,16 @@ function ViewSlots() {
                 setUnavailableSeats(bookedData.bookedSeats);
             
             } catch (err) {
-                console.error(err);
+                await fetch('/api/errors/logError', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                page: '/viewslots',
+                error: err.message,
+                userId: currentUser.email || 'unknown user',
+                remarks: 'Failed to view availability correctly. Check Server and information provided.',
+                })
+                });
             }
 
         };
@@ -120,7 +131,7 @@ function ViewSlots() {
         }
     }, [unavailableSeats]);
 
-    //For seat a
+
     useEffect(() => {
         const modalTrigger = document.getElementById('helpModal');
         if (modalTrigger) {
@@ -130,6 +141,7 @@ function ViewSlots() {
         }
     }, []);
 
+    
   return (
     <div>
         {/* Navbar */}

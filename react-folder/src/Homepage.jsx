@@ -9,10 +9,10 @@ import pfp from './images/pfp.jpg';
 function Homepage() {
 
     const navigate = useNavigate();
+    const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
 
     function userView(){
-        const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
-
+        
         if (currentUser.role === 'student')
         {
             return 'Student';
@@ -40,8 +40,19 @@ function Homepage() {
             sessionStorage.removeItem("isLoggedIn");
             sessionStorage.removeItem("currentUser");
             navigate("/login");
-        } catch (error) {
-            console.error("Logout failed:", error);
+
+        } catch (err) {
+            
+            await fetch('/api/errors/logError', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+            page: '/homepage',
+            error: err.message,
+            userId: currentUser.email || 'unknown user',
+            remarks: 'Failed to log out properly. Check Server and information provided.',
+            })
+            });
         }
     };
 
