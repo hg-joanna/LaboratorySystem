@@ -166,17 +166,16 @@ function AccountPage() {
             setConfirmPassword("");
             setPwdSuccess("Your password has been changed successfully.");
         } catch (err) {
-                await fetch('/api/errors/logError', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                    page: '/account',
-                    error: err.message + " DETAILS: " + err.stack,
-                    userId: currentUser.idNumber || 'unknown user',
-                    remarks: 'An error occured updating password.',
-                    })
-                });
-                setError(err.message + " DETAILS: " + err.stack);
+            await fetch('/api/errors/logError', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                page: '/account',
+                error: err.message + " DETAILS: " + err.stack,
+                userId: currentUser.idNumber || 'unknown user',
+                remarks: 'An error occured updating password.',
+                })
+            });
             setPwdError(err.message + " DETAILS: " + err.stack);
         }
     };
