@@ -16,7 +16,19 @@ function AdminUserMgr() {
   useEffect(() => {
     fetch("/api/users")
       .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch users");
+        if (!res.ok) {
+          fetch('/api/errors/logError', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+              page: '/admin/userMgr',
+              error: "Failed to fetch users",
+              userId: currentUser.idNumber || 'unknown user',
+              remarks: 'Error thrown with message "Failed to fetch users".',
+              })
+          });
+          throw new Error("Failed to fetch users");
+        }
         return res.json();
       })
       .then((data) => {
@@ -29,7 +41,16 @@ function AdminUserMgr() {
         setAllUsers(filtered);
       })
       .catch((err) => {
-        console.error("Error fetching users:", err);
+        fetch('/api/errors/logError', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+            page: '/admin/userMgr',
+            error: "Error fetching users: " + err,
+            userId: currentUser.idNumber || 'unknown user',
+            remarks: 'An error has occured while attempting to fetch/enumerate users for the table to fill up.',
+            })
+        });
       });
   }, [currentUser]);
 

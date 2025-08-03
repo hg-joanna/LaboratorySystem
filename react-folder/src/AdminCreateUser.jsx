@@ -27,14 +27,16 @@ function AdminCreateUser() {
     // Other variables
     const navigate = useNavigate();
 
+     // Get currently logged in user (for logging)
+    const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
+
     useEffect(() => {
         const fetchData = async () => {
             setError(null);
             setSuccess(null);
         };   
         fetchData();
-    }, []);
-
+    }, [currentUser]);
 
     // For editing user data and Saving changes to the (MongoDB) database
     const handleSaveChanges = async (e) => {
@@ -74,6 +76,16 @@ function AdminCreateUser() {
 
             setSuccess(true);
         } catch (err) {
+            await fetch('/api/errors/logError', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                page: '/admin/userMgr/create-account',
+                error: err.message + " DETAILS: " + err.stack,
+                userId: currentUser.idNumber || 'unknown user',
+                remarks: 'Cannot create new account with new ID ' + idNumber + '.',
+                })
+            });
             setError("Failed to create account. Please try again. ");
         }
     };

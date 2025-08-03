@@ -37,13 +37,12 @@ function AccountPage() {
     const displayId = userIdParams || loggedInUserId;
     const isOwnProfile = displayId === loggedInUserId;
 
-    // Get currently logged in user (for logging)
-    const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
-
     useEffect(() => {
         const fetchData = async () => {
             setLoading(true);
             setError(null);
+            // Get currently logged in user (for logging)
+            const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
             try {
                 // Fetch user data from the API
                 const userResponse = await fetch(`/api/users/${displayId}`);
@@ -117,10 +116,12 @@ function AccountPage() {
         };
         
         fetchData();
-    }, [loggedInUserId, displayId, currentUser]); // Reruns if loggedInUserId changes
+    }, [loggedInUserId, displayId]); // Reruns if loggedInUserId changes
 
     // For checking and changing passwords
     const handleChangePswd = async (e) => {
+        // Get currently logged in user (for logging)
+        const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
         e.preventDefault();
         if (pwdError) {
             setPwdError(false);
@@ -166,17 +167,16 @@ function AccountPage() {
             setConfirmPassword("");
             setPwdSuccess("Your password has been changed successfully.");
         } catch (err) {
-                await fetch('/api/errors/logError', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                    page: '/account',
-                    error: err.message + " DETAILS: " + err.stack,
-                    userId: currentUser.idNumber || 'unknown user',
-                    remarks: 'An error occured updating password.',
-                    })
-                });
-                setError(err.message + " DETAILS: " + err.stack);
+            await fetch('/api/errors/logError', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                page: '/account',
+                error: err.message + " DETAILS: " + err.stack,
+                userId: currentUser.idNumber || 'unknown user',
+                remarks: 'An error occured updating password.',
+                })
+            });
             setPwdError(err.message + " DETAILS: " + err.stack);
         }
     };
@@ -184,6 +184,8 @@ function AccountPage() {
 
     // For editing user data and Saving changes to the (MongoDB) database
     const handleSaveChanges = async () => {
+        // Get currently logged in user (for logging)
+        const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
         if (inputError) {
             setInputError(false);
         }
@@ -248,6 +250,8 @@ function AccountPage() {
 
     // For deleting the account
     const handleDeleteAccount = async () => {
+        // Get currently logged in user (for logging)
+        const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
         try {
             const responseDeleteAssocReservations = await fetch(`/api/reservations/user/${formData.idNumber}`, { method: "DELETE" });
             if (!responseDeleteAssocReservations.ok) {
