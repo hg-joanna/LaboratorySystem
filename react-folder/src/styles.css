@@ -207,7 +207,7 @@ input[type="radio"] {
 }
 
 /*Homepage: Button SVGs from Bootstrap*/
-.bi.bi-search,.bi.bi-laptop, .bi.bi-archive, .bi.bi-eye {
+.bi.bi-search,.bi.bi-laptop, .bi.bi-archive, .bi.bi-eye, .bi.bi-person-plus-fill {
     font-size: 45px;
     padding-right: 40px;
 }
