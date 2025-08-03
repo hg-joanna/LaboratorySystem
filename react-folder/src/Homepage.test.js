@@ -9,14 +9,14 @@ const user = userEvent.setup()
 
 // set a user -- student 
 beforeEach(() => {
-  sessionStorage.setItem('currentUser', JSON.stringify({ role: 'student' }));
+  sessionStorage.setItem("currentUser", JSON.stringify({ role: "student" }));
 });
 
-function wrapper({children}){
+function wrapper(){
     return (
-        <MemoryRouter initialEntries={['/']}>
+        <MemoryRouter initialEntries={["/"]}>
             <Routes>
-                <Route path="/" element={children} />
+                <Route path="/" element={<Homepage />} />
                 <Route path="/reserve-step1" element={<div>Reserve a Seat</div>} />
                 <Route path="/viewslots" element={<div>View Available Seats</div>} />
                 <Route path="/searchusers" element={<div>Search Users</div>} />

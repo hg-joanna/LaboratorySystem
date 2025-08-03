@@ -235,6 +235,7 @@ function ViewSlots() {
 
                                         return (
                                             <button
+                                            data-testid="seat"
                                             key={seat_no}
                                             className= {`seat ${isUnavailable ? 'booked' : ''}`}
                                             data-bs-toggle="popover"
@@ -267,6 +268,7 @@ function ViewSlots() {
 
                                         return (
                                             <button
+                                            data-testid="seat"
                                             key={seat_no}
                                             className= {`seat ${isUnavailable ? 'booked' : ''}`}
                                             data-bs-toggle="popover"
