@@ -75,7 +75,7 @@ function AdminHomepage() {
 
                     <Link to= "/admin/userMgr">
                         <button>
-                            <i className="bi bi-person-plus-fill"></i>
+                            <i className="bi bi-person-plus"></i>
                             <span>Create user account</span>
                         </button>
                     </Link>
