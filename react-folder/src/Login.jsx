@@ -70,6 +70,17 @@ const Login = () => {
 
     navigate("/homepage");
   } catch (err) {
+    await fetch('/api/errors/logError', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        page: '/login',
+        error: err.message,
+        userId: email|| 'unknown acc',
+        remarks: 'Front end login error. Check Server and information provided.',
+      })
+    });
+
     setLoginError("Login failed. Please check the information and try again.");
   }
 };

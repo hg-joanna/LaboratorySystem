@@ -29,6 +29,9 @@ app.use('/api/users', userController);
 const reservationController = require('./controllers/reservationController');
 app.use('/api/reservations', reservationController);
 
+const errorController = require('./controllers/errorController');
+app.use('/api/errors', errorController);
+
 // Base route
 app.get("/", (req, res) => {
   res.send("Server is running");
