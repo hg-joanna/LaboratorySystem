@@ -76,7 +76,7 @@ const Login = () => {
       body: JSON.stringify({
         page: '/login',
         error: err.message,
-        userId: email|| 'unknown acc',
+        userId: email|| 'unknown user',
         remarks: 'Front end login error. Check Server and information provided.',
       })
     });
