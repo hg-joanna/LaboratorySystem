@@ -27,16 +27,13 @@ function AdminCreateUser() {
     // Other variables
     const navigate = useNavigate();
 
-     // Get currently logged in user (for logging)
-    const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
-
     useEffect(() => {
         const fetchData = async () => {
             setError(null);
             setSuccess(null);
         };   
         fetchData();
-    }, [currentUser]);
+    }, []);
 
     // For editing user data and Saving changes to the (MongoDB) database
     const handleSaveChanges = async (e) => {
@@ -76,6 +73,8 @@ function AdminCreateUser() {
 
             setSuccess(true);
         } catch (err) {
+            // Get currently logged in user (for logging)
+            const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
             await fetch('/api/errors/logError', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -135,7 +134,7 @@ function AdminCreateUser() {
                 <>
                     <div class="alert alert-danger mx-5 p-2" role="alert">
                         <i class="bi bi-x-circle-fill px-2"></i>
-                        {error}
+                        <strong>{error}</strong>
                     </div>
                 </>   
             ) : null}
