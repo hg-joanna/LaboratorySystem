@@ -50,16 +50,7 @@ function Reserve2() {
                 setUnavailableSeats(seats);
             }
             catch (err) {
-                await fetch('/api/errors/logError', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    page: '/reserve-step2',
-                    error: err.message,
-                    userId: currentUser.email || 'unknown user',
-                    remarks: 'Failed to view availability correctly. Check Server and information provided.',
-                })
-                });
+                console.error(err);
             }
 
         };
@@ -182,18 +173,7 @@ function Reserve2() {
              return true;
 
         } catch (err) {
-
-            await fetch('/api/errors/logError', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                page: '/reserve-step2',
-                error: err.message,
-                userId: currentUser.email || 'unknown user',
-                remarks: 'Failed to validate ID number. Check Server and information provided.',
-            })
-            });
-
+            console.error(err);
             return false;
         }
     }
@@ -229,7 +209,6 @@ function Reserve2() {
         }
 
         try {
-
             const response = await fetch(endpoint, {
                 method: method,
                 headers: { 'Content-Type': 'application/json' },
@@ -269,21 +248,12 @@ function Reserve2() {
             
             
         } catch (err) {
-
-            await fetch('/api/errors/logError', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                page: '/reserve-step2',
-                error: err.message,
-                userId: currentUser.email || 'unknown user',
-                remarks: 'Failed to confirm reservation. Check Server and information provided.',
-            })
-            });
-
+            console.error('Error confirming reservation:', err);
             alert('Error confirming reservation.');
         }
     };
+
+
 
     // student id form box for the lab tech
     let labtechStudentID = null;
