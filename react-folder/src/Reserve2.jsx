@@ -369,6 +369,7 @@ function Reserve2() {
                             const isSelected = selectedSeats.includes(seat_no);
                             return (
                                 <button
+                                data-testid="seat"
                                 key={seat_no}
                                 className={`seat ${isUnavailable ? 'booked' : ''} ${isSelected ? 'toggled' : ''}`}
                                 disabled={isUnavailable}
@@ -389,6 +390,7 @@ function Reserve2() {
                             const isSelected = selectedSeats.includes(seat_no);
                             return (
                                 <button
+                                data-testid="seat"
                                 key={seat_no}
                                 className={`seat ${isUnavailable ? 'booked' : ''} ${isSelected ? 'toggled' : ''}`}
                                 disabled={isUnavailable}

@@ -10,7 +10,7 @@ describe("Reserve1 Component", () => {
     jest.clearAllMocks();
   });
 
-  const renderReserve1= () => {
+  const renderReserve1 = () => {
     render(
       <BrowserRouter>
         <Reserve1 />
@@ -18,7 +18,7 @@ describe("Reserve1 Component", () => {
     );
   };
 
-  test("Reserve 1 shows error if no lab is selected", () => {
+  it("Reserve 1 shows error if no lab is selected", () => {
     renderReserve1();
 
     fireEvent.click(screen.getByText(/View Seats/i));
@@ -26,21 +26,18 @@ describe("Reserve1 Component", () => {
     expect(screen.getByText("Please select a lab.")).toBeInTheDocument();
   });
 
-  test("Reserve 1 shows error if date is not within one week from today", () => {
+  it("Reserve 1 shows error if date is not within one week from today", () => {
     renderReserve1();
 
     fireEvent.click(screen.getByText("G404"));
-    fireEvent.change(screen.getByLabelText(/SELECT DATE/i), {
-      target: { value: "2025-09-04" }, // one month
-    });
-    fireEvent.change(screen.getByLabelText(/SELECT TIME SLOT/i), {
-      target: { value: "10:00 AM - 10:30 AM" },
-    });
+
+    fireEvent.change(screen.getByLabelText(/SELECT DATE/i), {target: { value: "2025-09-04" },});
+
+    fireEvent.change(screen.getByLabelText(/SELECT TIME SLOT/i), {target: { value: "10:00 AM - 10:30 AM" },});
+
     fireEvent.click(screen.getByText(/View Seats/i));
 
     expect(
-      screen.getByText("Please select a date within 7 days from today.")
-    ).toBeInTheDocument();
+      screen.getByText("Please select a date within 7 days from today.")).toBeInTheDocument();
   });
-
 });
