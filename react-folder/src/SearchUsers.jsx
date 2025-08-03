@@ -92,7 +92,7 @@ function SearchUsers() {
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
           />
-          <small id="searchBoxHelpBlock" class="form-text text-muted">
+          <small id="searchBoxHelpBlock" className="form-text text-muted">
             Type in any name of any user or their roles on the search box. As you type, the results on the table below will automatically refresh based on what you've already typed.
           </small>
         </div>
