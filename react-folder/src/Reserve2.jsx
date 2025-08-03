@@ -92,7 +92,7 @@ function Reserve2() {
         {
             setSelectedSeats(stillAvailableSeats);
         }
-    }, [unavailableSeats]); 
+    }, [unavailableSeats, selectedSeats]); 
 
     // looping of seats for the html
     const seat_plan = [];
@@ -227,8 +227,6 @@ function Reserve2() {
                     anonymous: anonymous ? 1 : 0
                 })
             });
-
-            const result = await response.json();
 
             if (!response.ok) {
                 alert('Failed reservation no');
