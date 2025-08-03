@@ -34,6 +34,10 @@ function AdminAccountPage() {
     const { uid: userIdParams } = useParams();
     const displayId = userIdParams || loggedInUserId;
 
+    // Get currently logged in user (for logging)
+    const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
+
+
     useEffect(() => {
         const fetchData = async () => {
             setLoading(true);
@@ -42,6 +46,16 @@ function AdminAccountPage() {
                 // Fetch user data from the API
                 const userResponse = await fetch(`/api/users/${displayId}`);
                 if (!userResponse.ok) {
+                    await fetch('/api/errors/logError', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                        page: '/admin/userMgr/account',
+                        error: "User not found",
+                        userId: currentUser.idNumber || 'unknown user',
+                        remarks: 'Error thrown with message "User Not found".',
+                        })
+                    });
                     throw new Error('User not found.');
                 }
                 const userData = await userResponse.json();
@@ -61,6 +75,16 @@ function AdminAccountPage() {
                 });
 
             } catch (err) {
+                await fetch('/api/errors/logError', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                    page: '/admin/userMgr/account',
+                    error: err.message + " DETAILS: " + err.stack,
+                    userId: currentUser.idNumber || 'unknown user',
+                    remarks: 'An error occured retrieving user details and its associated reservations.',
+                    })
+                });            
                 setError(err.message + " DETAILS: " + err.stack);
             } finally {
                 setLoading(false);
@@ -68,7 +92,7 @@ function AdminAccountPage() {
         };
         
         fetchData();
-    }, [loggedInUserId, displayId]); // Reruns if loggedInUserId changes
+    }, [loggedInUserId, displayId, currentUser]); // Reruns if loggedInUserId changes
 
     // For checking and changing passwords
     const handleChangePswd = async (e) => {
@@ -112,6 +136,16 @@ function AdminAccountPage() {
             setConfirmPassword("");
             setPwdSuccess("Your password has been changed successfully.");
         } catch (err) {
+                await fetch('/api/errors/logError', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                    page: '/admin/userMgr/account',
+                    error: err.message + " DETAILS: " + err.stack,
+                    userId: currentUser.idNumber || 'unknown user',
+                    remarks: 'An error occured updating password.',
+                    })
+                });
             setPwdError(err.message + " DETAILS: " + err.stack);
         }
     };
@@ -151,6 +185,16 @@ function AdminAccountPage() {
             });
 
             if (!response.ok) {
+                await fetch('/api/errors/logError', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                    page: '/admin/userMgr/account',
+                    error: "Failed to save changes.",
+                    userId: currentUser.idNumber || 'unknown user',
+                    remarks: 'Error thrown with message "Failed to save changes".',
+                    })
+                });
                 throw new Error('Failed to save changes.');
             }
 
@@ -162,6 +206,16 @@ function AdminAccountPage() {
             }
             setIsEditMode(false);
         } catch (err) {
+            await fetch('/api/errors/logError', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                page: '/admin/userMgr/account',
+                error: err.message + " DETAILS: " + err.stack,
+                userId: currentUser.idNumber || 'unknown user',
+                remarks: 'An error occured saving changes for user with ID ' + currentUser.idNumber + '.',
+                })
+            });
             setError(err.message + " DETAILS: " + err.stack);
         }
     };
@@ -179,13 +233,46 @@ function AdminAccountPage() {
     const handleDeleteAccount = async () => {
         try {
             const responseDeleteAssocReservations = await fetch(`/api/reservations/user/${formData.idNumber}`, { method: "DELETE" });
-            if (!responseDeleteAssocReservations.ok) throw new Error("Failed to delete reservations associated to the account that's about to get deleted.");
+            if (!responseDeleteAssocReservations.ok) {
+                await fetch('/api/errors/logError', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                    page: '/admin/userMgr/account',
+                    error: "Failed to delete reservations associated to the account that's about to get deleted.",
+                    userId: currentUser.idNumber || 'unknown user',
+                    remarks: 'Cannot delete all associated reservations to the user that is about to get deleted.',
+                    })
+                });
+                throw new Error("Failed to delete reservations associated to the account that's about to get deleted.");
+            }
 
             const responseDeleteAccount = await fetch(`/api/users/${formData.idNumber}`, { method: "DELETE" });
-            if (!responseDeleteAccount.ok) throw new Error("Failed to delete account.");
-
+            if (!responseDeleteAccount.ok) {
+                await fetch('/api/errors/logError', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                    page: '/admin/userMgr/account',
+                    error: "Failed to delete account.",
+                    userId: currentUser.idNumber || 'unknown user',
+                    remarks: 'Cannot delete the currently logged in account.',
+                    })
+                });
+                throw new Error("Failed to delete account.");
+            }
             setIsAccountDeleted(true);
         } catch (err) {
+            await fetch('/api/errors/logError', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                page: '/admin/userMgr/account',
+                error: err.message + " DETAILS: " + err.stack,
+                userId: currentUser.idNumber || 'unknown user',
+                remarks: 'An error occured deleting the user with ID ' + currentUser.idNumber + '.',
+                })
+            });
             setError(err.message + " DETAILS: " + err.stack);
         }
     };

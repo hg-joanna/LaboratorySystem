@@ -52,7 +52,7 @@ function AccountPage() {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                        page: '/AccountPage',
+                        page: '/account',
                         error: "User not found",
                         userId: currentUser.idNumber || 'unknown user',
                         remarks: 'Error thrown with message "User Not found".',
@@ -68,7 +68,7 @@ function AccountPage() {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                        page: '/AccountPage',
+                        page: '/account',
                         error: "User not found",
                         userId: currentUser.idNumber || 'unknown user',
                         remarks: 'Error thrown with message "User Not found". An (unauthorized) attempt to view the admin profile details have been made. The frontend was able to block this.',
@@ -104,7 +104,7 @@ function AccountPage() {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                page: '/AccountPage',
+                page: '/account',
                 error: err.message + " DETAILS: " + err.stack,
                 userId: currentUser.idNumber || 'unknown user',
                 remarks: 'An error occured retrieving user details and its associated reservations.',
@@ -167,14 +167,14 @@ function AccountPage() {
             setPwdSuccess("Your password has been changed successfully.");
         } catch (err) {
                 await fetch('/api/errors/logError', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                page: '/AccountPage',
-                error: err.message + " DETAILS: " + err.stack,
-                userId: currentUser.idNumber || 'unknown user',
-                remarks: 'An error occured updating password.',
-                })
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                    page: '/account',
+                    error: err.message + " DETAILS: " + err.stack,
+                    userId: currentUser.idNumber || 'unknown user',
+                    remarks: 'An error occured updating password.',
+                    })
                 });
                 setError(err.message + " DETAILS: " + err.stack);
             setPwdError(err.message + " DETAILS: " + err.stack);
@@ -210,7 +210,7 @@ function AccountPage() {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                    page: '/AccountPage',
+                    page: '/account',
                     error: "Failed to save changes.",
                     userId: currentUser.idNumber || 'unknown user',
                     remarks: 'Error thrown with message "Failed to save changes".',
@@ -224,14 +224,14 @@ function AccountPage() {
             setIsEditMode(false);
         } catch (err) {
             await fetch('/api/errors/logError', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-            page: '/AccountPage',
-            error: err.message + " DETAILS: " + err.stack,
-            userId: currentUser.idNumber || 'unknown user',
-            remarks: 'An error occured saving changes for user with ID ' + currentUser.idNumber + '.',
-            })
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                page: '/account',
+                error: err.message + " DETAILS: " + err.stack,
+                userId: currentUser.idNumber || 'unknown user',
+                remarks: 'An error occured saving changes for user with ID ' + currentUser.idNumber + '.',
+                })
             });
             setError(err.message + " DETAILS: " + err.stack);
         }
@@ -255,7 +255,7 @@ function AccountPage() {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                    page: '/AccountPage',
+                    page: '/account',
                     error: "Failed to delete reservations associated to the account that's about to get deleted.",
                     userId: currentUser.idNumber || 'unknown user',
                     remarks: 'Cannot delete all associated reservations to the user that is about to get deleted.',
@@ -270,7 +270,7 @@ function AccountPage() {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                    page: '/AccountPage',
+                    page: '/account',
                     error: "Failed to delete account.",
                     userId: currentUser.idNumber || 'unknown user',
                     remarks: 'Cannot delete the currently logged in account.',
@@ -282,14 +282,14 @@ function AccountPage() {
             setIsAccountDeleted(true);
         } catch (err) {
             await fetch('/api/errors/logError', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-            page: '/AccountPage',
-            error: err.message + " DETAILS: " + err.stack,
-            userId: currentUser.idNumber || 'unknown user',
-            remarks: 'An error occured deleting the user with ID ' + currentUser.idNumber + '.',
-            })
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                page: '/account',
+                error: err.message + " DETAILS: " + err.stack,
+                userId: currentUser.idNumber || 'unknown user',
+                remarks: 'An error occured deleting the user with ID ' + currentUser.idNumber + '.',
+                })
             });
             setError(err.message + " DETAILS: " + err.stack);
         }
