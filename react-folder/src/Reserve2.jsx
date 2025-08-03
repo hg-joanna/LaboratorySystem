@@ -51,8 +51,9 @@ function Reserve2() {
                 const res = await fetch(`/api/reservations/booked-seats?lab=${pending.labNo}&date=${pending.date}&time=${pending.timeSlot}`)
                 const bookedData = await res.json(); 
                 const seats = bookedData.bookedSeats;
-                const filtered = seats.filter(seat => !pending.selectedSeats.includes(seat.seatNo));
-                setUnavailableSeats(filtered);
+                //const filtered = seats.filter(seat => !pending.selectedSeats.includes(seat.seatNo));
+                setUnavailableSeats(seats);
+                //console.log(seats);
 
             }
             catch (err) {
@@ -70,6 +71,7 @@ function Reserve2() {
 
     }, [navigate]);
 
+
     // looping of seats for the html
     const seat_plan = [];
     for(let i = 0; i < 4; i++)
@@ -86,7 +88,11 @@ function Reserve2() {
 
     function toggleSeat(seatNo){
         if(unavailableSeats.includes(seatNo))
+        {
+            setError("Sorry! Some of your selected seats were just reserved by another user.");
             return;
+        }
+            
 
         const selected = selectedSeats.includes(seatNo);
 
@@ -105,23 +111,52 @@ function Reserve2() {
         }
     }
 
-    function idNumValidation(){
+    async function idNumValidation(){
         const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
 
-        if (!currentUser){
+        if (!currentUser)
+        {
             alert('No user logged in.');
             return false;
         }
 
-        if ((currentUser.role === 'labtech' || currentUser.role === 'admin') && !studentID){
+        if ((currentUser.role === 'labtech' || currentUser.role === 'admin') && !studentID)
+        {
             setError("Enter the student's ID Number.");
             return false;
         }
 
-        return true;
+        try {
+            const res = await fetch (`api/users/id/${studentID}`);
+            if (res.status === 404)
+            {
+                setError("The student has not registered their account in the system.");
+                return false;
+            }
+
+             const account = await res.json();
+
+             console.log(account)
+
+             if (account.role !== 'student')
+             {
+                setError("The ID Number that you entered does not belong to student");
+                return false;
+             }
+
+             setError('');
+             return true;
+
+        } catch (err) {
+            console.log(err);
+            setError("Error occurred during ID validation.");
+            return false;
+        }
     }
 
     const confirmReservation = async () => {
+
+        setError('');
 
         if(selectedSeats.length < qty)
         {
@@ -129,7 +164,10 @@ function Reserve2() {
             return;
         }
 
-        if (!idNumValidation()) return;
+        const isValidID = await idNumValidation();
+        if (!isValidID) return;
+
+
 
         const pending = JSON.parse(sessionStorage.getItem('pendingReservation'));
         const isEditing = (pending && pending.isEditing === true);
