@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import "./styles.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
+import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import pfp from './images/pfp.jpg';
 import logo from './images/logo.png';
 
@@ -12,14 +13,37 @@ function ReservationLog() {
     const navigate = useNavigate();
 
     const [allReservations, setAllReservations] = useState([]);
+    const [reservationToDelete, setReservationToDelete] = useState(null);
+
     const [selectedLab, setSelectedLab] = useState("");
     const [selectedDate, setSelectedDate] = useState("");
     const [selectedTime, setSelectedTime] = useState("");
 
+    const deleteReservation = async (reservationID) => {
+        try {
+            const responseDeleteReservation = await fetch(`/api/reservations/${reservationID}`, { method: "DELETE" });
+            if (!responseDeleteReservation.ok) throw new Error("Failed to delete reservation.");
+
+            setAllReservations((filtered) => 
+              filtered.filter(reservation => reservation.reservationID !== reservationID));
+        } catch (err) {
+        }
+    };
 
     useEffect(() => {
+        const deleteReservationModal = document.getElementById('deleteReservationModal');
+        if (deleteReservationModal) {
+          import('bootstrap').then(({ Modal }) => {
+              Modal.getOrCreateInstance(deleteReservationModal);
+          }
+        )
+        }
+    }, [])
+
+    // For the filtering the reservation list based on account role
+    useEffect(() => {
         if (currentUser.role === "student") {
-            fetch("/api/reservations")
+            fetch('/api/reservations')
             .then((res) => {
                 if (!res.ok) throw new Error("Failed to fetch reservations");
                 return res.json();
@@ -38,7 +62,7 @@ function ReservationLog() {
                 console.error("Error fetching reservations:", err);
             });
         } else {
-            fetch("/api/reservations")
+            fetch('/api/reservations')
             .then((res) => {
                 if (!res.ok) throw new Error("Failed to fetch reservations");
                 return res.json();
@@ -150,7 +174,7 @@ function ReservationLog() {
           {/* Clear Button */}
         <button
         id="reservation-search-btn" 
-        class="btn reservation-search-btn text-white px-4 py-2"
+        className="btn reservation-search-btn text-white px-4 py-2"
         onClick={() => {
             setSelectedLab("");
             setSelectedDate("");
@@ -186,7 +210,8 @@ function ReservationLog() {
                 <th className="fixed-col text-center">RESERVATION DATE</th>
                 <th className="fixed-col text-center">TIME SLOT</th>
                 <th className="fixed-col text-center">REFERENCE NO.</th>
-                <th className="fixed-col text-center">EDIT RESERVATION (<i className="bi bi-pencil-square"></i>)</th>
+                <th className="fixed-col text-center">EDIT (<i className="bi bi-pencil-square"></i>)</th>
+                <th className="fixed-col text-center">DELETE (<i className="bi bi-trash3"></i>)</th>
               </tr>
             </thead>
             {/* Placeholder for dynamic reservation data */}
@@ -206,8 +231,17 @@ function ReservationLog() {
                             <td className="text-center reference-number">{res.reservationID}</td>
                             <td className="text-center reservation-link">
                                 <a href={res.reservationLink}>
-                                    <i className="bi bi-pencil-square text-black"></i>
+                                    <i className="bi bi-pencil-square text-primary"></i>
                                 </a>
+                            </td>
+                            <td className="text-center reservation-delete">
+                                <button 
+                                className="btn p-0 border-0 bg-transparent"
+                                data-bs-toggle="modal" 
+                                data-bs-target="#deleteReservationModal"
+                                onClick={() => setReservationToDelete(res.reservationID)}>
+                                    <i className="bi bi-trash3 text-danger"></i>
+                                </button>
                             </td>
                         </tr>
                     ))
@@ -228,6 +262,31 @@ function ReservationLog() {
           </table>
         </main>
       </div>
+
+        {/* Delete Reservation Modal */}
+        <div className="modal fade" id="deleteReservationModal" data-bs-backdrop="static" data-bs-keyboard="false" tabIndex="-1" aria-labelledby="deleteReservationModal" aria-hidden="true">
+            <div className="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+                <div className="modal-content">
+                <div className="modal-header">
+                    <h1 className="modal-title fs-5 text-danger" id="modalLabel">Delete Reservation</h1>
+                    <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div className="modal-body">
+                    <h6 className="text-danger"><strong>Are you sure you want to delete your reservation?</strong></h6>
+                    Once you've deleted your reservation, it will be permanently deleted.
+                    <br></br>
+                    <br></br>
+                    <strong className="text-danger">THIS CANNOT BE UNDONE.</strong>
+                </div>
+                <div className="modal-footer">
+                    <button type="button" className="btn btn-danger rounded-5" data-bs-dismiss="modal" id="deleteAcc-button" 
+                    onClick={() => {deleteReservation(reservationToDelete); setReservationToDelete(null);}}>Yes</button>
+                    <button type="button" className="btn btn-primary" data-bs-dismiss="modal">No</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
     </div>
   );
 }
