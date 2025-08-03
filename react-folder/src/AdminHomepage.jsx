@@ -4,20 +4,10 @@ import "bootstrap/dist/css/bootstrap.min.css"; // Bootstrap 5
 import "bootstrap-icons/font/bootstrap-icons.css"; // Bootstrap icons
 import logo from './images/logo.png';
 import homepagesmiski from './images/homepage_smiski.png';
-import pfp from './images/pfp.jpg';
 
 function AdminHomepage() {
 
     const navigate = useNavigate();
-
-    function userView(){
-        const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
-
-        if (currentUser.role === 'admin')
-        {
-            return 'Administrator';
-        }
-    }
 
     //handle logouts (session cookie removal)
     const handleLogout = async () => {

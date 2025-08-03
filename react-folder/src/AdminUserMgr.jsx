@@ -74,7 +74,8 @@ function AdminUserMgr() {
       <div className="container-fluid">
         <h1 className="mb-0">User Manager</h1>
         {/* SEARCH BAR */}
-          <div className="mb-0 gap-2 col-md-10 py-4">
+        <div className="container-fluid d-flex justify-content-center align-items-center w-100 my-3">
+          <div className="mb-0 gap-2 col-md-9">
             <input
               type="search"
               id="search-input"
@@ -87,12 +88,14 @@ function AdminUserMgr() {
               Type in any name of any user or their roles on the search box. As you type, the results on the table below will automatically refresh based on what you've already typed.
             </small>
           </div>
-          <div className="p-1 mx-3 col-md-2">
-            <Link to="/admin/userMgr/createAccount" className="btn btn-primary btn-lg">
-              <i className="bi bi-person-plus-fill me-1" /> Create new account
-            </Link>
-          </div>
+        <div className="p-1 mx-3 col-md-2">
+          <Link to="/admin/userMgr/createAccount" className="btn btn-primary btn-lg">
+            <i className="bi bi-person-plus-fill me-1" /> Create new account
+          </Link>
         </div>
+        </div>
+        
+      </div>
 
         <main className="row r1-main gx-6 d-flex justify-content-center py-0">
           <table className="table table-spacing fixed-table" data-user-data-container="true">
