@@ -25,7 +25,7 @@ function ReservationLog() {
             if (!responseDeleteReservation.ok) throw new Error("Failed to delete reservation.");
 
             setAllReservations((filtered) => 
-              filtered.filter(reservation => reservation.reservationID !== reservationID));
+            filtered.filter(reservation => reservation.reservationID !== reservationID));
         } catch (err) {
             await fetch('/api/errors/logError', {
                 method: 'POST',
@@ -33,10 +33,12 @@ function ReservationLog() {
                 body: JSON.stringify({
                 page: '/reservationLog',
                 error: err.message,
-                userId: email|| 'unknown user',
+                userId: currentUser.idNumber || 'unknown user',
                 remarks: 'Deleting reservation error. Check Server and information provided.',
-            })
-        }};
+              })
+            });
+        }
+    }
 
     useEffect(() => {
         const deleteReservationModal = document.getElementById('deleteReservationModal');
@@ -67,16 +69,17 @@ function ReservationLog() {
             setAllReservations(filtered);
             })
             .catch((err) => {
-                 await fetch('/api/errors/logError', {
+                fetch('/api/errors/logError', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                     page: '/reservationLog',
                     error: err.message,
-                    userId: email|| 'unknown user',
+                    userId: currentUser.idNumber || 'unknown user',
                     remarks: 'Filtering reservations for student had an error. Check Server and information provided.',
+                  })
                 })
-            }};
+              });
         } else {
             fetch('/api/reservations')
             .then((res) => {
@@ -92,20 +95,19 @@ function ReservationLog() {
             setAllReservations(filtered);
             })
             .catch((err) => {
-                 await fetch('/api/errors/logError', {
+                fetch('/api/errors/logError', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                     page: '/reservationLog',
                     error: err.message,
-                    userId: email|| 'unknown user',
+                    userId: currentUser.idNumber || 'unknown user',
                     remarks: 'Filtering reservations had an error. Check Server and information provided.',
                 })
-            }};
+              })
+            });
         }
     }, [currentUser]);
-
-
 
   return (
     <div className="search-users-container">
@@ -291,28 +293,27 @@ function ReservationLog() {
         <div className="modal fade" id="deleteReservationModal" data-bs-backdrop="static" data-bs-keyboard="false" tabIndex="-1" aria-labelledby="deleteReservationModal" aria-hidden="true">
             <div className="modal-dialog modal-dialog-scrollable modal-dialog-centered">
                 <div className="modal-content">
-                <div className="modal-header">
-                    <h1 className="modal-title fs-5 text-danger" id="modalLabel">Delete Reservation</h1>
-                    <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div className="modal-body">
-                    <h6 className="text-danger"><strong>Are you sure you want to delete your reservation?</strong></h6>
-                    Once you've deleted your reservation, it will be permanently deleted.
-                    <br></br>
-                    <br></br>
-                    <strong className="text-danger">THIS CANNOT BE UNDONE.</strong>
-                </div>
-                <div className="modal-footer">
-                    <button type="button" className="btn btn-danger rounded-5" data-bs-dismiss="modal" id="deleteAcc-button" 
-                    onClick={() => {deleteReservation(reservationToDelete); setReservationToDelete(null);}}>Yes</button>
-                    <button type="button" className="btn btn-primary" data-bs-dismiss="modal">No</button>
-                </div>
+                  <div className="modal-header">
+                      <h1 className="modal-title fs-5 text-danger" id="modalLabel">Delete Reservation</h1>
+                      <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div className="modal-body">
+                      <h6 className="text-danger"><strong>Are you sure you want to delete your reservation?</strong></h6>
+                      Once you've deleted your reservation, it will be permanently deleted.
+                      <br></br>
+                      <br></br>
+                      <strong className="text-danger">THIS CANNOT BE UNDONE.</strong>
+                  </div>
+                  <div className="modal-footer">
+                      <button type="button" className="btn btn-danger rounded-5" data-bs-dismiss="modal" id="deleteAcc-button" 
+                      onClick={() => {deleteReservation(reservationToDelete); setReservationToDelete(null);}}>Yes</button>
+                      <button type="button" className="btn btn-primary" data-bs-dismiss="modal">No</button>
+                  </div>
                 </div>
             </div>
         </div>
-
     </div>
   );
-}
+};
 
 export default ReservationLog;
