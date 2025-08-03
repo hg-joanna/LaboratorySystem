@@ -61,7 +61,7 @@ function ViewSlots() {
             return;
         } 
 
-        setError(''); // Reset error message
+        setError('');
 
 
         const viewAvailability = async () => {
@@ -69,12 +69,10 @@ function ViewSlots() {
             try {
                 const res = await fetch(`/api/reservations/booked-seats?lab=${selectedLab}&date=${selectedDate}&time=${selectedTime}`)
                 const bookedData = await res.json();
-                console.log(bookedData);
                 setUnavailableSeats(bookedData.bookedSeats);
             
             } catch (err) {
-                console.log(err);
-                setError("Error fetching seats");
+                console.error(err);
             }
 
         };
@@ -255,7 +253,6 @@ function ViewSlots() {
                                             }
                                         }
 
-                                        console.log(`Seat ${seat_no} popover content: ${reservationDetails}`);
                                         return (
                                             <button
                                             key={seat_no}

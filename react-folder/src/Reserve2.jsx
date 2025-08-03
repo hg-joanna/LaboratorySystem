@@ -50,8 +50,7 @@ function Reserve2() {
                 setUnavailableSeats(seats);
             }
             catch (err) {
-                console.log(err);
-                setError("Error fetching seats");
+                console.error(err);
             }
 
         };
@@ -164,8 +163,6 @@ function Reserve2() {
 
              const account = await res.json();
 
-             console.log(account)
-
              if (account.role !== 'student')
              {
                 setError("The ID Number that you entered does not belong to student");
@@ -176,8 +173,7 @@ function Reserve2() {
              return true;
 
         } catch (err) {
-            console.log(err);
-            setError("Error occurred during ID validation.");
+            console.error(err);
             return false;
         }
     }

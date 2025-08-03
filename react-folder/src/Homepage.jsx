@@ -51,9 +51,7 @@ function Homepage() {
     <div className="homepage-container">
         <section className="homepage-header">
             <div className="homepage-header-left">
-                {/*TODO: Add "Student" or "Lab Technician" */}
                 <p id="role-view"> {userView()} View</p>
-                {/*TODO: fix style sori*/}
                 <button onClick={handleLogout} id="logout-link" className="btn btn-link p-0">Log Out</button>
             </div>
 
