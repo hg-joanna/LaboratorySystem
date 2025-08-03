@@ -437,7 +437,7 @@ function Reserve2() {
                     <div className ="reservation-confirm">
                         <button onClick={confirmReservation}>CONFIRM</button></div>
                 </div>
-                {error && <div className="mt-3 alert alert-danger">{error}</div>}
+                {error && <div className="mt-3 alert alert-danger" id = "reserve2-error">{error}</div>}
             </section> 
         </main>
         </div>

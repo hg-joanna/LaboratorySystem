@@ -543,7 +543,7 @@ body h1 {
 
 .details-content-row{
     display: flex;
-    margin: 0 20px;
+    margin: 0 40px;
     padding-top: 15px;
     gap: 50px; /*gap between each box*/
 }
@@ -604,6 +604,10 @@ body h1 {
     /*text*/
     color: white;
     font-size: 20px;
+}
+
+#reserve2-error{
+    margin: 25px;
 }
 
 
