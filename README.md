@@ -81,3 +81,18 @@ npm start
 ```
 
 This should automatically open De Lab Salle’s login page in your browser. By this point, you should be able to navigate through the web application.
+
+---
+### UNIT TESTING
+
+To run tests, open a new command prompt (or terminal) in the `react-folder`
+
+```bash
+npm test
+```
+
+In the case that there is a module not found error, for react-router-dom
+
+```bash
+npm install react-router-dom@6
+```
