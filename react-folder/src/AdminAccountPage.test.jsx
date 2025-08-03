@@ -1,6 +1,6 @@
 import AdminAccountPage from "./AdminAccountPage";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { BrowserRouter } from "react-router-dom";
+import { MemoryRouter } from "react-router-dom";
 import '@testing-library/jest-dom';
 
 describe("Editing/Updating other accounts", () => {
