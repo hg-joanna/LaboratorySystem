@@ -75,7 +75,7 @@ function AdminUserMgr() {
             </button>
           </li>
           <li className="nav-item">
-            <Link to="/homepage" className="btn btn-primary btn-sm">
+            <Link to="/" className="btn btn-primary btn-sm">
               <i className="bi bi-house-door-fill me-1" /> Home
             </Link>
           </li>

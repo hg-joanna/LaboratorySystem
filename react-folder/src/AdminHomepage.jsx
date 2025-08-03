@@ -73,7 +73,7 @@ function AdminHomepage() {
                         </button>
                     </Link>
 
-                    <Link to= "/admin/userMgr">
+                    <Link to= "/admin/userMgr/create-account">
                         <button>
                             <i className="bi bi-person-plus"></i>
                             <span>Create user account</span>
@@ -81,19 +81,26 @@ function AdminHomepage() {
                     </Link>
                     
                     <Link>
-                        <button data-bs-toggle="modal" data-bs-target="#helpModal"> 
+                        <button data-bs-toggle="modal" data-bs-target="#helpModal1"> 
                             <i className="bi bi-archive"></i>
-                            <span>Manage Reservations</span>
+                            <span>Manage Reservations*</span>
+                        </button>
+                    </Link>
+
+                    <Link>
+                        <button data-bs-toggle="modal" data-bs-target="#helpModal2"> 
+                            <i className="bi bi-journal-x"></i>
+                            <span>View error logs*</span>
                         </button>
                     </Link>
                     
-                    <p><i>*Requires the MongoDB Shell [CLI-based] or<br></br>MongoDB Compass [GUI-Based]</i></p>
+                    <small><i>*Requires the MongoDB Shell [CLI-based] or<br></br>MongoDB Compass [GUI-Based]</i></small>
             
                 </section>
             </main>
         </div>
-       {/* Help Modal */}
-      <div className="modal fade" id="helpModal" tabIndex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+       {/* Help Modal - Manage Reservations */}
+      <div className="modal fade" id="helpModal1" tabIndex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
         <div className="modal-dialog modal-dialog-scrollable modal-dialog-centered">
           <div className="modal-content">
             <div className="modal-header">
@@ -107,6 +114,28 @@ function AdminHomepage() {
                 <li>Download the MongoDB Compass program right <a href='https://www.mongodb.com/try/download/compass' target="_blank" rel="noopener noreferrer">here</a>. This is a GUI-based tool allowing for easy MongoDB database management.</li>
               </ul>
               Once you have either tools (or both) installed, open any of them and then connect to the database <i>(refer to the internal documentation for administrators as to what MongoDB URI you should input on MongoDB Shell or MongoDB Compass to connect to the database)</i>, then go to the <strong>reservations</strong> schema.
+            </div>
+            <div className="modal-footer">
+              <button type="button" className="btn btn-primary" data-bs-dismiss="modal">OK</button>
+            </div>
+          </div>
+        </div>
+      </div>
+       {/* Help Modal - View error logs */}
+      <div className="modal fade" id="helpModal2" tabIndex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+        <div className="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+          <div className="modal-content">
+            <div className="modal-header">
+              <h1 className="modal-title fs-5" id="helpModalLabel">Viewing of error logs guidance</h1>
+              <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div className="modal-body">
+              You may either opt in to:
+              <ul>
+                <li>Download the MongoDB Shell program right <a href='https://www.mongodb.com/try/download/shell' target="_blank" rel="noopener noreferrer">here</a>. This might require you to have basic knowledge of the Command Line Interface (CLI) since this is a CLI-based tool.</li>
+                <li>Download the MongoDB Compass program right <a href='https://www.mongodb.com/try/download/compass' target="_blank" rel="noopener noreferrer">here</a>. This is a GUI-based tool allowing for easy MongoDB database management.</li>
+              </ul>
+              Once you have either tools (or both) installed, open any of them and then connect to the database <i>(refer to the internal documentation for administrators as to what MongoDB URI you should input on MongoDB Shell or MongoDB Compass to connect to the database)</i>, then go to the <strong>errors</strong> schema.
             </div>
             <div className="modal-footer">
               <button type="button" className="btn btn-primary" data-bs-dismiss="modal">OK</button>

@@ -207,7 +207,7 @@ input[type="radio"] {
 }
 
 /*Homepage: Button SVGs from Bootstrap*/
-.bi.bi-search,.bi.bi-laptop, .bi.bi-archive, .bi.bi-eye, .bi.bi-person-plus {
+.bi.bi-search,.bi.bi-laptop, .bi.bi-archive, .bi.bi-eye, .bi.bi-person-plus, .bi.bi-journal-x {
     font-size: 45px;
     padding-right: 40px;
 }
@@ -799,3 +799,12 @@ body h1 {
     height: 44px !important;
     width: 225px !important;
   }
+
+/*SPECIAL CSS FOR ADMINISTRATOR PAGES*/
+/* *********************************************************************/
+.admin-create-account-btn {
+  position: absolute;
+  bottom: -55px;
+  right: 0px;
+  width: 250px;
+}
