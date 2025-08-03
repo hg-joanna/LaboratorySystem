@@ -14,7 +14,7 @@ function ViewSlots() {
     const [error, setError] = useState('');
     const navigate = useNavigate();
 
-    const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+    const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
 
     const times = [
         "08:00 AM - 08:30 AM", "08:30 AM - 09:00 AM", "09:00 AM - 09:30 AM", "09:30 AM - 10:00 AM",
@@ -80,7 +80,7 @@ function ViewSlots() {
                 body: JSON.stringify({
                 page: '/viewslots',
                 error: err.message,
-                userId: currentUser.email || 'unknown user',
+                userId: currentUser.idNumber || 'unknown user',
                 remarks: 'Failed to view availability correctly. Check Server and information provided.',
                 })
                 });
@@ -94,7 +94,7 @@ function ViewSlots() {
         const refreshTime = setInterval(viewAvailability, 3000); // 3 secs
         return () => clearInterval(refreshTime);
 
-    }, [selectedDate, selectedTime, selectedLab]);
+    }, [selectedDate, selectedTime, selectedLab, currentUser]);
 
 
     //For Help Modal
