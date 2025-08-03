@@ -32,7 +32,7 @@ function AccountPage() {
 
     // Other variables
     const navigate = useNavigate();
-    const loggedInUserId = JSON.parse(sessionStorage.currentUser).idNumber;
+    const loggedInUserId = JSON.parse(sessionStorage.getItem("currentUser")).idNumber;
     const { uid: userIdParams } = useParams();
     const displayId = userIdParams || loggedInUserId;
     const isOwnProfile = displayId === loggedInUserId;
