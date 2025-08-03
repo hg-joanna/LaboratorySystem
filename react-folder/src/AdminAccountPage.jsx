@@ -28,6 +28,7 @@ function AdminAccountPage() {
     const [error, setError] = useState(null);
     const [pwdError, setPwdError] = useState(null);
     const [pwdSuccess, setPwdSuccess] = useState(null);
+    const [inputError, setInputError] = useState(null);
 
     // Other variables
     const navigate = useNavigate();
@@ -133,6 +134,15 @@ function AdminAccountPage() {
 
     // For editing user data and Saving changes to the (MongoDB) database
     const handleSaveChanges = async () => {
+        if (inputError) {
+            setInputError(false);
+        }
+
+        if(!(/^\d+$/.test(formData.idNumber))) {
+            setInputError("The ID Number format is invalid.");
+            return;
+        }
+        
         try {
             const response = await fetch(`/api/users/${displayId}`, {
                 method: 'PUT',
@@ -143,6 +153,7 @@ function AdminAccountPage() {
             if (!response.ok) {
                 throw new Error('Failed to save changes.');
             }
+
             const updatedUser = await response.json();
             if(displayId !== formData.idNumber) {
                 navigate(`/admin/userMgr/account/${formData.idNumber}`);
@@ -437,6 +448,7 @@ function AdminAccountPage() {
                                             </div>
                                         </>
                                     ) : null}
+                                    <p id="pswd-err-msg" className="text-danger m-1" hidden={!inputError}><strong>{inputError}</strong></p>
                                 </div>
                             </div>
                             { isEditMode ? (
@@ -536,7 +548,7 @@ function AdminAccountPage() {
                         Once you cancel, the changes/edits you've just made to your profile will not be saved.
                     </div>
                     <div className="modal-footer">
-                        <button type="button" className="btn btn-outline-secondary rounded-5" id="cancel-button" data-bs-dismiss="modal" onClick={() => {resetFormData(); setPwdSuccess(false); setPwdError(false); setIsEditMode(false);}}>Discard changes and cancel</button>
+                        <button type="button" className="btn btn-outline-secondary rounded-5" id="cancel-button" data-bs-dismiss="modal" onClick={() => {resetFormData(); setPwdSuccess(false); setPwdError(false); setIsEditMode(false); setInputError(false);}}>Discard changes and cancel</button>
                         <button type="button" className="btn btn-primary" data-bs-dismiss="modal">Keep editing</button>
                     </div>
                 </div>
