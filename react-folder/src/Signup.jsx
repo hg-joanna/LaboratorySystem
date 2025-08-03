@@ -75,6 +75,16 @@ const Signup = () => {
 
       navigate("/login"); // Redirects to login page
     } catch (err) {
+      await fetch('/api/errors/logError', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          page: '/signup',
+          error: err.message,
+          userId: email|| 'unknown user',
+          remarks: 'Front end sign up error. Check Server and information provided.',
+        })
+      });
       setError("Failed to sign up. Please check the information and try again.");
     }
   };
