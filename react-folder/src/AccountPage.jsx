@@ -517,19 +517,19 @@ function AccountPage() {
                                 )}
                                 <div className="row">
                                     <div className={`${!isEditMode ? 'col-md-6 mb-3' : 'mb-3'}`}>
-                                        <label className="form-label">Email</label>
+                                        <label className="form-label" htmlFor='email'>Email</label>
                                         <input onChange={handleInputChange} type="email" id="email" value={formData.email} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode}/>
                                     </div>
                                     <div className={`${!isEditMode ? 'col-md-6 mb-3' : null}`}>
-                                        <label className="form-label" hidden={isEditMode}>ID Number</label>
+                                        <label className="form-label" hidden={isEditMode} htmlFor='idNumber'>ID Number</label>
                                         <input type="text" id="idNumber" value={formData.idNumber} className="form-control border-0 fw-bold" hidden={isEditMode} readOnly={!isEditMode}/>
                                     </div>
                                     <div className="col-md-6 mb-3">
-                                        <label className="form-label">Birthday</label>
+                                        <label className="form-label"  htmlFor='birthday'>Birthday</label>
                                         <input onChange={handleInputChange} type="date" id="birthday" value={formData.birthday} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode} />
                                     </div>
                                     <div className="col-md-6 mb-3">
-                                        <label className="form-label">Pronouns</label>
+                                        <label className="form-label" htmlFor='pronouns'>Pronouns</label>
                                         {!isEditMode ? (
                                             <>
                                                 <input type="text" id="pronouns" onChange={handleInputChange} defaultValue={formData.pronouns?.trim() ? formData.pronouns : "No preference"} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
@@ -557,15 +557,15 @@ function AccountPage() {
                                     <form onSubmit={handleChangePswd} id="change-pswd-form">
                                         <div className="row">
                                             <div className="mb-3">
-                                                <label className="form-label" >Current Password</label>
+                                                <label className="form-label" htmlFor='current-pswd'>Current Password</label>
                                                 <input type="password" onChange={(e) => setTypedInPassword(e.target.value)} defaultValue="" id="current-pswd" className="form-control fw-bold" required/>
                                             </div>
                                             <div className="col-md-6 mb-3">
-                                                <label className="form-label">New Password</label>
+                                                <label className="form-label" htmlFor='password'>New Password</label>
                                                 <input type="password" onChange={(e) => setPassword(e.target.value)} value={password} id="password" className="form-control fw-bold" required/>
                                             </div>
                                             <div className="col-md-6 mb-3">
-                                                <label className="form-label">Confirm New Password</label>
+                                                <label className="form-label" htmlFor='confirm-new-pswd'>Confirm New Password</label>
                                                 <input type="password" onChange={(e) => setConfirmPassword(e.target.value)} value={confirmPassword} id="confirm-new-pswd" className="form-control fw-bold" required/>
                                             </div>
                                             <div className="d-grid gap-2">
