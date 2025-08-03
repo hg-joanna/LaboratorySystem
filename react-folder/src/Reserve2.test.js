@@ -49,7 +49,6 @@ describe("Buttons Working", () => {
 
 describe("Seats", () => {
     it("Reserve 2's page has correctly shown 40 seats.", async () => {
-        
         render(<Reserve2 />, { wrapper });
 
         const seats = screen.getAllByTestId("seat");
@@ -61,30 +60,27 @@ describe("Seats", () => {
 
 describe("Reservation Details", () => {
     it("Reserve 2's page has correctly displayed lab details.", async () => {
-        
         render(<Reserve2 />, { wrapper });
 
         expect(screen.getByText("G404")).toBeInTheDocument();
     });
 
     it("Reserve 2's page has correctly displayed date details.", async () => {
-        
         render(<Reserve2 />, { wrapper });
 
         expect(screen.getByText("2025-08-04")).toBeInTheDocument();
     });
 
     it("Reserve 2's page has correctly displayed time slot details.", async () => {
-        
         render(<Reserve2 />, { wrapper });
 
         expect(screen.getByText("08:00 AM - 08:30 AM")).toBeInTheDocument();
     });
 
     it("Reserve 2's page has correctly displayed qty details.", async () => {
-        
         render(<Reserve2 />, { wrapper });
 
         expect(screen.getByText("1")).toBeInTheDocument();
     });
-})
+});
+

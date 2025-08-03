@@ -100,7 +100,7 @@ function Reserve2() {
         {
             setSelectedSeats(stillAvailableSeats);
         }
-    }, [unavailableSeats, selectedSeats]); 
+    }, [unavailableSeats]); 
 
     // looping of seats for the html
     const seat_plan = [];
