@@ -169,14 +169,14 @@ router.get('/:id', async (req, res) => {
 // UPDATE user by school ID
 router.put('/:id', async (req, res) => {
   try {
-    const { currentPassword, newPassword, confirmNewPassword, ...updateData } = req.body;
+    const { currentPassword, newPassword, confirmNewPassword, role, ...updateData } = req.body;
 
     const enumUser2Update = await User.findOne({ idNumber: req.params.id });
     if (!enumUser2Update) {
       return res.status(404).json({ error: 'Cannot find the specified user.' });
     }
 
-    if (newPassword) {
+    if (newPassword && role !== 'admin') {
       if (!currentPassword) {
         return res.status(400).json({ error: 'Please put in your current password first.' });
       }
@@ -199,7 +199,7 @@ router.put('/:id', async (req, res) => {
     }
     res.json({ user: updatedUser });
   } catch (err) {
-    res.status(500).json({ error: 'Failed to update user.' });
+    res.status(500).json({ error: 'Failed to update user.' + err });
   }
 });
 

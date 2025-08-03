@@ -28,6 +28,7 @@ function AccountPage() {
     const [error, setError] = useState(null);
     const [pwdError, setPwdError] = useState(null);
     const [pwdSuccess, setPwdSuccess] = useState(null);
+    const [inputError, setInputError] = useState(null);
 
     // Other variables
     const navigate = useNavigate();
@@ -139,6 +140,20 @@ function AccountPage() {
 
     // For editing user data and Saving changes to the (MongoDB) database
     const handleSaveChanges = async () => {
+        if (inputError) {
+            setInputError(false);
+        }
+
+        if(!formData.email?.trim()) {
+            setInputError("You need to put in a new email address, otherwise click 'Cancel' if you decide not to change it.");
+            return;
+        }
+
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+            setInputError("Please enter a valid email address.");
+            return;
+        }
+        
         try {
             const response = await fetch(`/api/users/${formData.idNumber}`, {
                 method: 'PUT',
@@ -410,7 +425,7 @@ function AccountPage() {
                                 <div className="row">
                                     <div className={`${!isEditMode ? 'col-md-6 mb-3' : 'mb-3'}`}>
                                         <label className="form-label">Email</label>
-                                        <input onChange={handleInputChange} type="text" id="email" value={formData.email} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode}/>
+                                        <input onChange={handleInputChange} type="email" id="email" value={formData.email} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode}/>
                                     </div>
                                     <div className={`${!isEditMode ? 'col-md-6 mb-3' : null}`}>
                                         <label className="form-label" hidden={isEditMode}>ID Number</label>
@@ -439,6 +454,7 @@ function AccountPage() {
                                             </>
                                         )}
                                     </div>
+                                    <p id="pswd-err-msg" className="text-danger m-1" hidden={!inputError}><strong>{inputError}</strong></p>
                                 </div>
                             </div>
                             { isEditMode ? (
@@ -588,7 +604,7 @@ function AccountPage() {
                         Once you cancel, the changes/edits you've just made to your profile will not be saved.
                     </div>
                     <div className="modal-footer">
-                        <button type="button" className="btn btn-outline-secondary rounded-5" id="cancel-button" data-bs-dismiss="modal" onClick={() => {resetFormData(); setPwdSuccess(false); setPwdError(false); setIsEditMode(false);}}>Discard changes and cancel</button>
+                        <button type="button" className="btn btn-outline-secondary rounded-5" id="cancel-button" data-bs-dismiss="modal" onClick={() => {resetFormData(); setPwdSuccess(false); setPwdError(false); setIsEditMode(false); setInputError(false);}}>Discard changes and cancel</button>
                         <button type="button" className="btn btn-primary" data-bs-dismiss="modal">Keep editing</button>
                     </div>
                 </div>

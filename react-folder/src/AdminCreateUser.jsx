@@ -20,8 +20,9 @@ function AdminCreateUser() {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
 
-    // State for loading and error status
+    // State for success, warning, and error status
     const [error, setError] = useState(null);
+    const [success, setSuccess] = useState(null);
 
     // Other variables
     const navigate = useNavigate();
@@ -29,6 +30,7 @@ function AdminCreateUser() {
     useEffect(() => {
         const fetchData = async () => {
             setError(null);
+            setSuccess(null);
         };   
         fetchData();
     }, []);
@@ -37,8 +39,12 @@ function AdminCreateUser() {
     // For editing user data and Saving changes to the (MongoDB) database
     const handleSaveChanges = async (e) => {
         e.preventDefault();
-        if (error) {
+        if(error) {
             setError(false);
+        }
+
+        if(success) {
+            setSuccess(false);
         }
 
         if(password !== confirmPassword) {
@@ -46,8 +52,8 @@ function AdminCreateUser() {
             return;
         }
 
-        if(!(/^\d+$/.test(idNumber))) {
-            setError("The ID Number format is invalid.");
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setError("Please enter a valid email address.");
             return;
         }
 
@@ -65,8 +71,10 @@ function AdminCreateUser() {
                 setError(data.error);
                 return;
             }
+
+            setSuccess(true);
         } catch (err) {
-            setError("Failed to create account. Please try again.");
+            setError("Failed to create account. Please try again. ");
         }
     };
     
@@ -114,7 +122,24 @@ function AdminCreateUser() {
             { error ? (
                 <>
                     <div class="alert alert-danger mx-5 p-2" role="alert">
+                        <i class="bi bi-x-circle-fill px-2"></i>
                         {error}
+                    </div>
+                </>   
+            ) : null}
+            { success ? (
+                <>
+                    <div class="alert alert-success mx-5 p-2" role="alert">
+                        <i class="bi bi-person-fill-check px-2"></i>
+                        You have sucessfully created the user <strong>{name}</strong> with ID number <strong>{idNumber}</strong>. You may view it <Link to={`/admin/userMgr/account/${idNumber}`}>here</Link> or along with the other users <a href="/admin/userMgr">here</a>.
+                    </div>
+                </>   
+            ) : null}
+            { role === "student" ? (
+                <>
+                    <div class="alert alert-warning mx-5 p-2" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill px-2"></i>
+                        Create a student account only if you recevied a valid and verified report or case that a certain user (student) failed to create an account on the Sign-Up/Registration page.
                     </div>
                 </>   
             ) : null}
@@ -126,18 +151,18 @@ function AdminCreateUser() {
                             <div className="text-center">
                                 <label className="form-label">Name</label>
                                 <input onChange={(e) => setName(e.target.value)} type="text" id="name" className="h4 text-center fs-4 fw-medium form-control" required/>
-                                <label className="form-label">Bio</label>
-                                <textarea onChange={(e) => setBio(e.target.value)} id="bio" rows="3" className="mt-2 my-3 text-center text-muted small form-control"></textarea>
-                            </div>
-                            <div>
-                                <p className="form-label text-center">Role</p>
-                                <div className='form-check'>
-                                    <input class="form-check-input" type="radio" name="role" id="labtech" value="labtech" onChange={() => setRole("labtech")} defaultChecked></input>
-                                    <label class="form-check-label" for="labtech">Lab Technician</label>
-                                    <br></br>
-                                    <input class="form-check-input" type="radio" name="role" id="student" value="student" onChange={() => setRole("student")}></input>
-                                    <label class="form-check-label" for="student">Student</label>
+                                <div className='text-start'>
+                                    <p className="form-label text-center">Role</p>
+                                    <div className='form-check'>
+                                        <input class="form-check-input" type="radio" name="role" id="labtech" value="labtech" onChange={() => setRole("labtech")} defaultChecked></input>
+                                        <label class="form-check-label" for="labtech">Lab Technician</label>
+                                        <br></br>
+                                        <input class="form-check-input" type="radio" name="role" id="student" value="student" onChange={() => setRole("student")}></input>
+                                        <label class="form-check-label" for="student">Student</label>
+                                    </div>
                                 </div>
+                                <label className="form-label my-1">Bio</label>
+                                <textarea onChange={(e) => setBio(e.target.value)} id="bio" rows="3" className="mt-2 my-3 text-center text-muted small form-control"></textarea>
                             </div>
                         </div>
                     </div>
@@ -150,7 +175,7 @@ function AdminCreateUser() {
                                 </div>
                                 <div className="col-md-6 mb-3">
                                     <label className="form-label">ID Number</label>
-                                    <input onChange={(e) => setIdNumber(e.target.value)} type="number" id="idNumber" className='form-control' maxlength="8" required/>
+                                    <input onChange={(e) => setIdNumber(e.target.value)} type="text" id="idNumber" className='form-control' maxlength="8" required/>
                                 </div>
                                 <div className="col-md-6 mb-3">
                                         <label className="form-label">Birthday</label>

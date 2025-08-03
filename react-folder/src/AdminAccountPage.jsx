@@ -13,7 +13,6 @@ function AdminAccountPage() {
     // State for loading the currently logged in user/other user (if the school ID is specified) information,
     // edit user detail modes, user associated reservations, and account deletion status
     const [selUser, setSelUser] = useState([]);
-    const [typedInPassword, setTypedInPassword] = useState([]);
     const [password, setPassword] = useState([]);
     const [confirmPassword, setConfirmPassword] = useState([]);
     const [isEditMode, setIsEditMode] = useState(false);
@@ -81,11 +80,6 @@ function AdminAccountPage() {
             setPwdSuccess(false);
         }
 
-        if (!typedInPassword?.trim()) {
-            setPwdError("Please put in your current password");
-            return;
-        }
-
         if (password !== confirmPassword) {
             setPwdError("Your new passwords do not match.");
             return;
@@ -101,9 +95,10 @@ function AdminAccountPage() {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    currentPassword: typedInPassword,
+                    currentPassword: "",
                     newPassword: password,
-                    confirmNewPassword: confirmPassword
+                    confirmNewPassword: confirmPassword,
+                    role: 'admin'
                 })
             });
 
@@ -113,7 +108,6 @@ function AdminAccountPage() {
                 return;
             }
 
-            setTypedInPassword("");
             setPassword("");
             setConfirmPassword("");
             setPwdSuccess("Your password has been changed successfully.");
@@ -129,8 +123,23 @@ function AdminAccountPage() {
             setInputError(false);
         }
 
-        if(!(/^\d+$/.test(formData.idNumber))) {
-            setInputError("The ID Number format is invalid.");
+        if(!formData.email?.trim()) {
+            setInputError("You need to put in a new email address, otherwise click 'Cancel' if you decide not to change it.");
+            return;
+        }
+
+        if(!formData.idNumber?.trim()) {
+            setInputError("You need to put in a new ID number, otherwise click 'Cancel' if you decide not to change it.");
+            return;
+        }
+
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+            setInputError("Please enter a valid email address.");
+            return;
+        }
+
+        if(!/^\d+$/.test(formData.idNumber)) {
+            setInputError("Please enter a valid ID Number.");
             return;
         }
         
@@ -386,7 +395,7 @@ function AdminAccountPage() {
                                     ) : (
                                         /* Page when in editing mode */
                                         <>
-                                            <input onChange={handleInputChange} type="text" id="name" defaultValue={formData.name} className="h4 text-center fs-4 fw-medium form-control"/>
+                                            <input onChange={handleInputChange} type="text" id="name" defaultValue={formData.name} className="h4 text-center fs-4 fw-medium form-control" required/>
                                             <textarea onChange={handleInputChange} id="bio" defaultValue={formData.bio} className="mt-2 my-3 text-center text-muted small form-control"></textarea>
                                             <button onClick={handleSaveChanges} className="btn btn-primary mx-2">Save Changes</button>
                                             <button className="btn btn-outline-secondary rounded-5" data-bs-toggle="modal" data-bs-target="#cancelChangeProfileModal">Cancel</button>
@@ -410,7 +419,7 @@ function AdminAccountPage() {
                                     </div>
                                     <div className="col-md-6 mb-3">
                                         <label className="form-label">ID Number</label>
-                                        <input onChange={handleInputChange} type="number" id="idNumber" value={formData.idNumber} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode} maxlength="8"/>
+                                        <input onChange={handleInputChange} type="text" id="idNumber" value={formData.idNumber} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode} maxlength="8"/>
                                     </div>
                                     { formData.role !== "admin" ? (
                                         <>
@@ -448,10 +457,6 @@ function AdminAccountPage() {
                                     <h5>Change Password</h5>
                                     <form onSubmit={handleChangePswd} id="change-pswd-form">
                                         <div class="row">
-                                            <div className="mb-3">
-                                                <label className="form-label" >Current Password</label>
-                                                <input type="password" onChange={(e) => setTypedInPassword(e.target.value)} defaultValue="" id="current-pswd" className="form-control fw-bold" required/>
-                                            </div>
                                             <div className="col-md-6 mb-3">
                                                 <label className="form-label">New Password</label>
                                                 <input type="password" onChange={(e) => setPassword(e.target.value)} value={password} id="password" className="form-control fw-bold" required/>
