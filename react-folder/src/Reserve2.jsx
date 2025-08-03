@@ -15,10 +15,6 @@ function Reserve2() {
     const [studentID, setStudentID] = useState('');
     const [anonymous, setAnonymous] = useState(false);
     const [currentUser, setCurrentUser] = useState('');
-
-    //const [searchParams] = useSearchParams();
-    //const editingResId = searchParams.get('resId'); 
-
     const [error, setError] = useState('');
 
     // reservation - get details and then store in session
@@ -51,10 +47,7 @@ function Reserve2() {
                 const res = await fetch(`/api/reservations/booked-seats?lab=${pending.labNo}&date=${pending.date}&time=${pending.timeSlot}`)
                 const bookedData = await res.json(); 
                 const seats = bookedData.bookedSeats;
-                //const filtered = seats.filter(seat => !pending.selectedSeats.includes(seat.seatNo));
                 setUnavailableSeats(seats);
-                //console.log(seats);
-
             }
             catch (err) {
                 console.log(err);
@@ -72,6 +65,35 @@ function Reserve2() {
     }, [navigate]);
 
 
+    useEffect(() => {
+        //from the selected seats
+        const stillAvailableSeats = [];
+        
+        for (let i = 0; i < selectedSeats.length; i++) 
+        {
+            let isAvailable = true;
+            
+            for (let j = 0; j < unavailableSeats.length; j++) 
+            {
+                if (selectedSeats[i] === unavailableSeats[j].seatNo) 
+                {
+                    isAvailable = false; // false if seat is already taken when refreshed
+                    setError('Sorry! The seat/s you have selected are already reserved. Please choose another seat/s');
+                }
+            }
+            
+            // if the seats selected are still avail
+            if (isAvailable) {
+                stillAvailableSeats.push(selectedSeats[i]);
+            }
+        }
+        
+        if (stillAvailableSeats.length < selectedSeats.length) 
+        {
+            setSelectedSeats(stillAvailableSeats);
+        }
+    }, [unavailableSeats]); 
+
     // looping of seats for the html
     const seat_plan = [];
     for(let i = 0; i < 4; i++)
@@ -87,27 +109,33 @@ function Reserve2() {
     }
 
     function toggleSeat(seatNo){
+        const selected = selectedSeats.includes(seatNo);
+
         if(unavailableSeats.includes(seatNo))
         {
+            if (selected)
+            {
+                setSelectedSeats(prev => prev.filter(s => s !== seatNo));
+            }
+
             setError("Sorry! Some of your selected seats were just reserved by another user.");
             return;
         }
             
-
-        const selected = selectedSeats.includes(seatNo);
-
         if (selected)
         {
             setSelectedSeats(prev => prev.filter(s => s !== seatNo));
+            setError('');
         }
         else
         {
             // goes over qty selected in previous page
-            if (selectedSeats.length >= qty && !selectedSeats.includes(seatNo)) {
+            if (selectedSeats.length >= qty) {
                 setError(`You can only select up to ${qty} seat(s).`);
                 return;
             }
             setSelectedSeats(selectedSeats.concat(seatNo));
+            setError('');
         }
     }
 
@@ -165,7 +193,8 @@ function Reserve2() {
         }
 
         const isValidID = await idNumValidation();
-        if (!isValidID) return;
+        if (!isValidID) 
+            return;
 
 
 
