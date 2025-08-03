@@ -16,9 +16,9 @@ router.post('/', async (req, res) => {
     res.status(201).json(savedReservation);
   } catch (err) {
     await errorLogger({
-            page: 'reserve1-create',
+            page: 'CTRLreserve1-create',
             error: err,
-            userId: req.body.idNumber|| '',
+            userId: req.body.idNumber|| 'unknown user',
             remarks: 'Server error while creating reservation.'
      });
     res.status(500).json({ error: 'Failed to create reservation.' });
@@ -33,9 +33,9 @@ router.get('/', async (req, res) => {
     res.json(reservations);
   } catch (err) {
     await errorLogger({
-            page: 'getAllReservations',
+            page: 'CTRLgetAllReservations',
             error: err,
-            userId: req.body.idNumber|| '',
+            userId: req.body.idNumber|| 'unknown user',
             remarks: 'Server error while fetching reservation.'
      });
     res.status(500).json({ error: 'Failed to fetch reservations.' });
@@ -65,9 +65,9 @@ router.get('/booked-seats', async (req, res) => {
   } catch (err) {
     console.error('Error fetching booked seats:', err);
     await errorLogger({
-            page: 'getbookedSeats',
+            page: 'CTRLgetbookedSeats',
             error: err,
-            userId: req.body.idNumber|| '',
+            userId: req.body.idNumber|| 'unknown user',
             remarks: 'Server error while fetching booked Seats.'
     });
     res.status(500).json({ error: 'Failed to fetch booked seats.' });
@@ -84,9 +84,9 @@ router.get('/user/:schoolID', async (req, res) => {
      res.json(reservation);
   } catch (err) {
     await errorLogger({
-            page: 'getReservationforAUserbyID',
+            page: 'CTRLgetReservationforAUserbyID',
             error: err,
-            userId: req.body.idNumber|| '',
+            userId: req.body.idNumber|| 'unknown user',
             remarks: 'Server error while fetching reservation for user.'
      });
     res.status(500).json({ error: 'Failed to fetch reservation for the user ' + req.params.schoolID + '.' });
@@ -103,9 +103,9 @@ router.get('/:reservationID', async (req, res) => {
     res.json(reservation);
   } catch (err) {
     await errorLogger({
-            page: 'getReservationByResID',
+            page: 'CTRLgetReservationByResID',
             error: err,
-            userId: req.body.idNumber|| '',
+            userId: req.body.idNumber|| 'unknown user',
             remarks: 'Server error while fetching reservation by ResID.'
      });
     res.status(500).json({ error: 'Failed to fetch reservation.' });
@@ -126,9 +126,9 @@ router.put('/:reservationID', async (req, res) => {
     res.json(updated);
   } catch (err) {
     await errorLogger({
-            page: 'updateReservationByResID',
+            page: 'CTRLupdateReservationByResID',
             error: err,
-            userId: req.body.idNumber|| '',
+            userId: req.body.idNumber|| 'uknown user',
             remarks: 'Server error while updating reservation.'
      });
     res.status(500).json({ error: 'Failed to update reservation.' });
@@ -145,9 +145,9 @@ router.delete('/:reservationID', async (req, res) => {
     res.json({ message: 'Reservation deleted.' });
   } catch (err) {
     await errorLogger({
-            page: 'deletelReservationbyResID',
+            page: 'CTRLdeletelReservationbyResID',
             error: err,
-            userId: req.body.idNumber|| '',
+            userId: req.body.idNumber|| 'unknown user',
             remarks: 'Server error while deleting reservation by ResID.'
      });
     res.status(500).json({ error: 'Failed to delete reservation.' });
@@ -164,9 +164,9 @@ router.delete('/user/:schoolID', async (req, res) => {
     res.json({ message: 'All reservations for user ' + req.params.schoolID + ' has been sucessfully deleted.' });
   } catch (err) {
     await errorLogger({
-            page: 'deleteAllReservationsforUserbyID',
+            page: 'CTRLdeleteAllReservationsforUserbyID',
             error: err,
-            userId: req.body.idNumber|| '',
+            userId: req.body.idNumber|| 'unknown user',
             remarks: 'Server error while deleting reservation for a specific user.'
      });
     res.status(500).json({ error: 'Failed to delete reservation for user ' + req.params.schoolID + '.' });
