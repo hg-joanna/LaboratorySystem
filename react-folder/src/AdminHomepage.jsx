@@ -94,7 +94,7 @@ function AdminHomepage() {
                         </button>
                     </Link>
                     
-                    <small><i>*Requires the MongoDB Shell [CLI-based] or<br></br>MongoDB Compass [GUI-Based]</i></small>
+                    <small><i>*Requires MongoDB Shell (CLI-based) or MongoDB Compass (GUI-Based).</i></small>
             
                 </section>
             </main>
