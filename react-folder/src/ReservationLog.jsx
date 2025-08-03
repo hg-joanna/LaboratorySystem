@@ -27,8 +27,16 @@ function ReservationLog() {
             setAllReservations((filtered) => 
               filtered.filter(reservation => reservation.reservationID !== reservationID));
         } catch (err) {
-        }
-    };
+            await fetch('/api/errors/logError', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                page: '/reservationLog',
+                error: err.message,
+                userId: email|| 'unknown user',
+                remarks: 'Deleting reservation error. Check Server and information provided.',
+            })
+        }};
 
     useEffect(() => {
         const deleteReservationModal = document.getElementById('deleteReservationModal');
@@ -59,8 +67,16 @@ function ReservationLog() {
             setAllReservations(filtered);
             })
             .catch((err) => {
-                console.error("Error fetching reservations:", err);
-            });
+                 await fetch('/api/errors/logError', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                    page: '/reservationLog',
+                    error: err.message,
+                    userId: email|| 'unknown user',
+                    remarks: 'Filtering reservations for student had an error. Check Server and information provided.',
+                })
+            }};
         } else {
             fetch('/api/reservations')
             .then((res) => {
@@ -76,8 +92,16 @@ function ReservationLog() {
             setAllReservations(filtered);
             })
             .catch((err) => {
-                console.error("Error fetching reservations:", err);
-            });
+                 await fetch('/api/errors/logError', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                    page: '/reservationLog',
+                    error: err.message,
+                    userId: email|| 'unknown user',
+                    remarks: 'Filtering reservations had an error. Check Server and information provided.',
+                })
+            }};
         }
     }, [currentUser]);
 
