@@ -28,6 +28,7 @@ function AccountPage() {
     const [error, setError] = useState(null);
     const [pwdError, setPwdError] = useState(null);
     const [pwdSuccess, setPwdSuccess] = useState(null);
+    const [inputError, setInputError] = useState(null);
 
     // Other variables
     const navigate = useNavigate();
@@ -95,7 +96,7 @@ function AccountPage() {
             setPwdSuccess(false);
         }
 
-        if (typedInPassword === "" || typedInPassword.length === 0 || typedInPassword == null) {
+        if (!typedInPassword?.trim()) {
             setPwdError("Please put in your current password");
             return;
         }
@@ -118,7 +119,7 @@ function AccountPage() {
                     currentPassword: typedInPassword,
                     newPassword: password,
                     confirmNewPassword: confirmPassword
-            })
+                })
             });
 
             if (!response.ok) {
@@ -139,6 +140,20 @@ function AccountPage() {
 
     // For editing user data and Saving changes to the (MongoDB) database
     const handleSaveChanges = async () => {
+        if (inputError) {
+            setInputError(false);
+        }
+
+        if(!formData.email?.trim()) {
+            setInputError("You need to put in a new email address, otherwise click 'Cancel' if you decide not to change it.");
+            return;
+        }
+
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+            setInputError("Please enter a valid email address.");
+            return;
+        }
+        
         try {
             const response = await fetch(`/api/users/${formData.idNumber}`, {
                 method: 'PUT',
@@ -149,7 +164,6 @@ function AccountPage() {
             if (!response.ok) {
                 throw new Error('Failed to save changes.');
             }
-
             const updatedUser = await response.json();
             setSelUser(updatedUser);
             sessionStorage.setItem("currentUser", JSON.stringify(formData));
@@ -409,13 +423,13 @@ function AccountPage() {
                                     </>
                                 )}
                                 <div className="row">
-                                    <div className="col-md-6 mb-3">
-                                        <label className="form-label" hidden={isEditMode}>Email</label>
-                                        <input type="text" id="email" value={formData.email} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
+                                    <div className={`${!isEditMode ? 'col-md-6 mb-3' : 'mb-3'}`}>
+                                        <label className="form-label">Email</label>
+                                        <input onChange={handleInputChange} type="email" id="email" value={formData.email} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode}/>
                                     </div>
-                                    <div className="col-md-6 mb-3">
+                                    <div className={`${!isEditMode ? 'col-md-6 mb-3' : null}`}>
                                         <label className="form-label" hidden={isEditMode}>ID Number</label>
-                                        <input type="text" id="idNumber" value={formData.idNumber} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
+                                        <input type="text" id="idNumber" value={formData.idNumber} className="form-control border-0 fw-bold" hidden={isEditMode} readOnly={!isEditMode}/>
                                     </div>
                                     <div className="col-md-6 mb-3">
                                         <label className="form-label">Birthday</label>
@@ -425,12 +439,12 @@ function AccountPage() {
                                         <label className="form-label">Pronouns</label>
                                         {!isEditMode ? (
                                             <>
-                                                <input type="text" id="pronouns" onChange={handleInputChange} defaultValue={formData.pronouns} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
+                                                <input type="text" id="pronouns" onChange={handleInputChange} defaultValue={formData.pronouns?.trim() ? formData.pronouns : "No preference"} className="form-control border-0 fw-bold" readOnly hidden={isEditMode}/>
                                             </>
                                         ) : (
                                             <>
-                                            <select id="pronouns" onChange={handleInputChange} defaultValue={formData.pronouns} className={`form-select ${!isEditMode ? 'border-0 fw-bold' : ''}`}>
-                                                <option value="No preference">No preference</option>
+                                            <select id="pronouns" onChange={handleInputChange} defaultValue={formData.pronouns?.trim() ? formData.pronouns : "No preference"} className={`form-select ${!isEditMode ? 'border-0 fw-bold' : ''}`}>
+                                                <option value="">No preference</option>
                                                 <option value="she/her">she/her</option>
                                                 <option value="he/him">he/him</option>
                                                 <option value="she/her">she/they</option>
@@ -440,6 +454,7 @@ function AccountPage() {
                                             </>
                                         )}
                                     </div>
+                                    <p id="pswd-err-msg" className="text-danger m-1" hidden={!inputError}><strong>{inputError}</strong></p>
                                 </div>
                             </div>
                             { isEditMode ? (
@@ -477,9 +492,9 @@ function AccountPage() {
                             ) : isOwnProfile ? (
                                 <div className="card p-3">
                                     { formData.role === "labtech" ? (
-                                        <h5>Manage Lab Reservations</h5>
+                                        <h5>Manage Reservations</h5>
                                     ) : formData.role === "student" && isOwnProfile ? (
-                                        <h5>My Lab Reservations</h5>
+                                        <h5>My Reservations</h5>
                                     ) : null}
                                     {/* Lab reservations table */}
                                     { formData.role === "student" && isOwnProfile ? (
@@ -589,7 +604,7 @@ function AccountPage() {
                         Once you cancel, the changes/edits you've just made to your profile will not be saved.
                     </div>
                     <div className="modal-footer">
-                        <button type="button" className="btn btn-outline-secondary rounded-5" id="cancel-button" data-bs-dismiss="modal" onClick={() => {resetFormData(); setPwdSuccess(false); setPwdError(false); setIsEditMode(false);}}>Discard changes and cancel</button>
+                        <button type="button" className="btn btn-outline-secondary rounded-5" id="cancel-button" data-bs-dismiss="modal" onClick={() => {resetFormData(); setPwdSuccess(false); setPwdError(false); setIsEditMode(false); setInputError(false);}}>Discard changes and cancel</button>
                         <button type="button" className="btn btn-primary" data-bs-dismiss="modal">Keep editing</button>
                     </div>
                 </div>
