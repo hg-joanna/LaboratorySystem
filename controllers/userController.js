@@ -4,7 +4,7 @@ const User = require('../models/User');
 const bcrypt = require('bcrypt');
 const errorLogger = require('../models/Errors');
 
-// CREATE a new user (Sign up)
+// CREATE a new user (Sign up / Publicly available)
 router.post('/', async (req, res) => {
   try {
     // Extract user details from the request body
@@ -34,6 +34,38 @@ router.post('/', async (req, res) => {
       });
     
     res.status(500).json({ error: 'Server error during user creation. Try Again.' });
+  }
+});
+
+// CREATE a new user (for Admins only!!!)
+router.post('/create-user-with-admin-privileges', async (req, res) => {
+  try {
+    // Extract user details from the request body
+    const { email, password, role, name, birthday, idNumber, pronouns, bio } = req.body; 
+
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+      return res.status(409).json({ error: 'Email already registered.' });
+    }
+
+    const existingIdNumber = await User.findOne({ idNumber });
+    if (existingIdNumber) {
+      return res.status(409).json({ error: 'ID number already registered.' }); 
+    }
+
+    const newUser = new User({ email, password, role, name, birthday, idNumber, pronouns, bio });
+    const savedUser = await newUser.save(); //Save to database
+
+    res.status(201).json({ user: savedUser }); // Return the created user
+
+  } catch (err) { 
+      await errorLogger({
+        page: 'CTRLsignup',
+        error: err,
+        userId: req.body.idNumber || 'new acc', // Use 'new acc' since it's a new account they might've not entered the form
+        remarks: 'Server error during user creation operation by admin.'
+      });
+    res.status(500).json({ error: 'Failed to create user.' });
   }
 });
 
@@ -174,14 +206,14 @@ router.get('/:id', async (req, res) => {
 // UPDATE user by school ID
 router.put('/:id', async (req, res) => {
   try {
-    const { currentPassword, newPassword, confirmNewPassword, ...updateData } = req.body;
+    const { currentPassword, newPassword, confirmNewPassword, role, ...updateData } = req.body;
 
     const enumUser2Update = await User.findOne({ idNumber: req.params.id });
     if (!enumUser2Update) {
       return res.status(404).json({ error: 'Cannot find the specified user.' });
     }
 
-    if (newPassword) {
+    if (newPassword && role !== 'admin') {
       if (!currentPassword) {
         return res.status(400).json({ error: 'Please put in your current password first.' });
       }
