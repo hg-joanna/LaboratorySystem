@@ -29,6 +29,33 @@ router.post('/', async (req, res) => {
   }
 });
 
+// CREATE a new user (for Admins)
+router.post('/create-user-with-admin-privileges', async (req, res) => {
+  try {
+    // Extract user details from the request body
+    const { email, password, role, name, birthday, idNumber, pronouns, bio } = req.body; 
+
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+      return res.status(409).json({ error: 'Email already registered.' });
+    }
+
+    const existingIdNumber = await User.findOne({ idNumber });
+    if (existingIdNumber) {
+      return res.status(409).json({ error: 'ID number already registered.' }); 
+    }
+
+    const newUser = new User({ email, password, role, name, birthday, idNumber, pronouns, bio });
+    const savedUser = await newUser.save(); //Save to database
+
+    res.status(201).json({ user: savedUser }); // Return the created user
+
+  } catch (err) { 
+    console.error('[User Creation Error]', err);
+    res.status(500).json({ error: 'Failed to create user.' });
+  }
+});
+
 // LOGIN user
 router.post('/login', async (req, res) => {
   const { email, password, rememberMe } = req.body;

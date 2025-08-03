@@ -235,6 +235,7 @@ input[type="radio"] {
 
 
 /* Account owner - basic details panel custom styles */
+
 .logo {
     width: 150px;
 }
@@ -795,3 +796,12 @@ body h1 {
     height: 44px !important;
     width: 225px !important;
   }
+
+  /*SPECIAL CSS FOR ADMINISTRATOR PAGES*/
+/* *********************************************************************/
+.admin-create-account-btn {
+  position: absolute;
+  bottom: -55px;
+  right: 0px;
+  width: 250px;
+}

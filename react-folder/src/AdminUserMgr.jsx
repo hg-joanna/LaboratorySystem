@@ -88,7 +88,7 @@ function AdminUserMgr() {
             </small>
           </div>
         <div className="p-1 mx-3 col-md-2">
-          <Link to="/admin/userMgr/createAccount" className="btn btn-primary btn-lg">
+          <Link to="/admin/userMgr/create-account" className="btn btn-primary btn-lg">
             <i className="bi bi-person-plus-fill me-1" /> Create new account
           </Link>
         </div>
