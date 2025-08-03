@@ -13,7 +13,11 @@ async function addStudents() {
       email: 'marr@dlsu.edu.ph',
       password: 'marr123!', 
       role: 'student',
-      idNumber: '12336789'
+      name: 'Marr Salcedo',
+      birthday: '2004-09-17',
+      idNumber: '12336789',
+      pronouns: 'he/him',
+      bio: 'I like computers'
     });
 
     await student.save();
@@ -22,7 +26,11 @@ async function addStudents() {
       email: 'tremayne@dlsu.edu.ph',
       password: 'tremayne321!', 
       role: 'student',
-      idNumber: '12457890'
+      name: 'Tremayne Dela Cruz',
+      birthday: '2006-07-29',
+      idNumber: '12457890',
+      pronouns: 'he/him',
+      bio: 'CCS!'
     });
       
     await student2.save();  
@@ -31,7 +39,11 @@ async function addStudents() {
       email: 'juan@dlsu.edu.ph',
       password: 'delacruz012!', 
       role: 'student',
-      idNumber: '12345456'
+      name: 'Juan Dela Cruz',
+      birthday: '2003-12-10',
+      idNumber: '12345456',
+      pronouns: 'he/him',
+      bio: 'I love programming',
     });
       
     await student3.save();  
@@ -40,7 +52,11 @@ async function addStudents() {
       email: 'jane@dlsu.edu.ph',
       password: 'doe098!', 
       role: 'student',
-      idNumber: '12468911'
+      name: 'Jane Doe',
+      birthday: '2002-03-02',
+      idNumber: '12468911',
+      pronouns: 'she/her',
+      bio: 'I enjoy coding'
     });
       
     await student4.save(); 
