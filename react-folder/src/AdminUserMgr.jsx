@@ -138,31 +138,29 @@ function AdminUserMgr() {
             </tbody>
           </table>
         </main>
+        { /* Help modal */ }
+        <div className="modal fade" id="helpModal" tabIndex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+            <div className="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div className="modal-content">
+                <div className="modal-header">
+                <h1 className="modal-title fs-5" id="helpModalLabel">Direct User Management Guidance</h1>
+                <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div className="modal-body">
+                Apart from managing users through this web application, you may also manage them by directly accessing the users database. To access the users database you may either opt in to:
+                <ul>
+                    <li>Download the MongoDB Shell program right <a href='https://www.mongodb.com/try/download/shell' target="_blank">here</a>. This might require you to have basic knowledge of the Command Line Interface (CLI) since this is a CLI-based tool.</li>
+                    <li>Download the MongoDB Compass program right <a href='https://www.mongodb.com/try/download/compass' target="_blank">here</a>. This is a GUI-based tool allowing for easy MongoDB database management.</li>
+                </ul>
+                Once you have either tools (or both) installed, open any of them and then connect to the database <i>(refer to the internal documentation for administrators as to what MongoDB URI you should input on MongoDB Shell or MongoDB Compass to connect to the database)</i>, then go to the <strong>users</strong> schema.
+                </div>
+                <div className="modal-footer">
+                <button type="button" className="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
+            </div>
+        </div>
       </div>
-      
-      { /* Help modal */ }
-      <div className="modal fade" id="helpModal" tabIndex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
-          <div className="modal-dialog modal-dialog-scrollable modal-dialog-centered">
-          <div className="modal-content">
-              <div className="modal-header">
-              <h1 className="modal-title fs-5" id="helpModalLabel">Direct User Management Guidance</h1>
-              <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-              </div>
-              <div className="modal-body">
-              Apart from managing users through this web application, you may also manage them by directly accessing the users database. To access the users database you may either opt in to:
-              <ul>
-                  <li>Download the MongoDB Shell program right <a href='https://www.mongodb.com/try/download/shell' target="_blank">here</a>. This might require you to have basic knowledge of the Command Line Interface (CLI) since this is a CLI-based tool.</li>
-                  <li>Download the MongoDB Compass program right <a href='https://www.mongodb.com/try/download/compass' target="_blank">here</a>. This is a GUI-based tool allowing for easy MongoDB database management.</li>
-              </ul>
-              Once you have either tools (or both) installed, open any of them and then connect to the database <i>(refer to the internal documentation for administrators as to what MongoDB URI you should input on MongoDB Shell or MongoDB Compass to connect to the database)</i>, then go to the <strong>users</strong> schema.
-              </div>
-              <div className="modal-footer">
-              <button type="button" className="btn btn-primary" data-bs-dismiss="modal">OK</button>
-              </div>
-          </div>
-          </div>
-      </div>
-    </div>
   );
 }
 
