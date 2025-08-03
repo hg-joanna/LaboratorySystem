@@ -51,7 +51,7 @@ function AdminHomepage() {
 
                 <div className="homepage-header-right">
                     <Link to= "">
-                        <button className="btn btn-outline-success rounded-5 w-auto px-4 py-4">
+                        <button className="btn btn-outline-success rounded-5 w-auto px-4 py-4" data-bs-toggle="modal" data-bs-target="#aboutModal">
                             <i className="bi bi-info-circle display-5"></i>
                         </button>
                     </Link>
@@ -99,6 +99,37 @@ function AdminHomepage() {
                 </section>
             </main>
         </div>
+      {/* About modal */}
+      <div className="modal fade" id="aboutModal" tabIndex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+        <div className="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+          <div className="modal-content">
+            <div className="modal-header">
+              <h1 className="modal-title fs-5" id="helpModalLabel">About De Lab Salle</h1>
+              <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div className="modal-body text-center">
+              <img src={logo} id = "org-logo" alt = "Homepage" className="w-50"/>
+              <br></br>
+              <strong>Version 1.0</strong>
+              <br></br>
+              <br></br>
+              <h5>Developed by:</h5>
+              <strong>The members of CCAPDEV-S17 - Group 5 <br></br><i>(Term 3, AY 2024-2025)</i></strong>
+              <br></br>
+              - Dela Cruz, Tremayne Hope
+              <br></br>
+              - Go, Meia Richelle Tan
+              <br></br>
+              - Hong, Joanna Zhang
+              <br></br>
+              - Salcedo, Marr Raimund Roa
+            </div>
+            <div className="modal-footer">
+              <button type="button" className="btn btn-primary" data-bs-dismiss="modal">OK</button>
+            </div>
+          </div>
+        </div>
+      </div>
        {/* Help Modal - Manage Reservations */}
       <div className="modal fade" id="helpModal1" tabIndex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
         <div className="modal-dialog modal-dialog-scrollable modal-dialog-centered">
