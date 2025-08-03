@@ -18,7 +18,6 @@ describe("Signup Component", () => {
     sessionStorage.clear();
   });
 
-
   const renderSignup = () => {
     render(
       <BrowserRouter>
@@ -27,7 +26,7 @@ describe("Signup Component", () => {
     );
   };
 
-  test("Signup input fields and button present", () => {// Checks if input and buttons show up
+  it("Signup input fields and button present", () => {// Checks if input and buttons show up
     renderSignup();
 
     expect(screen.getByPlaceholderText("Enter Email")).toBeInTheDocument();
@@ -38,7 +37,8 @@ describe("Signup Component", () => {
     expect(screen.getByRole("button", { name: /Sign Up/i })).toBeInTheDocument();
   });
 
-  test("Signup shows error if role is not selected", async () => {
+
+  it("Signup shows error if role is not selected", async () => {
     renderSignup();
 
     fireEvent.change(screen.getByPlaceholderText("Enter Email"), { target: { value: "newUser@dlsu.edu.ph" } });
@@ -51,19 +51,17 @@ describe("Signup Component", () => {
     expect(await screen.findByText("Please select your role.")).toBeInTheDocument();
   });
 
-  test("Signup shows error when ID number is not 8 digits", async () => {
+  it("Signup shows error when ID number is not 8 digits", async () => {
     renderSignup();
-    
+
     fireEvent.change(screen.getByPlaceholderText("Enter Email"), { target: { value: "newUser@dlsu.edu.ph" } });
     fireEvent.change(screen.getByPlaceholderText("Enter ID Number"), { target: { value: "123" } });
     fireEvent.change(screen.getByPlaceholderText("Enter Password"), { target: { value: "newTestPassword1!" } });
     fireEvent.change(screen.getByPlaceholderText("Confirm Password"), { target: { value: "newTestPassword1!" } });
-    
+
     fireEvent.click(screen.getByLabelText("Student"));
     fireEvent.click(screen.getByRole("button", { name: /Sign Up/i }));
-    
+
     expect(await screen.findByText("ID Number must be exactly 8 digits.")).toBeInTheDocument();
-});
-
-
+  });
 });
