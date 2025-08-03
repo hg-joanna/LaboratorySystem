@@ -27,7 +27,7 @@ router.post('/', async (req, res) => {
 
   } catch (err) { 
       await errorLogger({
-        page: 'signup',
+        page: 'CTRLsignup',
         error: err,
         userId: req.body.idNumber || 'new acc', // Use 'new acc' since it's a new account they might've not entered the form
         remarks: 'Server error during user creation.'
@@ -88,7 +88,7 @@ router.post('/login', async (req, res) => {
 
   } catch (err) {
     await errorLogger({
-        page: 'login',
+        page: 'CTRLlogin',
         error: err,
         userId: req.body.idNumber,
         remarks: 'Server error during login.'
@@ -124,9 +124,9 @@ router.get('/', async (req, res) => {
     res.json({ users });
   } catch (err) {
     await errorLogger({
-        page: 'getAllUsers',
+        page: 'CTRLgetAllUsers',
         error: err,
-        userId: req.body.idNumber|| '',
+        userId: req.body.idNumber|| 'unknown user',
         remarks: 'Server error while fetching all users.'
     });
     res.status(500).json({ error: 'Server error. Failed to fetch users. Try Again.' });
@@ -143,9 +143,9 @@ router.get('/email/:email', async (req, res) => {
     res.json({ user });
   } catch (err) {
     await errorLogger({
-        page: 'getUserByEmail',
+        page: 'CTRLgetUserByEmail',
         error: err,
-        userId: req.body.idNumber|| '',
+        userId: req.body.idNumber|| 'unknown user',
         remarks: 'Server error while fetching user by email.'
     });
     res.status(500).json({ error: 'Server error. Failed to fetch user. Try Again.' });
@@ -162,9 +162,9 @@ router.get('/:id', async (req, res) => {
     res.json({ user });
   } catch (err) {
     await errorLogger({
-        page: 'getUserByID',
+        page: 'CTRLgetUserByID',
         error: err,
-        userId: req.body.idNumber|| '',
+        userId: req.body.idNumber|| 'unknown user',
         remarks: 'Server error while fetching user by ID.'
     });
     res.status(500).json({ error: 'Server error. Failed to fetch user by ID. Try Again.' });
@@ -205,9 +205,9 @@ router.put('/:id', async (req, res) => {
     res.json({ user: updatedUser });
   } catch (err) {
     await errorLogger({
-        page: 'updateBySchoolID',
+        page: 'CTRLupdateBySchoolID',
         error: err,
-        userId: req.body.idNumber || '',
+        userId: req.body.idNumber|| 'unknown user',
         remarks: 'Server error while updating user.'
     });
     res.status(500).json({ error: 'Server error. Failed to update user. Try Again.' });
@@ -224,9 +224,9 @@ router.delete('/:id', async (req, res) => {
     res.json({ message: 'User deleted.' });
   } catch (err) {
     await errorLogger({
-        page: 'deletebySchoolID',
+        page: 'CTRLdeletebySchoolID',
         error: err,
-        userId: req.body.idNumber|| '',
+        userId: req.body.idNumber|| 'unknown user',
         remarks: 'Server error during user deletion.'
     });
     res.status(500).json({ error: 'Server error. Failed to delete user. Try Again.' });
@@ -245,7 +245,7 @@ router.get('/id/:idNumber', async (req, res) => {
   }
   catch (err){
     await errorLogger({
-      page: 'reserve2-id',
+      page: 'CTRLreserve2-id',
       error: err,
       userId: req.params.idNumber || '',
       remarks: 'Server error while finding student ID number.'
