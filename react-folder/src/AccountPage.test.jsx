@@ -43,5 +43,21 @@ describe("Account editing", () => {
         expect(screen.getByText("Please enter a valid email address.")).toBeInTheDocument();
     }); 
 
+    test('Account Page when in edit mode, have mismatching new and confirming passwords', () => {
+        renderAccountPage();
+        fireEvent.click(screen.getByText(/Edit Profile/i));
+        fireEvent.change(screen.getByLabelText(/Current Password/i), {
+            target: { value: "marr123!" },
+        });
+        fireEvent.change(screen.getByLabelText(/New Password/i), {
+            target: { value: "raimund.0812" },
+        });
+        fireEvent.change(screen.getByLabelText(/Confirm New Password/i), {
+            target: { value: "abc123" },
+        });
+        fireEvent.click(screen.getByText(/Change Password/i));
+        expect(screen.getByText("Your new passwords do not match.")).toBeInTheDocument();
+    }); 
+
   };
 })
