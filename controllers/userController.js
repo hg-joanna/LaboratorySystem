@@ -233,5 +233,26 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
+router.get('/id/:idNumber', async (req, res) => {
+  try {
+    const student = await User.findOne({idNumber: req.params.idNumber});
+
+    if (!student)
+    {
+      return res.status(404).json({ error: 'The account does not exist. '});
+    }
+    res.json(student);
+  }
+  catch (err){
+    await errorLogger({
+      page: 'reserve2-id',
+      error: err,
+      userId: req.params.idNumber || '',
+      remarks: 'Server error while finding student ID number.'
+    });
+    res.status(500).json({ error: "Failed to fetch student's account." });
+  }
+})
+
 
 module.exports = router;
