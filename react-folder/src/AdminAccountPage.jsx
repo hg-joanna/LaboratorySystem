@@ -406,11 +406,11 @@ function AdminAccountPage() {
                                 <div className="row">
                                     <div className="col-md-6 mb-3">
                                         <label className="form-label">Email</label>
-                                        <input onChange={handleInputChange} type="text" id="email" value={formData.email} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode}/>
+                                        <input onChange={handleInputChange} type="email" id="email" value={formData.email} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode}/>
                                     </div>
                                     <div className="col-md-6 mb-3">
                                         <label className="form-label">ID Number</label>
-                                        <input onChange={handleInputChange} type="text" id="idNumber" value={formData.idNumber} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode} maxlength="8"/>
+                                        <input onChange={handleInputChange} type="number" id="idNumber" value={formData.idNumber} className={`form-control ${!isEditMode ? 'border-0 fw-bold' : ''}`} readOnly={!isEditMode} maxlength="8"/>
                                     </div>
                                     { formData.role !== "admin" ? (
                                         <>
