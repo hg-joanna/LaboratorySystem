@@ -1,4 +1,5 @@
 import Homepage from "./Homepage";
+
 import { render, screen } from "@testing-library/react"
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import '@testing-library/jest-dom';
@@ -9,7 +10,10 @@ const user = userEvent.setup()
 
 // set a user -- student 
 beforeEach(() => {
-  sessionStorage.setItem("currentUser", JSON.stringify({ role: "student" }));
+  sessionStorage.setItem("currentUser", JSON.stringify({ 
+        idNumber: "12241350", 
+        role: "student" 
+    }));
 });
 
 function wrapper(){
@@ -21,7 +25,6 @@ function wrapper(){
                 <Route path="/viewslots" element={<div>View Available Seats</div>} />
                 <Route path="/searchusers" element={<div>Search Users</div>} />
                 <Route path="/reservationlog" element={<div>My Reservations</div>} />
-                <Route path="/account" element={<div>My Reservations</div>} />
 
             </Routes>
         </MemoryRouter>
@@ -70,13 +73,3 @@ describe("Logout", () => {
 
 });
 
-
-// describe("Account Page", () => {
-//     it("Homepage correctly navigates to user's account", async () => {
-//         render(<Homepage />, { wrapper });
-
-//         await user.click(screen.getByAltText("Account"));
-//         //expect(await sessionStorage.getItem("isLoggedIn")).toBeFalsy();
-//     });
-
-// });
