@@ -362,7 +362,7 @@ function AdminAccountPage() {
                 </li>
                 <li className="nav-item">
                     <Link to="/" className="btn btn-primary btn-sm">
-                    <i className="bi bi-house-door-fill me-1" /> Home
+                        <i className="bi bi-house-door-fill me-1" /> Home
                     </Link>
                 </li>
                 <li className="position-absolute start-50 translate-middle-x">
