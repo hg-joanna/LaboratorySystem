@@ -61,14 +61,14 @@ const Login = () => {
     sessionStorage.setItem("isLoggedIn", "true");
     sessionStorage.setItem("currentUser", JSON.stringify(result.user));
 
-      //Store email information to be prefilled next time -> password still inputted
+    //Store email information to be prefilled next time -> password still inputted
     if (rememberMe) {
       localStorage.setItem("rememberedEmail", email);
     } else {
       //Do nothing if not checked
     }
 
-    navigate("/");
+    navigate("/homepage");
   } catch (err) {
     await fetch('/api/errors/logError', {
       method: 'POST',
