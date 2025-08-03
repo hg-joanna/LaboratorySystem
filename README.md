@@ -1,19 +1,10 @@
-# CCAPDEV MCO Phase 2
+# CCAPDEV MCO
 
-Log in Details: 
-- The following accounts are available: 
-1) marr@dlsu.edu.ph  -  marr1
-2) meia_go@dlsu.edu.ph  -  meia2
-3) tremayne@dlsu.edu.ph - tremayne3
-4) joanna_z_hong@dlsu.edu.ph - joanna4
-
-# MCO2 Lab Reservation System
+# Lab Reservation System
 
 This guide will walk you through setting up and running the MCO2 Lab Reservation System. Please ensure you have downloaded all necessary project files before proceeding.
 
 ---
-
-## 🚀 Getting Started
 
 ### Prerequisites
 
@@ -34,14 +25,14 @@ npm install
 
 ### Step 2: Set Up Your Database
 
-Ensure **MongoDB Community & Compass** and **Node.js** are installed on your device. This step outlines how to import the necessary data for the system to function.
+Ensure **MongoDB Community & Compass** and **Node.js** are installed to import the 'reservations' data.
 
 #### Importing Data via MongoDB Compass
 
 1.  **Connect to Local Host**: Open MongoDB Compass and connect to your local MongoDB instance.
 2.  **Create Database**: Create a new database named `CCAPDEV`.
-3.  **Create Collections**: Within the `CCAPDEV` database, create two new collections: `users` and `reservations`.
-4.  **Import Data**: Import the corresponding **.json** data files found in your `/models` folder into their respective collections (`users.json` into `users` and `reservations.json` into `reservations`).
+3.  **Create Collections**: Within the `CCAPDEV` database, create two new collections: `reservations` and `errors`.
+4.  **Import Data**: Import the corresponding **.json** data file found in the `/data` folder into the collection (`reservations.json` into `reservations`).
 
 ![MongoDB Compass Screenshot](mongodb.png)
 
@@ -58,7 +49,19 @@ You can also verify your database setup using the `mongosh` command-line interfa
 
 ### Step 3: Start the Server
 
-To run the backend server, open a new command prompt (or terminal) in the **root folder** of the project and execute the following command:
+Before running the server, you may import sample user accounts open a new command prompt (or terminal) in the **root folder** of the project and execute the following commands:
+
+```bash
+node addAdmin.js
+```
+```bash
+node addLabTech.js
+```
+```bash
+node addStudents.js
+```
+
+To run the server, execute the command below in the same terminal:
 
 ```bash
 node server.js
@@ -68,11 +71,10 @@ It should show the following statements in the command prompts:
     "Connected to MongoDB"
     "Server running at http://localhost:5000"
 
-Open the http://localhost:5000 link. 
 
 ### Step 4: Run the Lab Reservation System
 
-To launch the front-end application, open a new command prompt (or terminal) specifically in the `react-folder`. Execute the following command:
+To launch the front-end application, use the same or open a new command prompt (or terminal) specifically in the `react-folder`. Execute the following command:
 
 ```bash
 npm start
