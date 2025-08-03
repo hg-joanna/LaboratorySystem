@@ -10,7 +10,6 @@ router.post('/logError', async (req, res) => {
     await errorLogger({ page, error, userId, remarks });
     res.status(200).json({ message: "Logged an error." });
   } catch (err) {
-    console.error("Failed to log error:", err);
     res.status(500).json({ error: "Failed to log an error." });
   }
 });
