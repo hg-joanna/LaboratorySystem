@@ -68,7 +68,7 @@ const Login = () => {
       //Do nothing if not checked
     }
 
-    navigate("/homepage");
+    navigate("/");
   } catch (err) {
     await fetch('/api/errors/logError', {
       method: 'POST',
