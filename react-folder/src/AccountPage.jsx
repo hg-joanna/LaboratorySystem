@@ -37,6 +37,9 @@ function AccountPage() {
     const displayId = userIdParams || loggedInUserId;
     const isOwnProfile = displayId === loggedInUserId;
 
+    // Get currently logged in user (for logging)
+    const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
+
     useEffect(() => {
         const fetchData = async () => {
             setLoading(true);
@@ -45,12 +48,32 @@ function AccountPage() {
                 // Fetch user data from the API
                 const userResponse = await fetch(`/api/users/${displayId}`);
                 if (!userResponse.ok) {
+                    await fetch('/api/errors/logError', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                        page: '/AccountPage',
+                        error: "User not found",
+                        userId: currentUser.idNumber || 'unknown user',
+                        remarks: 'Error thrown with message "User Not found".',
+                        })
+                    });
                     throw new Error('User not found.');
                 }
                 const userData = await userResponse.json();
 
                 // "Hard block" any user from accessing the admin user details
                 if(userData.user.role === "admin") {
+                    await fetch('/api/errors/logError', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                        page: '/AccountPage',
+                        error: "User not found",
+                        userId: currentUser.idNumber || 'unknown user',
+                        remarks: 'Error thrown with message "User Not found". An (unauthorized) attempt to view the admin profile details have been made. The frontend was able to block this.',
+                        })
+                    });
                     throw new Error('User not found.');
                 } else {
                     setSelUser(userData);
@@ -77,6 +100,16 @@ function AccountPage() {
                 
 
             } catch (err) {
+                await fetch('/api/errors/logError', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                page: '/AccountPage',
+                error: err.message + " DETAILS: " + err.stack,
+                userId: currentUser.idNumber || 'unknown user',
+                remarks: 'An error occured retrieving user details and its associated reservations.',
+                })
+                });
                 setError(err.message + " DETAILS: " + err.stack);
             } finally {
                 setLoading(false);
@@ -84,7 +117,7 @@ function AccountPage() {
         };
         
         fetchData();
-    }, [loggedInUserId, displayId]); // Reruns if loggedInUserId changes
+    }, [loggedInUserId, displayId, currentUser]); // Reruns if loggedInUserId changes
 
     // For checking and changing passwords
     const handleChangePswd = async (e) => {
@@ -133,6 +166,17 @@ function AccountPage() {
             setConfirmPassword("");
             setPwdSuccess("Your password has been changed successfully.");
         } catch (err) {
+                await fetch('/api/errors/logError', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                page: '/AccountPage',
+                error: err.message + " DETAILS: " + err.stack,
+                userId: currentUser.idNumber || 'unknown user',
+                remarks: 'An error occured updating password.',
+                })
+                });
+                setError(err.message + " DETAILS: " + err.stack);
             setPwdError(err.message + " DETAILS: " + err.stack);
         }
     };
@@ -162,6 +206,16 @@ function AccountPage() {
             });
 
             if (!response.ok) {
+                await fetch('/api/errors/logError', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                    page: '/AccountPage',
+                    error: "Failed to save changes.",
+                    userId: currentUser.idNumber || 'unknown user',
+                    remarks: 'Error thrown with message "Failed to save changes".',
+                    })
+                });
                 throw new Error('Failed to save changes.');
             }
             const updatedUser = await response.json();
@@ -169,6 +223,16 @@ function AccountPage() {
             sessionStorage.setItem("currentUser", JSON.stringify(formData));
             setIsEditMode(false);
         } catch (err) {
+            await fetch('/api/errors/logError', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+            page: '/AccountPage',
+            error: err.message + " DETAILS: " + err.stack,
+            userId: currentUser.idNumber || 'unknown user',
+            remarks: 'An error occured saving changes for user with ID ' + currentUser.idNumber + '.',
+            })
+            });
             setError(err.message + " DETAILS: " + err.stack);
         }
     };
@@ -186,13 +250,47 @@ function AccountPage() {
     const handleDeleteAccount = async () => {
         try {
             const responseDeleteAssocReservations = await fetch(`/api/reservations/user/${formData.idNumber}`, { method: "DELETE" });
-            if (!responseDeleteAssocReservations.ok) throw new Error("Failed to delete reservations associated to the account that's about to get deleted.");
+            if (!responseDeleteAssocReservations.ok) {
+                await fetch('/api/errors/logError', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                    page: '/AccountPage',
+                    error: "Failed to delete reservations associated to the account that's about to get deleted.",
+                    userId: currentUser.idNumber || 'unknown user',
+                    remarks: 'Cannot delete all associated reservations to the user that is about to get deleted.',
+                    })
+                });
+                throw new Error("Failed to delete reservations associated to the account that's about to get deleted.");
+            }
 
             const responseDeleteAccount = await fetch(`/api/users/${formData.idNumber}`, { method: "DELETE" });
-            if (!responseDeleteAccount.ok) throw new Error("Failed to delete account.");
+            if (!responseDeleteAccount.ok) {
+                await fetch('/api/errors/logError', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                    page: '/AccountPage',
+                    error: "Failed to delete account.",
+                    userId: currentUser.idNumber || 'unknown user',
+                    remarks: 'Cannot delete the currently logged in account.',
+                    })
+                });
+                throw new Error("Failed to delete account.");
+            }
 
             setIsAccountDeleted(true);
         } catch (err) {
+            await fetch('/api/errors/logError', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+            page: '/AccountPage',
+            error: err.message + " DETAILS: " + err.stack,
+            userId: currentUser.idNumber || 'unknown user',
+            remarks: 'An error occured deleting the user with ID ' + currentUser.idNumber + '.',
+            })
+            });
             setError(err.message + " DETAILS: " + err.stack);
         }
     };
@@ -258,14 +356,6 @@ function AccountPage() {
         }
     }, [isAccountDeleted, navigate]);
 
-    // Email link to send error message to site owner (my DLSU email)
-    let mailtoLink;
-    if(error && error.split(" DETAILS: ")[1] !== "") {
-        mailtoLink = `mailto:marr_salcedo@dlsu.edu.ph?subject=A/an "${error.split(" DETAILS: ")[0]}" error on the account page&body=The account page has encountered an error here is the stack trace: ${error.split(" DETAILS: ")[1]}`;
-    } else if (error) {
-        mailtoLink = `mailto:marr_salcedo@dlsu.edu.ph?subject=A/an "${error.split(" DETAILS: ")[0]}" error on the account page&body=The account page has encountered an error. Unfortunately a stack trace cannot be provided as the webpage fails or did not generate one.`;
-    }
-
     if (isAccountDeleted) {
         return (
             <div className="account-page-bg container-fluid px-5 py-5">
@@ -327,7 +417,6 @@ function AccountPage() {
                                     <p className="mb-1 my-3 small">Refreshing this page and/or clearing your cookies and browsing data for this website  might help, otherwise contact the website owner, developers, and/or support person and give them the information below:</p>
                                     <p className="mb-1">{error.split(" DETAILS: ")[1]}</p>
                                     <button onClick={() => navigate(-1)} className="btn btn-success rounded-5 mx-2 my-2">Go back</button>
-                                    <a href={mailtoLink} className="btn btn-outline-success rounded-5 mx-2 my-2">Contact owner</a>
                                 </>                                
                             ) : (
                                 <>
