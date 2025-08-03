@@ -87,8 +87,8 @@ function AdminHomepage() {
             <div className="modal-body">
               You may either opt in to:
               <ul>
-                <li>Download the MongoDB Shell program right <a href='https://www.mongodb.com/try/download/shell' target="_blank">here</a>. This might require you to have basic knowledge of the Command Line Interface (CLI) since this is a CLI-based tool.</li>
-                <li>Download the MongoDB Compass program right <a href='https://www.mongodb.com/try/download/compass' target="_blank">here</a>. This is a GUI-based tool allowing for easy MongoDB database management.</li>
+                <li>Download the MongoDB Shell program right <a href='https://www.mongodb.com/try/download/shell' target="_blank" rel="noopener noreferrer">here</a>. This might require you to have basic knowledge of the Command Line Interface (CLI) since this is a CLI-based tool.</li>
+                <li>Download the MongoDB Compass program right <a href='https://www.mongodb.com/try/download/compass' target="_blank" rel="noopener noreferrer">here</a>. This is a GUI-based tool allowing for easy MongoDB database management.</li>
               </ul>
               Once you have either tools (or both) installed, open any of them and then connect to the database <i>(refer to the internal documentation for administrators as to what MongoDB URI you should input on MongoDB Shell or MongoDB Compass to connect to the database)</i>, then go to the <strong>reservations</strong> schema.
             </div>
