@@ -1,5 +1,4 @@
-// THIS FILE MUST BE HIDDEN / REMOVED AFTER TO PROTECT ADMIN DETAILS (ONE - TIME USE)
-
+//One time use
 const mongoose = require('mongoose');
 const User = require('./models/User');
 
@@ -12,12 +11,22 @@ async function addLabTech() {
   try {
     const labtech = new User({
       email: 'joanna_z_hong@dlsu.edu.ph',
-      password: 'joanna4', //To be automatically hashed
+      password: 'joanna432?', 
       role: 'labtech',
-      idNumber: '12341389'
+      idNumber: '10341341'
     });
 
-    const saved = await labtech.save();
+    await labtech.save();
+
+    const labtech2 = new User({
+      email: 'meia_go@dlsu.edu.ph',
+      password: 'meia245!', 
+      role: 'labtech',
+      idNumber: '10321234'
+    });
+      
+    await labtech2.save();  
+
   } catch (error) {
       console.error('No labtech account', error.message);
   } finally {
