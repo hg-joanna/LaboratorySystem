@@ -59,5 +59,21 @@ describe("Account editing", () => {
         expect(screen.getByText("Your new passwords do not match.")).toBeInTheDocument();
     }); 
 
+    test('Account Page when in edit mode, when an incorrect password is being specified to confirm the current password of the user', () => {
+        renderAccountPage();
+        fireEvent.click(screen.getByText(/Edit Profile/i));
+        fireEvent.change(screen.getByLabelText(/Current Password/i), {
+            target: { value: "aaaaaaaaaaaaaaaaa" },
+        });
+        fireEvent.change(screen.getByLabelText(/New Password/i), {
+            target: { value: "raimund.0812" },
+        });
+        fireEvent.change(screen.getByLabelText(/Confirm New Password/i), {
+            target: { value: "raimund.0812" },
+        });
+        fireEvent.click(screen.getByText(/Change Password/i));
+        expect(screen.getByText("The current password you've put in is incorrect.")).toBeInTheDocument();
+    }); 
+
   };
 })
