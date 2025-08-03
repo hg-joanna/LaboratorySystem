@@ -21,7 +21,8 @@ const errorLogger = async ({ page, error, userId, remarks }) => {
     });
 
   } catch (err) {
-    console.error("Failed to log error:", err);
+    console.error("Failed to log error: ", err);
+    console.log("Since the error failed to be logged into the database, it won't be properly and securely be stored allowing it to be prone to data loss.");
   }
 };
 

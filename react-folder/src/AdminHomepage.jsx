@@ -8,6 +8,7 @@ import homepagesmiski from './images/homepage_smiski.png';
 function AdminHomepage() {
 
     const navigate = useNavigate();
+    const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
 
     //handle logouts (session cookie removal)
     const handleLogout = async () => {
@@ -21,7 +22,16 @@ function AdminHomepage() {
             sessionStorage.removeItem("currentUser");
             navigate("/login");
         } catch (error) {
-            console.error("Logout failed:", error);
+            await fetch('/api/errors/logError', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+            page: '/admin/homepage',
+            error: error.message,
+            userId: currentUser.email || 'unknown user',
+            remarks: 'Failed to log out properly. Check Server and information provided.',
+            })
+            });
         }
     };
 
@@ -32,11 +42,10 @@ function AdminHomepage() {
             <section className="homepage-header">
                 <div className="homepage-header-left">
                     <p id="role-view"> Administrator</p>
-                    {/*TODO: fix style sori*/}
                     <button onClick={handleLogout} id="logout-link" className="btn btn-link p-0">Log Out</button>
                 </div>
 
-                <div className="">
+                <div>
                     <img src={logo} id = "homepage-logo" alt = "Homepage"/>
                 </div>
 
@@ -61,6 +70,13 @@ function AdminHomepage() {
                         <button>
                             <i className="bi bi-laptop"></i>
                             <span>User Manager</span>
+                        </button>
+                    </Link>
+
+                    <Link to= "/admin/userMgr">
+                        <button>
+                            <i className="bi bi-person-plus-fill"></i>
+                            <span>Create user account</span>
                         </button>
                     </Link>
                     

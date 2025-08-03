@@ -37,13 +37,12 @@ function AccountPage() {
     const displayId = userIdParams || loggedInUserId;
     const isOwnProfile = displayId === loggedInUserId;
 
-    // Get currently logged in user (for logging)
-    const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
-
     useEffect(() => {
         const fetchData = async () => {
             setLoading(true);
             setError(null);
+            // Get currently logged in user (for logging)
+            const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
             try {
                 // Fetch user data from the API
                 const userResponse = await fetch(`/api/users/${displayId}`);
@@ -117,10 +116,12 @@ function AccountPage() {
         };
         
         fetchData();
-    }, [loggedInUserId, displayId, currentUser]); // Reruns if loggedInUserId changes
+    }, [loggedInUserId, displayId]); // Reruns if loggedInUserId changes
 
     // For checking and changing passwords
     const handleChangePswd = async (e) => {
+        // Get currently logged in user (for logging)
+        const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
         e.preventDefault();
         if (pwdError) {
             setPwdError(false);
@@ -183,6 +184,8 @@ function AccountPage() {
 
     // For editing user data and Saving changes to the (MongoDB) database
     const handleSaveChanges = async () => {
+        // Get currently logged in user (for logging)
+        const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
         if (inputError) {
             setInputError(false);
         }
@@ -247,6 +250,8 @@ function AccountPage() {
 
     // For deleting the account
     const handleDeleteAccount = async () => {
+        // Get currently logged in user (for logging)
+        const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
         try {
             const responseDeleteAssocReservations = await fetch(`/api/reservations/user/${formData.idNumber}`, { method: "DELETE" });
             if (!responseDeleteAssocReservations.ok) {
