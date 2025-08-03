@@ -100,21 +100,21 @@ router.post('/login', async (req, res) => {
     };
 
     if (rememberMe) {
-    // Chose to be remembered: Start 3 week timer countdown
+    // Chose to be remembered so start 3 week timer countdown
       req.session.cookie.maxAge = 1000 * 60 * 60 * 24 * 21; // 3 weeks
       req.session.remembered = true;
       req.session.emailToRemember = email;
-  } else {
-      // Didn't choose to be remembered: Let existing countdown continue
-      if (req.session.emailToRemember) {
-        // continue the original 3 week countdown: maxAge is already set previously
-        req.session.remembered = true;
-      } else {
-        // No remembered session so regular session
-        req.session.cookie.expires = false;
-        req.session.remembered = false;
-      }
-  }
+    } else {
+        // Didn't choose to be remembered so let existing countdown continue
+        if (req.session.emailToRemember) {
+          // continue the original 3 week countdown, maxAge is already set previously
+          req.session.remembered = true;
+        } else {
+          // No remembered session so regular session
+          req.session.cookie.expires = false;
+          req.session.remembered = false;
+        }
+    }
 
     res.status(200).json({ user });
 
@@ -138,7 +138,6 @@ router.get('/session', (req, res) => {
   }
 });
 
-
 // LOGOUT user - without removing cookie
 router.post('/logout', (req, res) => {
   req.session.destroy(err => {
@@ -147,7 +146,6 @@ router.post('/logout', (req, res) => {
     res.status(200).json({ message: "Logged out" });
   });
 });
-
 
 // GET all users
 router.get('/', async (req, res) => {
