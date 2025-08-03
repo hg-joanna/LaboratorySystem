@@ -555,7 +555,7 @@ function AccountPage() {
                                 <div className="card p-3">
                                     <h5>Change Password</h5>
                                     <form onSubmit={handleChangePswd} id="change-pswd-form">
-                                        <div class="row">
+                                        <div className="row">
                                             <div className="mb-3">
                                                 <label className="form-label" >Current Password</label>
                                                 <input type="password" onChange={(e) => setTypedInPassword(e.target.value)} defaultValue="" id="current-pswd" className="form-control fw-bold" required/>

@@ -132,24 +132,24 @@ function AdminCreateUser() {
             {/* Error message */}
             { error ? (
                 <>
-                    <div class="alert alert-danger mx-5 p-2" role="alert">
-                        <i class="bi bi-x-circle-fill px-2"></i>
+                    <div className="alert alert-danger mx-5 p-2" role="alert">
+                        <i className="bi bi-x-circle-fill px-2"></i>
                         <strong>{error}</strong>
                     </div>
                 </>   
             ) : null}
             { success ? (
                 <>
-                    <div class="alert alert-success mx-5 p-2" role="alert">
-                        <i class="bi bi-person-fill-check px-2"></i>
+                    <div className="alert alert-success mx-5 p-2" role="alert">
+                        <i className="bi bi-person-fill-check px-2"></i>
                         You have sucessfully created the user <strong>{name}</strong> with ID number <strong>{idNumber}</strong>. You may view it <Link to={`/admin/userMgr/account/${idNumber}`}>here</Link> or along with the other users <a href="/admin/userMgr">here</a>.
                     </div>
                 </>   
             ) : null}
             { role === "student" ? (
                 <>
-                    <div class="alert alert-warning mx-5 p-2" role="alert">
-                        <i class="bi bi-exclamation-triangle-fill px-2"></i>
+                    <div className="alert alert-warning mx-5 p-2" role="alert">
+                        <i className="bi bi-exclamation-triangle-fill px-2"></i>
                         Create a student account only if you recevied a valid and verified report or case that a certain user (student) failed to create an account on the Sign-Up/Registration page.
                     </div>
                 </>   
@@ -160,19 +160,19 @@ function AdminCreateUser() {
                     <div className="col-lg-4 col-md-4 col-sm-12">
                         <div className="card p-3 mb-3">
                             <div className="text-center">
-                                <label className="form-label">Name</label>
+                                <label className="form-label" htmlFor='name'>Name</label>
                                 <input onChange={(e) => setName(e.target.value)} type="text" id="name" className="h4 text-center fs-4 fw-medium form-control" required/>
                                 <div className='text-start'>
-                                    <p className="form-label text-center">Role</p>
+                                    <label className="form-label text-center">Role</label>
                                     <div className='form-check'>
-                                        <input class="form-check-input" type="radio" name="role" id="labtech" value="labtech" onChange={() => setRole("labtech")} defaultChecked></input>
-                                        <label class="form-check-label" for="labtech">Lab Technician</label>
+                                        <input className="form-check-input" type="radio" name="role" id="labtech" value="labtech" onChange={() => setRole("labtech")} defaultChecked></input>
+                                        <label className="form-check-label" htmlFor="labtech">Lab Technician</label>
                                         <br></br>
-                                        <input class="form-check-input" type="radio" name="role" id="student" value="student" onChange={() => setRole("student")}></input>
-                                        <label class="form-check-label" for="student">Student</label>
+                                        <input className="form-check-input" type="radio" name="role" id="student" value="student" onChange={() => setRole("student")}></input>
+                                        <label className="form-check-label" htmlFor="student">Student</label>
                                     </div>
                                 </div>
-                                <label className="form-label my-1">Bio</label>
+                                <label className="form-label my-1" htmlFor='bio'>Bio</label>
                                 <textarea onChange={(e) => setBio(e.target.value)} id="bio" rows="3" className="mt-2 my-3 text-center text-muted small form-control"></textarea>
                             </div>
                         </div>
@@ -181,19 +181,19 @@ function AdminCreateUser() {
                         <div className="card p-3 mb-4">
                             <div className="row">
                                 <div className="col-md-6 mb-3">
-                                    <label className="form-label">Email</label>
+                                    <label className="form-label" htmlFor='email'>Email</label>
                                     <input onChange={(e) => setEmail(e.target.value)} type="email" id="email" className='form-control' required/>
                                 </div>
                                 <div className="col-md-6 mb-3">
-                                    <label className="form-label">ID Number</label>
-                                    <input onChange={(e) => setIdNumber(e.target.value)} type="text" id="idNumber" className='form-control' maxlength="8" required/>
+                                    <label className="form-label" htmlFor='idNumber'>ID Number</label>
+                                    <input onChange={(e) => setIdNumber(e.target.value)} type="text" id="idNumber" className='form-control' maxLength="8" required/>
                                 </div>
                                 <div className="col-md-6 mb-3">
-                                        <label className="form-label">Birthday</label>
+                                        <label className="form-label" htmlFor='birthday'>Birthday</label>
                                         <input onChange={(e) => setBirthday(e.target.value)} type="date" id="birthday" className='form-control' required/>
                                 </div>
                                 <div className="col-md-6 mb-3">
-                                    <label className="form-label">Pronouns</label>
+                                    <label className="form-label" htmlFor='pronouns'>Pronouns</label>
                                     <select id="pronouns" onChange={(e) => setPronouns(e.target.value)} className='form-select'>
                                         <option value="">No preference</option>
                                         <option value="she/her">she/her</option>
@@ -206,13 +206,13 @@ function AdminCreateUser() {
                             </div>
                         </div>
                         <div className="card p-3">
-                                <div class="row">
+                                <div className="row">
                                     <div className="col-md-6 mb-3">
-                                        <label className="form-label">Password</label>
+                                        <label className="form-label" htmlFor='password'>Password</label>
                                         <input type="password" onChange={(e) => setPassword(e.target.value)} value={password} id="password" className="form-control fw-bold" required/>
                                     </div>
                                     <div className="col-md-6 mb-3">
-                                        <label className="form-label">Confirm Password</label>
+                                        <label className="form-label" htmlFor='confirm-new-pswd'>Confirm Password</label>
                                         <input type="password" onChange={(e) => setConfirmPassword(e.target.value)} value={confirmPassword} id="confirm-new-pswd" className="form-control fw-bold" required/>
                                     </div>
                                 </div>

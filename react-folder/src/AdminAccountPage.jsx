@@ -547,7 +547,7 @@ function AdminAccountPage() {
                                 <div className="card p-3">
                                     <h5>Change Password</h5>
                                     <form onSubmit={handleChangePswd} id="change-pswd-form">
-                                        <div class="row">
+                                        <div className="row">
                                             <div className="col-md-6 mb-3">
                                                 <label className="form-label">New Password</label>
                                                 <input type="password" onChange={(e) => setPassword(e.target.value)} value={password} id="password" className="form-control fw-bold" required/>
